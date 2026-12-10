@@ -899,6 +899,13 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel .nx{background:#f7f8fa;border-radius:10px;padding:9px 10px;margin-top:12px;font-size:12px;color:var(--ink2);text-align:left}
 #bdCel button.ok{margin-top:12px;width:100%;background:var(--primary);color:#fff;border:0;border-radius:10px;padding:12px 0;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#bdCel svg.big{animation:none}}
+#bdCel.info .glow{background:radial-gradient(circle,rgba(26,92,245,.16),transparent 65%)}
+#bdCel svg.big.lockd{filter:grayscale(1) opacity(.35);animation:none}
+#bdCel .st{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#e8f7ee;color:#1d7a46}
+#bdCel .st.lk{background:#f1f2f4;color:var(--slate)}
+#bdCel .why{background:#f7f8fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:left;line-height:1.45}
+#bdCel .why b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:3px}
+.bd-tap{cursor:pointer}
 .gl-ms{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .gl-ms .r{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f2f4;font-size:12.5px}.gl-ms .r:last-child{border:none}
 .gl-ms .r svg{width:34px;flex:none}.gl-ms .r b{display:block;font-size:13px}.gl-ms .r small{color:var(--slate);font-size:11px}
@@ -928,7 +935,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.2</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.3</div>
   </div>
 </div>
 
@@ -7772,6 +7779,15 @@ const BD_SPECIAL={sub:{n:'Sub hero',e:'🤝',d:'Covered 10 classes for teammates
   roll:{n:'On a roll',e:'🔥',d:'8 weeks in a row without a missed check-in',c:['#7c2d12','#fed7aa']},extra:{n:'Extra mile',e:'⭐',d:'5 extra classes added by admin',c:['#713f12','#fde68a']},
   anniv:{n:'RŌL anniversary',e:'🎂',d:'Another year with RŌL',c:['#831843','#fbcfe8']},ontime:{n:'Right on time',e:'📍',d:'25 check-ins at the academy',c:['#4c1d95','#ddd6fe']}};
 const BD_LAUNCH='2026-10-17';
+const BD_WHY={sub:'Check in as a substitute for a teammate 10 times. Every class you cover helps the whole team.',
+  month:'Check in every one of your scheduled classes for a full calendar month (at least 4 classes). Days off and classes a co-instructor covered don\'t count against you. You can earn it again every perfect month.',
+  roll:'Go 8 weeks in a row without missing a check-in for your scheduled classes. Weeks with no classes (vacation, closures) don\'t break the streak.',
+  extra:'Teach 5 extra classes that admin added for you, like private lessons, seminars or events.',
+  anniv:'Celebrates every full year since your start date at RŌL. Thank you for being part of the team.',
+  ontime:'Check in 25 times while you\'re at the academy. Smart check-in confirms your location when you tap Check In.'};
+const BD_GOAL={sub:[10,c=>c.type==='sub'],extra:[5,c=>c.type==='extra'],ontime:[25,c=>c.locStatus==='at']};
+// People with "Leave out of missed check-in alerts" checked don't earn badges and aren't on the leaderboard
+function bdExcluded(id){const i=getInstructor(id)||getInstructor(String(id));return !!(i&&i.slackExclude);}
 let _bdUid=0;
 function bdPatchSVG(bg,ac,center,big){const id='bdp'+(++_bdUid);
   return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"${big?' class="big"':''}><defs>
@@ -7786,10 +7802,10 @@ function bdTierSVG(n,big){const [bg,ac]=BD_PATCH[n]||BD_PATCH[10],t=n>=1000?'1,0
   return bdPatchSVG(bg,ac,`<text x="60" y="${n>=1000?67:70}" text-anchor="middle" font-family="Syne,Inter,sans-serif" font-weight="800" font-size="${n>=1000?20:n>=100?26:30}" fill="#fff">${t}</text>`,big);}
 function bdSpecialSVG(k,big){const S=BD_SPECIAL[k];return bdPatchSVG(S.c[0],S.c[1],`<text x="60" y="71" text-anchor="middle" font-size="30">${S.e}</text>`,big).replace('CLASSES TAUGHT',S.n.toUpperCase().replace('RŌL ',''));}
 function bdMiniSVG(n){const [bg,ac]=BD_PATCH[n];return `<svg class="bd-mini" viewBox="0 0 20 20" aria-label="${n} classes badge" role="img"><title>${n.toLocaleString()} classes</title><circle cx="10" cy="10" r="9.5" fill="${ac}"/><circle cx="10" cy="10" r="8" fill="${bg}"/><circle cx="10" cy="10" r="6.9" fill="none" stroke="${ac}" stroke-width=".7" stroke-dasharray="1.2 .9"/><text x="10" y="12.6" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${n>=1000?4.6:n>=100?5.6:7}" fill="#fff">${n>=1000?'1K':n}</text></svg>`;}
-function bdPerson(id){const b=DB.badges;return b&&Array.isArray(b.people)?b.people.find(p=>p.id===String(id)):null;}
+function bdPerson(id){if(bdExcluded(id))return null;const b=DB.badges;return b&&Array.isArray(b.people)?b.people.find(p=>p.id===String(id)):null;}
 // my own milestones from my check-ins (always visible to me), used until/unless the server answers
 function bdLocalMe(){
-  if(!currentUser)return null;
+  if(!currentUser||bdExcluded(currentUser.id))return null;
   const mine=DB.checkins.filter(c=>c.instructorId===currentUser.id&&!c.archived&&c.date>=BD_LAUNCH).sort((a,b)=>a.date.localeCompare(b.date));
   const nth=(l,n)=>l.length>=n?l[n-1].date:null;const sp=[];
   const a=nth(mine.filter(c=>c.type==='sub'),10);if(a)sp.push({k:'sub',date:a});
@@ -7802,7 +7818,7 @@ function bdMe(){const L=bdLocalMe(),S=currentUser?bdPerson(currentUser.id):null;
   const ms=L.milestones.length>=S.milestones.length?L.milestones:S.milestones;
   const sp=[...S.specials];L.specials.forEach(x=>{if(!sp.some(y=>y.k===x.k))sp.push(x);});
   const total=Math.max(L.total,S.total);return Object.assign({},S,{total,milestones:ms,specials:sp,next:BD_TIERS.find(n=>n>total)||null});}
-function bdMini(id){const p=bdPerson(id)||(currentUser&&String(id)===String(currentUser.id)?bdLocalMe():null);const t=p&&p.milestones&&p.milestones.length?p.milestones[p.milestones.length-1].n:0;return t?bdMiniSVG(t):'';}
+function bdMini(id){if(bdExcluded(id))return '';const p=bdPerson(id)||(currentUser&&String(id)===String(currentUser.id)?bdLocalMe():null);const t=p&&p.milestones&&p.milestones.length?p.milestones[p.milestones.length-1].n:0;return t?`<span class="bd-tap" role="button" title="${t.toLocaleString()} classes badge" onclick="event.stopPropagation();bdShow('m',${t},'${String(id).replace(/'/g,'')}')">${bdMiniSVG(t)}</span>`:'';}
 function bdKey(x){return x.n?'m'+x.n:x.k==='anniv'?'anniv'+x.years:x.k;}
 function bdFmt(ds){return ds?new Date(ds+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';}
 async function bdLoad(){
@@ -7855,25 +7871,45 @@ function bdCelebrate(x,me,more){
 let _bdPeriod='month';
 function bdRenderProfile(){
   const w=document.getElementById('badgesWrap');if(!w)return;
-  if(!currentUser||currentUser.role==='admin'){w.innerHTML='';return;}
+  if(!currentUser){w.innerHTML='';return;}
+  if(currentUser.role==='admin'||bdExcluded(currentUser.id)){w.innerHTML=`<div class="bd-card" id="bdLbCard">${bdLeaderHTML()}</div>`;return;}
   const me=bdMe();if(!me){w.innerHTML='';return;}
   const ms=new Map(me.milestones.map(m=>[m.n,m.date]));
   const next=me.next?`<div class="bd-next">${bdTierSVG(me.next).replace('<svg','<svg style="filter:grayscale(1) opacity(.4)"')}<div style="flex:1"><b>${me.next.toLocaleString()} classes</b><small>${(me.next-me.total).toLocaleString()} to go · ${me.total.toLocaleString()} taught since Oct 17</small><div class="bd-bar"><i style="width:${Math.round(me.total/me.next*100)}%"></i></div></div></div>`:'<div class="bd-note">You\'ve earned every milestone. Legend. 🙏</div>';
   const sp=new Map(me.specials.map(x=>[x.k,x]));
-  const shelf=BD_TIERS.map(n=>`<button type="button" class="bd-it${ms.has(n)?'':' lock'}" onclick="bdInfo('m',${n})">${bdTierSVG(n)}<b>${n.toLocaleString()}</b><small>${ms.has(n)?bdFmt(ms.get(n)):'locked'}</small></button>`).join('')+
-    Object.keys(BD_SPECIAL).map(k=>{const x=sp.get(k);return `<button type="button" class="bd-it${x?'':' lock'}" onclick="bdInfo('s','${k}')">${bdSpecialSVG(k)}<b>${BD_SPECIAL[k].n}${x&&x.k==='anniv'?' · '+x.years+'y':''}${x&&x.count>1?' ×'+x.count:''}</b><small>${x?bdFmt(x.date):'locked'}</small></button>`;}).join('');
+  const shelf=BD_TIERS.map(n=>`<button type="button" class="bd-it${ms.has(n)?'':' lock'}" onclick="bdShow('m',${n})">${bdTierSVG(n)}<b>${n.toLocaleString()}</b><small>${ms.has(n)?bdFmt(ms.get(n)):'locked'}</small></button>`).join('')+
+    Object.keys(BD_SPECIAL).map(k=>{const x=sp.get(k);return `<button type="button" class="bd-it${x?'':' lock'}" onclick="bdShow('s','${k}')">${bdSpecialSVG(k)}<b>${BD_SPECIAL[k].n}${x&&x.k==='anniv'?' · '+x.years+'y':''}${x&&x.count>1?' ×'+x.count:''}</b><small>${x?bdFmt(x.date):'locked'}</small></button>`;}).join('');
   const earnedN=me.milestones.length+me.specials.length;
   w.innerHTML=`<div class="bd-card"><div class="bd-h">Next milestone</div>${next}</div>
     <div class="bd-card"><div class="bd-h">Your badges <span>${earnedN} of ${BD_TIERS.length+Object.keys(BD_SPECIAL).length}</span></div><div class="bd-shelf">${shelf}</div></div>
     <div class="bd-card" id="bdLbCard">${bdLeaderHTML()}</div>`;
 }
-function bdInfo(kind,v){
-  if(kind==='m'){const me=bdMe(),m=me&&me.milestones.find(x=>x.n===v);appAlert(m?`You hit ${v.toLocaleString()} classes on ${bdFmt(m.date)}.`:`Teach ${v.toLocaleString()} classes to earn this one. You're at ${(me?me.total:0).toLocaleString()}.`,`${v.toLocaleString()} classes`);}
-  else{const S=BD_SPECIAL[v],me=bdMe(),x=me&&me.specials.find(y=>y.k===v);appAlert((x?`Earned ${bdFmt(x.date)}. `:'')+S.d+'.'+(v==='month'||v==='roll'?' Counted from your scheduled classes since Oct 17.':''),S.e+' '+S.n);}
+function bdInfo(kind,v){bdShow(kind,v);}
+// Tap any badge: enlarged patch + what it's for + earned date or progress
+function bdShow(kind,v,pid){
+  const meId=currentUser?String(currentUser.id):'';pid=pid?String(pid):meId;const mine=pid===meId;
+  const P=mine?bdMe():bdPerson(pid);const who=mine?null:(P&&P.name)||(getInstructor(pid)||{}).name||'';
+  let svg,title,why,got=null,prog='';
+  if(kind==='m'){const n=Number(v);svg=bdTierSVG(n,true);title=`${n.toLocaleString()} classes`;
+    why=`Awarded for teaching ${n.toLocaleString()} classes at RŌL. Every check-in counts: your own classes, classes you sub and extras. Counted since the Oct 17 launch.`;
+    const m=P&&P.milestones.find(x=>x.n===n);got=m?m.date:null;
+    if(!got&&mine&&P)prog=`<div class="nx"><div style="display:flex;justify-content:space-between"><span><b>${P.total.toLocaleString()}</b> of ${n.toLocaleString()} classes</span><span>${(n-P.total).toLocaleString()} to go</span></div><div class="bd-bar"><i style="width:${Math.min(100,Math.round(P.total/n*100))}%"></i></div></div>`;}
+  else{const S=BD_SPECIAL[v];if(!S)return;svg=bdSpecialSVG(v,true);const x=P&&P.specials.find(y=>y.k===v);got=x?x.date:null;
+    title=S.n+(x&&v==='anniv'?` · ${x.years} year${x.years===1?'':'s'}`:'')+(x&&x.count>1?` ×${x.count}`:'');why=BD_WHY[v]||S.d+'.';
+    const G=BD_GOAL[v];
+    if(!got&&mine&&G&&currentUser){const c=DB.checkins.filter(r=>r.instructorId===currentUser.id&&!r.archived&&r.date>=BD_LAUNCH&&G[1](r)).length;
+      prog=`<div class="nx"><div style="display:flex;justify-content:space-between"><span><b>${c}</b> of ${G[0]}</span><span>${Math.max(0,G[0]-c)} to go</span></div><div class="bd-bar"><i style="width:${Math.min(100,Math.round(c/G[0]*100))}%"></i></div></div>`;}}
+  if(!got)svg=svg.replace('class="big"','class="big lockd"');
+  const st=got?`<span class="st">Earned ${bdFmt(got)}${got.slice(0,4)!==todayStr().slice(0,4)?', '+got.slice(0,4):''}</span>`:`<span class="st lk">${who?'Not earned yet':'Locked'}</span>`;
+  document.getElementById('bdCel')?.remove();
+  const el=document.createElement('div');el.id='bdCel';el.className='info';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
+  el.innerHTML=`<div class="cc"><div class="glow"></div>${svg}<h3>${title}</h3>${who?`<p>${ciEsc(who)}</p>`:''}${st}<div class="why"><b>What it's for</b>${why}</div>${prog}<button type="button" class="ok">Close</button></div>`;
+  el.addEventListener('click',e=>{if(e.target===el||e.target.classList.contains('ok')){el.classList.remove('show');setTimeout(()=>el.remove(),250);}});
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));
 }
 function bdRanked(period){
   const b=DB.badges;if(!b||!Array.isArray(b.people))return null;
-  return b.people.map(p=>({p,c:p.cons[period]})).filter(x=>x.c&&x.c.s>=5).map(x=>({...x,pct:Math.round(x.c.h/x.c.s*100)}))
+  return b.people.filter(p=>!bdExcluded(p.id)).map(p=>({p,c:p.cons[period]})).filter(x=>x.c&&x.c.s>=5).map(x=>({...x,pct:Math.round(x.c.h/x.c.s*100)}))
     .sort((a,b)=>b.pct-a.pct||b.c.h-a.c.h||a.p.name.localeCompare(b.p.name));
 }
 function bdLeaderHTML(){
@@ -7887,7 +7923,7 @@ function bdLeaderHTML(){
   const row=r=>`<div class="bd-row${r.p.id===String(currentUser.id)?' me':''}"><span class="rk${r.rank<=3?' t'+r.rank:''}">${r.rank}</span><span class="nm">${ciEsc(r.p.name)}${bdMini(r.p.id)}</span><span class="pc">${r.pct}%</span><small>${r.c.h}/${r.c.s}</small></div>`;
   let rows=R.slice(0,5).map(row).join('');
   if(meI>=5)rows+=`<div class="bd-gap">⋯</div>`+row(R[meI]);
-  const mine=meI<0?`<div class="bd-note">You'll show up after 5 scheduled classes in this period.</div>`:'';
+  const mine=meI<0&&currentUser.role!=='admin'&&!bdExcluded(currentUser.id)?`<div class="bd-note">You'll show up after 5 scheduled classes in this period.</div>`:'';
   return `<div class="bd-h">Leaderboard ${seg}</div><div class="bd-lb">${rows}</div>${mine}<div class="bd-note">Ranked by consistency: the share of your scheduled classes you checked in. Days off and classes a co-instructor or sub covered don't count against you.</div>`;
 }
 // ── Dashboard (admins and department heads): recent milestones + top this month ──
@@ -7895,20 +7931,20 @@ function bdGlanceHTML(teams){
   const b=DB.badges;if(!b||!Array.isArray(b.people))return '';
   const inTeams=p=>currentUser.role==='admin'||(p.teams||[]).some(t=>teams.includes(t));
   const since=addDays(todayStr(),-14);
-  const recent=[];b.people.filter(inTeams).forEach(p=>{p.milestones.forEach(m=>{if(m.date>=since)recent.push({p,date:m.date,svg:bdTierSVG(m.n),what:m.n.toLocaleString()+' classes'});});
-    p.specials.forEach(x=>{if(x.date>=since)recent.push({p,date:x.date,svg:bdSpecialSVG(x.k),what:BD_SPECIAL[x.k].n+(x.k==='anniv'?' · '+x.years+' yr':'')});});});
+  const recent=[];b.people.filter(p=>inTeams(p)&&!bdExcluded(p.id)).forEach(p=>{p.milestones.forEach(m=>{if(m.date>=since)recent.push({p,date:m.date,kind:'m',v:m.n,svg:bdTierSVG(m.n),what:m.n.toLocaleString()+' classes'});});
+    p.specials.forEach(x=>{if(x.date>=since)recent.push({p,date:x.date,kind:'s',v:x.k,svg:bdSpecialSVG(x.k),what:BD_SPECIAL[x.k].n+(x.k==='anniv'?' · '+x.years+' yr':'')});});});
   recent.sort((a,b)=>b.date.localeCompare(a.date));
   const R=(bdRanked('month')||[]).filter(r=>inTeams(r.p)).slice(0,5);
-  const ms=recent.length?recent.slice(0,6).map(r=>`<div class="r">${r.svg}<div><b>${ciEsc(r.p.name)}</b><small>${r.what} · ${bdFmt(r.date)}</small></div></div>`).join(''):'<div class="r"><small>No new badges in the last 2 weeks.</small></div>';
+  const ms=recent.length?recent.slice(0,6).map(r=>`<div class="r bd-tap" role="button" onclick="bdShow('${r.kind}','${r.v}','${r.p.id}')">${r.svg}<div><b>${ciEsc(r.p.name)}</b><small>${r.what} · ${bdFmt(r.date)}</small></div></div>`).join(''):'<div class="r"><small>No new badges in the last 2 weeks.</small></div>';
   const top=R.length?R.map((r,i)=>`<div class="r"><span style="width:20px;text-align:center;font-weight:800;color:${['#b7791f','#8b939e','#b87333'][i]||'var(--slate)'}">${i+1}</span><div style="flex:1;min-width:0"><b>${ciEsc(r.p.name)}${bdMini(r.p.id)}</b><small>${r.c.h} of ${r.c.s} scheduled classes</small></div><b>${r.pct}%</b></div>`).join(''):'<div class="r"><small>Not enough classes yet this month.</small></div>';
   return `<div class="gl-two" style="margin-top:14px"><div><div class="gl-sect">Recent milestones</div><div class="gl-ms">${ms}</div></div><div><div class="gl-sect">Top this month <span>consistency</span></div><div class="gl-ms">${top}</div></div></div>`;
 }
 // ── Year Summary ──
 function bdYearHTML(id,year){
   const p=bdPerson(id);if(!p)return '';
-  const y=String(year);const list=[...p.milestones.filter(m=>m.date.startsWith(y)).map(m=>({svg:bdTierSVG(m.n),t:m.n.toLocaleString()+' classes',d:m.date})),...p.specials.filter(x=>x.date&&x.date.startsWith(y)).map(x=>({svg:bdSpecialSVG(x.k),t:BD_SPECIAL[x.k].n+(x.k==='anniv'?' · '+x.years+' yr':''),d:x.date}))];
+  const y=String(year);const list=[...p.milestones.filter(m=>m.date.startsWith(y)).map(m=>({kind:'m',v:m.n,svg:bdTierSVG(m.n),t:m.n.toLocaleString()+' classes',d:m.date})),...p.specials.filter(x=>x.date&&x.date.startsWith(y)).map(x=>({kind:'s',v:x.k,svg:bdSpecialSVG(x.k),t:BD_SPECIAL[x.k].n+(x.k==='anniv'?' · '+x.years+' yr':''),d:x.date}))];
   if(!list.length)return '';
-  return `<div style="margin:-6px 0 18px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:6px">Badges earned in ${y}</div><div style="display:flex;flex-wrap:wrap;gap:10px">${list.map(x=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:34px;display:inline-block">${x.svg}</span><span><b>${x.t}</b><br><span style="color:var(--slate);font-size:11px">${bdFmt(x.d)}</span></span></div>`).join('')}</div></div>`;
+  return `<div style="margin:-6px 0 18px"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:6px">Badges earned in ${y}</div><div style="display:flex;flex-wrap:wrap;gap:10px">${list.map(x=>`<div class="bd-tap" role="button" onclick="bdShow('${x.kind}','${x.v}','${p.id}')" style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:34px;display:inline-block">${x.svg}</span><span><b>${x.t}</b><br><span style="color:var(--slate);font-size:11px">${bdFmt(x.d)}</span></span></div>`).join('')}</div></div>`;
 }
 // In-app replacement for the browser's alert() box
 // Tap the version on the login screen 5 times to show the Debug button and sync dot
