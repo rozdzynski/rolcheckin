@@ -906,6 +906,32 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel .why{background:#f7f8fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:left;line-height:1.45}
 #bdCel .why b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:3px}
 .bd-tap{cursor:pointer}
+/* Badge animations: iron-on (celebration), shine (shelf), tilt + progress ring (popup), sparkle (new patches) */
+#bdCel .bd-ir{position:relative;display:inline-block}
+#bdCel .bd-ir svg.big{animation:bdStamp .55s .12s cubic-bezier(.3,0,.4,1) both}
+@keyframes bdStamp{0%{transform:scale(2.4) rotate(-14deg);opacity:0;filter:blur(3px)}70%{transform:scale(.94) rotate(2deg);opacity:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}100%{transform:none;opacity:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}}
+#bdCel .bd-ir .puff{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:3px solid rgba(26,92,245,.5);opacity:0;animation:bdPuff .6s .5s ease-out both;pointer-events:none}
+@keyframes bdPuff{from{transform:scale(.9);opacity:.9}to{transform:scale(1.7);opacity:0}}
+#bdCel .bd-ir .thr{position:absolute;left:50%;top:50%;width:7px;height:2px;border-radius:2px;opacity:0;animation:bdThr .7s .52s ease-out both;pointer-events:none}
+@keyframes bdThr{from{transform:rotate(var(--r)) translateX(64px);opacity:1}to{transform:rotate(var(--r)) translateX(118px);opacity:0}}
+#bdCel.show .cc.ir{animation:bdShake .3s .5s both}
+@keyframes bdShake{25%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}75%{transform:translate(1px,-1px)}}
+.bd-sh{position:relative;display:block;width:100%;max-width:62px;margin:0 auto}
+.bd-sh::after{content:'';position:absolute;inset:3%;border-radius:50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.1) 56%,transparent 62%) no-repeat;background-size:300% 100%;background-position:120% 0;animation:bdShine .9s ease-in-out both;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes bdShine{from{background-position:120% 0}to{background-position:-20% 0}}
+#bdCel .bd-tilt{position:relative;display:inline-block;transform-style:preserve-3d;transition:transform .15s ease-out;touch-action:none;cursor:grab;perspective:600px}
+#bdCel .bd-tilt .gl{position:absolute;left:0;top:0;width:140px;height:140px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light}
+#bdCel .bd-pr{position:relative;width:176px;height:176px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+#bdCel .bd-pr svg.ring{position:absolute;inset:0;transform:rotate(-90deg);width:176px;height:176px;filter:none;animation:none}
+#bdCel .bd-pr .ring .fg{transition:stroke-dashoffset 1.4s .25s cubic-bezier(.3,0,.2,1)}
+#bdCel .bd-pr .bd-tilt .gl{display:none}
+#bdCel .bd-pr svg.big{width:128px}
+#bdCel .bd-pr .lbl{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:99px;font-size:11px;font-weight:800;padding:3px 10px;white-space:nowrap;color:var(--ink2)}
+.bd-tap.bd-new{display:inline-block;position:relative;animation:bdHop 2.6s ease-in-out infinite}
+.bd-tap.bd-new::after{content:'';position:absolute;right:-4px;top:-6px;width:9px;height:9px;background:#f5b81a;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:bdTw 2.6s ease-in-out infinite}
+@keyframes bdHop{0%,70%,100%{transform:none}78%{transform:scale(1.3) rotate(-8deg)}86%{transform:none}}
+@keyframes bdTw{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){#bdCel .bd-ir svg.big,#bdCel .bd-ir .puff,#bdCel .bd-ir .thr,#bdCel.show .cc.ir,.bd-sh::after,.bd-tap.bd-new,.bd-tap.bd-new::after{animation:none}#bdCel .bd-ir .puff,#bdCel .bd-ir .thr,.bd-sh::after{display:none}#bdCel .bd-pr .ring .fg{transition:none}}
 .gl-ms{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .gl-ms .r{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f2f4;font-size:12.5px}.gl-ms .r:last-child{border:none}
 .gl-ms .r svg{width:34px;flex:none}.gl-ms .r b{display:block;font-size:13px}.gl-ms .r small{color:var(--slate);font-size:11px}
@@ -935,7 +961,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.3</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.4</div>
   </div>
 </div>
 
@@ -7818,7 +7844,8 @@ function bdMe(){const L=bdLocalMe(),S=currentUser?bdPerson(currentUser.id):null;
   const ms=L.milestones.length>=S.milestones.length?L.milestones:S.milestones;
   const sp=[...S.specials];L.specials.forEach(x=>{if(!sp.some(y=>y.k===x.k))sp.push(x);});
   const total=Math.max(L.total,S.total);return Object.assign({},S,{total,milestones:ms,specials:sp,next:BD_TIERS.find(n=>n>total)||null});}
-function bdMini(id){if(bdExcluded(id))return '';const p=bdPerson(id)||(currentUser&&String(id)===String(currentUser.id)?bdLocalMe():null);const t=p&&p.milestones&&p.milestones.length?p.milestones[p.milestones.length-1].n:0;return t?`<span class="bd-tap" role="button" title="${t.toLocaleString()} classes badge" onclick="event.stopPropagation();bdShow('m',${t},'${String(id).replace(/'/g,'')}')">${bdMiniSVG(t)}</span>`:'';}
+function bdMini(id){if(bdExcluded(id))return '';const p=bdPerson(id)||(currentUser&&String(id)===String(currentUser.id)?bdLocalMe():null);const t=p&&p.milestones&&p.milestones.length?p.milestones[p.milestones.length-1].n:0;const lastD=t?p.milestones[p.milestones.length-1].date:'';const nw=t&&lastD>=addDays(todayStr(),-7);
+  return t?`<span class="bd-tap${nw?' bd-new':''}" role="button" title="${t.toLocaleString()} classes badge" onclick="event.stopPropagation();bdShow('m',${t},'${String(id).replace(/'/g,'')}')">${bdMiniSVG(t)}</span>`:'';}
 function bdKey(x){return x.n?'m'+x.n:x.k==='anniv'?'anniv'+x.years:x.k;}
 function bdFmt(ds){return ds?new Date(ds+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';}
 async function bdLoad(){
@@ -7862,7 +7889,8 @@ function bdCelebrate(x,me,more){
   const text=isM?`That's ${x.n.toLocaleString()} classes taught at RŌL, ${ciEsc(first)}. Thank you for showing up for your students.`:x.k==='anniv'?`Happy RŌL anniversary, ${ciEsc(first)}. Thank you for being part of the team.`:`${S.d}. Nice work, ${ciEsc(first)}.`;
   const nx=me.next?`<div class="nx"><div style="display:flex;justify-content:space-between"><span>Next: <b>${me.next.toLocaleString()} classes</b></span><span>${(me.next-me.total).toLocaleString()} to go</span></div><div class="bd-bar"><i style="width:${Math.round(me.total/me.next*100)}%"></i></div></div>`:'';
   const el=document.createElement('div');el.id='bdCel';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
-  el.innerHTML=`<div class="cc"><div class="glow"></div>${isM?bdTierSVG(x.n,true):bdSpecialSVG(x.k,true)}<h3>${title}</h3><p>${text}</p>${nx}${more>0?`<p style="font-size:12px;margin-top:8px">+${more} more badge${more===1?'':'s'} on your Profile</p>`:''}<button type="button" class="ok">Nice!</button></div>`;
+  const thr=Array.from({length:10},(_,i)=>`<span class="thr" style="--r:${i*36}deg;background:${['#f5b81a','#1a5cf5','#fff'][i%3]}"></span>`).join('');
+  el.innerHTML=`<div class="cc ir"><div class="glow"></div><div class="bd-ir"><span class="puff"></span>${thr}${isM?bdTierSVG(x.n,true):bdSpecialSVG(x.k,true)}</div><h3>${title}</h3><p>${text}</p>${nx}${more>0?`<p style="font-size:12px;margin-top:8px">+${more} more badge${more===1?'':'s'} on your Profile</p>`:''}<button type="button" class="ok">Nice!</button></div>`;
   el.addEventListener('click',e=>{if(e.target===el||e.target.classList.contains('ok')){el.classList.remove('show');setTimeout(()=>el.remove(),250);}});
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));
   try{if(!holReduce()){holRunFx('confetti');}}catch(e){}
@@ -7877,8 +7905,9 @@ function bdRenderProfile(){
   const ms=new Map(me.milestones.map(m=>[m.n,m.date]));
   const next=me.next?`<div class="bd-next">${bdTierSVG(me.next).replace('<svg','<svg style="filter:grayscale(1) opacity(.4)"')}<div style="flex:1"><b>${me.next.toLocaleString()} classes</b><small>${(me.next-me.total).toLocaleString()} to go · ${me.total.toLocaleString()} taught since Oct 17</small><div class="bd-bar"><i style="width:${Math.round(me.total/me.next*100)}%"></i></div></div></div>`:'<div class="bd-note">You\'ve earned every milestone. Legend. 🙏</div>';
   const sp=new Map(me.specials.map(x=>[x.k,x]));
-  const shelf=BD_TIERS.map(n=>`<button type="button" class="bd-it${ms.has(n)?'':' lock'}" onclick="bdShow('m',${n})">${bdTierSVG(n)}<b>${n.toLocaleString()}</b><small>${ms.has(n)?bdFmt(ms.get(n)):'locked'}</small></button>`).join('')+
-    Object.keys(BD_SPECIAL).map(k=>{const x=sp.get(k);return `<button type="button" class="bd-it${x?'':' lock'}" onclick="bdShow('s','${k}')">${bdSpecialSVG(k)}<b>${BD_SPECIAL[k].n}${x&&x.k==='anniv'?' · '+x.years+'y':''}${x&&x.count>1?' ×'+x.count:''}</b><small>${x?bdFmt(x.date):'locked'}</small></button>`;}).join('');
+  let shN=0;const sh=(on,svg)=>on?`<span class="bd-sh" style="--d:${(0.25+0.22*shN++).toFixed(2)}s">${svg}</span>`:svg;
+  const shelf=BD_TIERS.map(n=>`<button type="button" class="bd-it${ms.has(n)?'':' lock'}" onclick="bdShow('m',${n})">${sh(ms.has(n),bdTierSVG(n))}<b>${n.toLocaleString()}</b><small>${ms.has(n)?bdFmt(ms.get(n)):'locked'}</small></button>`).join('')+
+    Object.keys(BD_SPECIAL).map(k=>{const x=sp.get(k);return `<button type="button" class="bd-it${x?'':' lock'}" onclick="bdShow('s','${k}')">${sh(!!x,bdSpecialSVG(k))}<b>${BD_SPECIAL[k].n}${x&&x.k==='anniv'?' · '+x.years+'y':''}${x&&x.count>1?' ×'+x.count:''}</b><small>${x?bdFmt(x.date):'locked'}</small></button>`;}).join('');
   const earnedN=me.milestones.length+me.specials.length;
   w.innerHTML=`<div class="bd-card"><div class="bd-h">Next milestone</div>${next}</div>
     <div class="bd-card"><div class="bd-h">Your badges <span>${earnedN} of ${BD_TIERS.length+Object.keys(BD_SPECIAL).length}</span></div><div class="bd-shelf">${shelf}</div></div>
@@ -7889,23 +7918,38 @@ function bdInfo(kind,v){bdShow(kind,v);}
 function bdShow(kind,v,pid){
   const meId=currentUser?String(currentUser.id):'';pid=pid?String(pid):meId;const mine=pid===meId;
   const P=mine?bdMe():bdPerson(pid);const who=mine?null:(P&&P.name)||(getInstructor(pid)||{}).name||'';
-  let svg,title,why,got=null,prog='';
+  let svg,title,why,got=null,pr=null;
   if(kind==='m'){const n=Number(v);svg=bdTierSVG(n,true);title=`${n.toLocaleString()} classes`;
     why=`Awarded for teaching ${n.toLocaleString()} classes at RŌL. Every check-in counts: your own classes, classes you sub and extras. Counted since the Oct 17 launch.`;
     const m=P&&P.milestones.find(x=>x.n===n);got=m?m.date:null;
-    if(!got&&mine&&P)prog=`<div class="nx"><div style="display:flex;justify-content:space-between"><span><b>${P.total.toLocaleString()}</b> of ${n.toLocaleString()} classes</span><span>${(n-P.total).toLocaleString()} to go</span></div><div class="bd-bar"><i style="width:${Math.min(100,Math.round(P.total/n*100))}%"></i></div></div>`;}
+    if(!got&&mine&&P)pr={have:P.total,goal:n};}
   else{const S=BD_SPECIAL[v];if(!S)return;svg=bdSpecialSVG(v,true);const x=P&&P.specials.find(y=>y.k===v);got=x?x.date:null;
     title=S.n+(x&&v==='anniv'?` · ${x.years} year${x.years===1?'':'s'}`:'')+(x&&x.count>1?` ×${x.count}`:'');why=BD_WHY[v]||S.d+'.';
     const G=BD_GOAL[v];
-    if(!got&&mine&&G&&currentUser){const c=DB.checkins.filter(r=>r.instructorId===currentUser.id&&!r.archived&&r.date>=BD_LAUNCH&&G[1](r)).length;
-      prog=`<div class="nx"><div style="display:flex;justify-content:space-between"><span><b>${c}</b> of ${G[0]}</span><span>${Math.max(0,G[0]-c)} to go</span></div><div class="bd-bar"><i style="width:${Math.min(100,Math.round(c/G[0]*100))}%"></i></div></div>`;}}
+    if(!got&&mine&&G&&currentUser)pr={have:DB.checkins.filter(r=>r.instructorId===currentUser.id&&!r.archived&&r.date>=BD_LAUNCH&&G[1](r)).length,goal:G[0]};}
   if(!got)svg=svg.replace('class="big"','class="big lockd"');
   const st=got?`<span class="st">Earned ${bdFmt(got)}${got.slice(0,4)!==todayStr().slice(0,4)?', '+got.slice(0,4):''}</span>`:`<span class="st lk">${who?'Not earned yet':'Locked'}</span>`;
+  // the badge: tilts under your finger; locked ones get a ring that fills to show how close you are
+  const C=515.2,pct=pr?Math.max(0,Math.min(1,pr.have/pr.goal)):0;
+  let art=`<div class="bd-tilt">${svg}<div class="gl"></div></div>`;
+  if(pr)art=`<div class="bd-pr"><svg class="ring" viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="82" fill="none" stroke="#e9ebef" stroke-width="7"/><circle class="fg" cx="88" cy="88" r="82" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>${art}<span class="lbl">${pr.have.toLocaleString()} of ${pr.goal.toLocaleString()} · ${Math.max(0,pr.goal-pr.have).toLocaleString()} to go</span></div>`;
   document.getElementById('bdCel')?.remove();
   const el=document.createElement('div');el.id='bdCel';el.className='info';el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
-  el.innerHTML=`<div class="cc"><div class="glow"></div>${svg}<h3>${title}</h3>${who?`<p>${ciEsc(who)}</p>`:''}${st}<div class="why"><b>What it's for</b>${why}</div>${prog}<button type="button" class="ok">Close</button></div>`;
+  el.innerHTML=`<div class="cc"><div class="glow"></div>${art}<h3>${title}</h3>${who?`<p>${ciEsc(who)}</p>`:''}${st}<div class="why"><b>What it's for</b>${why}</div><button type="button" class="ok">Close</button></div>`;
   el.addEventListener('click',e=>{if(e.target===el||e.target.classList.contains('ok')){el.classList.remove('show');setTimeout(()=>el.remove(),250);}});
-  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));
+  document.body.appendChild(el);requestAnimationFrame(()=>{el.classList.add('show');const fg=el.querySelector('.ring .fg');if(fg)requestAnimationFrame(()=>{fg.style.strokeDashoffset=String(C*(1-pct));});});
+  bdTilt(el.querySelector('.bd-tilt'));
+}
+function bdTilt(t){
+  if(!t)return;const reduce=holReduce();
+  const mv=e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    t.style.transform=`rotateY(${(x*36).toFixed(1)}deg) rotateX(${(-y*36).toFixed(1)}deg) scale(1.05)`;t.style.setProperty('--gx',((x+.5)*100).toFixed(0)+'%');t.style.setProperty('--gy',((y+.5)*100).toFixed(0)+'%');};
+  const end=()=>{t.style.transform='';};let touched=false;
+  t.addEventListener('pointerdown',e=>{touched=true;mv(e);});t.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||touched){touched=true;mv(e);}});
+  t.addEventListener('pointerup',end);t.addEventListener('pointerleave',end);t.addEventListener('pointercancel',end);
+  if(reduce)return;
+  // a short wobble so people notice it moves
+  let k=0;const id=setInterval(()=>{if(touched||!t.isConnected){clearInterval(id);return;}k+=.09;t.style.transform=`rotateY(${(Math.sin(k)*14).toFixed(1)}deg) rotateX(${(Math.cos(k*1.3)*6).toFixed(1)}deg)`;if(k>Math.PI*2){clearInterval(id);t.style.transform='';}},40);
 }
 function bdRanked(period){
   const b=DB.badges;if(!b||!Array.isArray(b.people))return null;
