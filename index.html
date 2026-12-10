@@ -928,7 +928,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.1</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.2</div>
   </div>
 </div>
 
@@ -5472,7 +5472,12 @@ document.querySelectorAll('input[name="ciTypeModal"]').forEach(r=>r.addEventList
 function openAddCheckinFor(instructorId,classId){
   editCheckinId=null;
   document.getElementById('modalCheckinTitle').textContent='Add Check-In';
-  document.getElementById('ciInstructorSel').innerHTML=sortedInstructors()
+  // Default to the class's first active instructor; never silently fall back to whoever is first in the list
+  const ciLive=id=>{const i=id&&getInstructor(id);return !!(i&&!i.archived);};
+  if(!ciLive(instructorId)&&classId){const cl=DB.classes.find(c=>c.id===classId);const ids=Array.isArray(cl&&cl.instructors)?cl.instructors:[];instructorId=ids.find(ciLive)||null;}
+  const CI_DEFAULT='6503a054-c365-468c-9213-9946f37be48b'; // Thomas Rozdzynski
+  if(!ciLive(instructorId))instructorId=ciLive(CI_DEFAULT)?CI_DEFAULT:null;
+  document.getElementById('ciInstructorSel').innerHTML=(instructorId?'':'<option value="" selected disabled>Choose instructor…</option>')+sortedInstructors()
     .map(i=>`<option value="${i.id}" ${i.id===instructorId?'selected':''}>${i.name}</option>`).join('');
   document.getElementById('ciClassSel').innerHTML=sortedClasses().map(cl=>`<option value="${cl.id}" ${cl.id===classId?'selected':''}>${cl.name}${classStartTime(cl)?' · '+(cl.schedule||''):''}</option>`).join('');
   document.querySelector('input[name="ciTypeModal"][value="own"]').checked=true;
@@ -5518,6 +5523,7 @@ function saveCheckin(force){
   const extra=type==='extra';
   const extraName=extra?document.getElementById('ciExtraName').value.trim().replace(/\s+/g,' '):'';
   const extraTeam=extra?document.getElementById('ciExtraTeam').value:'';
+  if(!iid){const w=document.getElementById('ciDupeWarning');w.textContent='Choose the instructor.';w.style.display='block';document.getElementById('ciInstructorSel').focus();return;}
   if(extra){
     const warn=document.getElementById('ciDupeWarning');
     const miss=!extraName?'Type what the extra was (e.g. Private lesson).':!extraTeam?'Choose the team this extra belongs to.':'';
