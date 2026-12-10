@@ -906,6 +906,79 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel .why{background:#f7f8fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:left;line-height:1.45}
 #bdCel .why b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:3px}
 .bd-tap{cursor:pointer}
+/* ── Year in Review (story viewer) ── */
+#yrView{position:fixed;inset:0;z-index:9600;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+#yrView.show{opacity:1}
+#yrView .scr{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media(min-width:520px){#yrView .scr{border-radius:26px;height:min(92vh,880px)}}
+#yrView .bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;display:flex;gap:4px;z-index:5}
+#yrView .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+#yrView .bars i b{display:block;height:100%;width:0;background:#fff}
+#yrView .bars i.done b{width:100%}
+#yrView .bars i.on b{animation:yrFill var(--dur,6s) linear forwards}
+@keyframes yrFill{to{width:100%}}
+#yrView .top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 24px);left:14px;right:8px;display:flex;align-items:center;gap:8px;z-index:6;font-size:12.5px;font-weight:700}
+#yrView .top .av{width:28px;height:28px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:10.5px;flex:none}
+#yrView .top .x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:4px 10px;cursor:pointer;opacity:.85}
+#yrView .tapl,#yrView .tapr{position:absolute;top:70px;bottom:0;z-index:4}
+#yrView .tapl{left:0;width:34%}#yrView .tapr{right:0;width:66%}
+#yrView .slide{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + 80px) 26px calc(env(safe-area-inset-bottom,0px) + 80px);display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+#yrView .slide.on{opacity:1}
+#yrView .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f5b81a;margin-bottom:8px}
+#yrView h2{font-family:'Syne',Inter,sans-serif;font-size:31px;line-height:1.08;margin:0 0 10px;font-weight:800}
+#yrView p{font-size:15px;line-height:1.5;opacity:.88;margin:0}
+#yrView .big{font-family:'Syne',Inter,sans-serif;font-weight:800;font-size:116px;line-height:.9;letter-spacing:-2px;margin:6px 0 6px}
+#yrView .on .rise{animation:yrRise .7s cubic-bezier(.2,1,.3,1) both}
+#yrView .on .d1{animation-delay:.15s}#yrView .on .d2{animation-delay:.35s}#yrView .on .d3{animation-delay:.6s}#yrView .on .d4{animation-delay:.85s}
+@keyframes yrRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#yrView .chips{display:flex;gap:8px;margin-top:18px}
+#yrView .chip{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;flex:1}
+#yrView .chip b{display:block;font-size:24px;font-family:'Syne',Inter,sans-serif}#yrView .chip small{font-size:11.5px;opacity:.8}
+#yrView .bg1{background:radial-gradient(circle at 80% 10%,#1a5cf5 0,transparent 55%),#0d0f12}
+#yrView .bg2{background:linear-gradient(160deg,#1a5cf5,#0b2a7a)}
+#yrView .bg3{background:linear-gradient(160deg,#0f766e,#053b37)}
+#yrView .bg4{background:linear-gradient(160deg,#6d28d9,#2e0f63)}
+#yrView .bg5{background:linear-gradient(160deg,#7f1d1d,#2b0909)}
+#yrView .bg6{background:radial-gradient(circle at 50% 30%,#3a2a05 0,#0d0f12 70%)}
+#yrView .bg7{background:linear-gradient(160deg,#111827,#0d0f12)}
+#yrView .mbars{display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:22px}
+#yrView .mbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;min-width:0}
+#yrView .mbars span{width:100%;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.25);height:0;transition:height .9s cubic-bezier(.2,1,.3,1)}
+#yrView .mbars .hi span{background:#f5b81a}#yrView .mbars small{font-size:10px;opacity:.75}#yrView .mbars b{font-size:12px}
+#yrView .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}
+#yrView .days div{text-align:center;font-size:11px;opacity:.85}
+#yrView .days i{display:block;height:50px;border-radius:8px;background:rgba(255,255,255,.12);margin-bottom:4px;position:relative;overflow:hidden}
+#yrView .days i b{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.55);border-radius:8px}
+#yrView .days .hi i b{background:#f5b81a}
+#yrView .team{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-top:10px}
+#yrView .team .av{width:40px;height:40px;border-radius:50%;background:#fff;color:#0f766e;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+#yrView .team b{display:block;font-size:15px}#yrView .team small{opacity:.8;font-size:12px}
+#yrView .tbar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:18px 0 14px}
+#yrView .trow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}#yrView .trow i{width:12px;height:12px;border-radius:4px}
+#yrView .ring{position:relative;width:200px;height:200px;margin:18px auto 10px}
+#yrView .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#yrView .ring .fg{transition:stroke-dashoffset 1.4s .3s cubic-bezier(.3,0,.2,1)}
+#yrView .ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#yrView .ring .n b{font-family:'Syne',Inter,sans-serif;font-size:48px}#yrView .ring .n small{font-size:11.5px;opacity:.8}
+#yrView .patches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+#yrView .patches .p{width:86px;text-align:center;font-size:11px}
+#yrView .patches svg{width:86px;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+#yrView .on .patches .p{animation:yrStamp .55s cubic-bezier(.3,0,.4,1) both}
+@keyframes yrStamp{0%{transform:scale(2.2) rotate(-12deg);opacity:0}70%{transform:scale(.95);opacity:1}100%{transform:none}}
+#yrView .intro-patch{margin-top:26px;width:112px}#yrView .intro-patch svg{width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+#yrView .share{position:absolute;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:none;gap:8px;z-index:7}
+#yrView .share.on{display:flex}
+#yrView .share button{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+#yrView .share .a{background:#f5b81a;color:#0d0f12}#yrView .share .b2{background:rgba(255,255,255,.16);color:#fff}
+#yrView .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.8}
+.yr-card{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px;margin-bottom:14px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 70%,#1a5cf5);color:#fff;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.yr-card .e{font-size:26px}.yr-card b{display:block;font-size:15.5px}.yr-card small{opacity:.78;font-size:12px}
+.yr-card .go{margin-left:auto;background:#f5b81a;color:#0d0f12;font-weight:800;border-radius:99px;padding:7px 13px;font-size:12px;white-space:nowrap}
+.yr-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 75%,#1a5cf5);color:#fff;font-size:13px}
+.yr-banner b{flex:1}.yr-banner .go{background:#f5b81a;color:#0d0f12;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.yr-banner .x{background:none;border:0;color:#fff;opacity:.7;font-size:18px;cursor:pointer;padding:0 4px}
+@media(prefers-reduced-motion:reduce){#yrView .on .rise,#yrView .on .patches .p{animation:none}#yrView .mbars span,#yrView .ring .fg,#yrView .slide{transition:none}}
+
 /* Badge animations: iron-on (celebration), shine (shelf), tilt + progress ring (popup), sparkle (new patches) */
 #bdCel .bd-ir{position:relative;display:inline-block}
 #bdCel .bd-ir svg.big{animation:bdStamp .55s .12s cubic-bezier(.3,0,.4,1) both}
@@ -961,7 +1034,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.4</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.5</div>
   </div>
 </div>
 
@@ -983,6 +1056,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
     </div>
   </div>
   <div id="holStrip" class="hol-strip" style="display:none"></div>
+  <div id="yrBanner"></div>
   <div class="nav-tabs" id="navTabs"></div>
   <div class="main-content">
 
@@ -1144,6 +1218,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
           <div id="profileReviews" style="margin-top:10px"></div>
         </div>
       </div>
+      <div id="yrWrap"></div>
       <div id="badgesWrap"></div>
       <div id="docsWrap" class="docs-card" style="display:none">
         <div class="docs-head" role="button" aria-expanded="false" onclick="toggleDocs()">
@@ -3255,7 +3330,7 @@ function openInstrReview(id){
           <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--slate)">Classes Off</div>
         </div>
       </div>
-      ${bdYearHTML(id,year)}
+      ${yrAdminBtn(id)}${bdYearHTML(id,year)}
       ${extras.length?`<div style="margin:-10px 0 18px;font-size:12px;color:#b45309;font-weight:600">★ Total includes ${extras.length} extra check-in${extras.length===1?'':'s'} added by admin (${[...new Set(extras.map(c=>c.extraName).filter(Boolean))].map(ciEsc).join(', ')})</div>`:''}
 
       ${earnsTime(i)?`<div style="background:var(--success-bg);border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;margin-bottom:20px">
@@ -3590,7 +3665,7 @@ function sessionLogoutNow(){
 });
 
 function doLogout(){setSession(null);Object.keys(_earnHist).forEach(k=>delete _earnHist[k]);_docsOpen=false;_toWho='mine';DB.reviews=[];_annPopped.clear();{const b=document.getElementById('instrAnnouncementBanner');if(b){b.innerHTML='';delete b.dataset.annKey;}}closeModal('modalReviews');closeModal('modalReviewForm');clearTimeout(_sessionTimer);clearTimeout(_sessionWarningTimer);currentUser=null;selectedClasses.clear();checkinDay='today';document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';showScreen('loginScreen');}
-function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
 async function changePassword(){
   const cur=document.getElementById('cpCurrent').value;
@@ -4308,6 +4383,7 @@ function renderProfilePage(){
   document.getElementById('cpPwHead').style.display=admin?'none':'flex';
   renderProfileCard();
   bdRenderProfile();
+  try{yrRenderProfile();}catch(e){}
   renderDocs();
 }
 function renderCheckinPage(){
@@ -7856,6 +7932,7 @@ async function bdLoad(){
   }catch(e){dbg('Badges: '+e.message,'#888');}
 }
 function bdRefreshViews(){
+  try{yrOnMain();if(document.getElementById('pageChangePass')?.classList.contains('active'))yrRenderProfile();}catch(e){}
   try{if(document.getElementById('pageChangePass')?.classList.contains('active'))bdRenderProfile();}catch(e){}
   try{const a=document.querySelector('.page.active');if(a&&['pageDashboard','pageReviews','pageInstructors','pageReports','pageMyHistory'].includes(a.id))rerenderActivePage();}catch(e){}
 }
@@ -7982,6 +8059,176 @@ function bdGlanceHTML(teams){
   const ms=recent.length?recent.slice(0,6).map(r=>`<div class="r bd-tap" role="button" onclick="bdShow('${r.kind}','${r.v}','${r.p.id}')">${r.svg}<div><b>${ciEsc(r.p.name)}</b><small>${r.what} · ${bdFmt(r.date)}</small></div></div>`).join(''):'<div class="r"><small>No new badges in the last 2 weeks.</small></div>';
   const top=R.length?R.map((r,i)=>`<div class="r"><span style="width:20px;text-align:center;font-weight:800;color:${['#b7791f','#8b939e','#b87333'][i]||'var(--slate)'}">${i+1}</span><div style="flex:1;min-width:0"><b>${ciEsc(r.p.name)}${bdMini(r.p.id)}</b><small>${r.c.h} of ${r.c.s} scheduled classes</small></div><b>${r.pct}%</b></div>`).join(''):'<div class="r"><small>Not enough classes yet this month.</small></div>';
   return `<div class="gl-two" style="margin-top:14px"><div><div class="gl-sect">Recent milestones</div><div class="gl-ms">${ms}</div></div><div><div class="gl-sect">Top this month <span>consistency</span></div><div class="gl-ms">${top}</div></div></div>`;
+}
+
+// ── Year in Review: story-style recap for each instructor, Dec 15 – Jan 31 ──
+const YR_FROM='12-15',YR_TO='01-31';
+const YR_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const YR_DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const YR_TEAM_COLORS={adults:'#1a5cf5',kids:'#db2777',fitness:'#0f766e',striking:'#dc2626',fis:'#f59e0b',roltv:'#7c3aed'};
+function yrYear(){const t=todayStr();return Number(t.slice(0,4))-(t.slice(5,7)==='01'?1:0);}
+function yrWindow(){const md=todayStr().slice(5);return md>=YR_FROM||md<=YR_TO;}
+function yrSeenKey(id){return STORE_KEY+'_yr_'+yrYear()+'_'+id;}
+function yrSeen(id){try{return !!localStorage.getItem(yrSeenKey(id));}catch(e){return false;}}
+function yrMarkSeen(id){try{localStorage.setItem(yrSeenKey(id),'1');}catch(e){}}
+// Same people as badges: active staff, not admin, not left out of missed check-in alerts
+function yrEligible(id){const i=getInstructor(id);return !!(i&&i.role!=='admin'&&!i.archived&&!i.slackExclude);}
+function yrSrv(id){const p=bdPerson(id);return p&&p.review&&p.review.year===yrYear()?p.review:null;}
+function yrLocalCount(id){const y=yrYear()+'-';return DB.checkins.filter(c=>c.instructorId===id&&!c.archived&&c.date.startsWith(y)).length;}
+function yrTotal(id){const s=yrSrv(id);return s?s.total:yrLocalCount(id);}
+function yrBadgesIn(P,y){if(!P)return [];y=String(y);return [...P.milestones.filter(m=>m.date.startsWith(y)).map(m=>({kind:'m',v:m.n,d:m.date})),...P.specials.filter(x=>x.date&&x.date.startsWith(y)).map(x=>({kind:'s',v:x.k,d:x.date}))].sort((a,b)=>a.d.localeCompare(b.d));}
+function yrMyP(){return currentUser?(bdMe()||bdPerson(currentUser.id)):null;}
+function yrRenderProfile(){
+  const w=document.getElementById('yrWrap');if(!w)return;
+  if(!currentUser||!yrWindow()||!yrEligible(currentUser.id)){w.innerHTML='';return;}
+  const n=yrTotal(currentUser.id);if(!n){w.innerHTML='';return;}
+  const b=yrBadgesIn(yrMyP(),yrYear()).length;
+  w.innerHTML=`<button type="button" class="yr-card" onclick="yrOpen()"><span class="e">🥋</span><span><b>Your ${yrYear()} in review</b><small>${n} class${n===1?'':'es'}${b?` · ${b} badge${b===1?'':'s'}`:''} · tap to watch</small></span><span class="go">Watch</span></button>`;
+}
+function yrOnMain(){
+  const el=document.getElementById('yrBanner');if(!el)return;
+  if(!currentUser||!yrWindow()||!yrEligible(currentUser.id)||yrSeen(currentUser.id)||!yrTotal(currentUser.id)){el.innerHTML='';return;}
+  el.innerHTML=`<div class="yr-banner"><span style="font-size:18px">🥋</span><b>Your ${yrYear()} in review is here</b><button type="button" class="go" onclick="yrOpen()">Watch</button><button type="button" class="x" aria-label="Dismiss" onclick="yrMarkSeen(currentUser.id);yrOnMain()">×</button></div>`;
+}
+function yrAdminBtn(id){
+  if(!currentUser||currentUser.role!=='admin'||!yrEligible(id))return '';
+  return `<button type="button" class="yr-card" style="margin:-4px 0 16px" onclick="yrOpen('${String(id).replace(/'/g,'')}')"><span class="e">🥋</span><span><b>${yrYear()} Year in Review</b><small>Watch what they'll see${yrWindow()?'':` from Dec 15`}</small></span><span class="go">▶ Watch</span></button>`;
+}
+// This year's check-ins for one person (fetched when the year isn't fully loaded, like in January)
+async function yrRows(id,ry){
+  const from=`${ry}-01-01`,to=`${ry}-12-31`;
+  const local=()=>DB.checkins.filter(c=>c.instructorId===id&&!c.archived&&c.date>=from&&c.date<=to);
+  if(checkinsLoadFrom()<=from)return local();
+  try{return (await supaFetchAll(`ROLCheckins?select=id,instructorId,classId,date,type,subForId,archived,extraName,extraTeam&instructorId=eq.${encodeURIComponent(id)}&date=gte.${from}&date=lte.${to}&order=date.asc`)).map(rowToCheckin).filter(c=>!c.archived);}
+  catch(e){return local();}
+}
+function yrMinutes(t){const m=String(t||'').match(/(\d{1,2}):(\d{2})\s*([AP])M/i);if(!m)return null;let h=+m[1]%12;if(/p/i.test(m[3]))h+=12;return h*60+ +m[2];}
+function yrCompute(I,rows,ry){
+  const id=String(I.id),first=(I.name||'').split(' ')[0]||I.name||'';
+  const srv=yrSrv(id);const P=(currentUser&&id===String(currentUser.id))?yrMyP():bdPerson(id);
+  const total=rows.length,sub=rows.filter(c=>c.type==='sub').length,extra=rows.filter(isExtra).length,own=total-sub-extra;
+  // months: from Jan (or the Oct 17 launch) to Dec (or this month)
+  const mc=Array(12).fill(0);rows.forEach(c=>mc[+c.date.slice(5,7)-1]++);
+  const launchY=+BD_LAUNCH.slice(0,4),startM=ry===launchY?+BD_LAUNCH.slice(5,7)-1:0;
+  const tY=+todayStr().slice(0,4),endM=ry<tY?11:+todayStr().slice(5,7)-1;
+  const months=[];for(let m=startM;m<=endM;m++)months.push({m,n:mc[m]});
+  const busy=months.reduce((a,b)=>b.n>a.n?b:a,months[0]||{m:0,n:0});
+  // weekdays + earliest class
+  const dw=Array(7).fill(0);rows.forEach(c=>dw[new Date(c.date+'T12:00:00').getDay()]++);
+  const topDay=dw.indexOf(Math.max(...dw));
+  let early=null;rows.forEach(c=>{if(isExtra(c))return;const cl=getClass(c.classId);const t=classStartTime(cl),mn=yrMinutes(t);if(mn!=null&&(!early||mn<early.mn))early={mn,t,name:cl.name};});
+  // teammates
+  const sf={};rows.forEach(c=>{if(c.type==='sub'&&c.subForId)sf[c.subForId]=(sf[c.subForId]||0)+1;});
+  const topSf=Object.entries(sf).sort((a,b)=>b[1]-a[1])[0];
+  const coverP=topSf?getInstructor(topSf[0]):null;
+  const covered=srv?srv.covered:DB.checkins.filter(c=>c.type==='sub'&&c.subForId===id&&c.instructorId!==id&&!c.archived&&c.date.startsWith(ry+'-')).length;
+  // teams
+  const tc={};rows.forEach(c=>{const t=isExtra(c)?c.extraTeam:(getClass(c.classId)||{}).team;const k=t||'other';tc[k]=(tc[k]||0)+1;});
+  const teams=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>({k,n,name:CI_TEAM_NAMES[k]||'Other',col:YR_TEAM_COLORS[k]||'#9ca3af'}));
+  // consistency + leaderboard spot
+  let cons=null;
+  if(srv&&srv.s>=5){const pct=Math.round(srv.h/srv.s*100);
+    const pool=(DB.badges&&DB.badges.people||[]).filter(p=>!bdExcluded(p.id)&&p.review&&p.review.year===ry&&p.review.s>=5).map(p=>({id:p.id,pct:Math.round(p.review.h/p.review.s*100),h:p.review.h}));
+    const rank=1+pool.filter(p=>p.pct>pct||(p.pct===pct&&p.h>srv.h)).length;
+    cons={pct,h:srv.h,s:srv.s,rank:pool.some(p=>p.id===id)?rank:null};}
+  const badges=yrBadgesIn(P,ry);
+  return {id,first,name:I.name,ry,total,own,sub,extra,months,busy,dw,topDay,early,coverP,coverN:topSf?topSf[1]:0,covered,teams,cons,badges,P};
+}
+function yrSlides(d){
+  const sinceTxt=d.ry===+BD_LAUNCH.slice(0,4)?'since Oct 17':'in '+d.ry;
+  const S=[];
+  const topTier=d.P&&d.P.tier?d.P.tier:0;
+  S.push({bg:'bg1',dur:5,h:()=>`<div class="k rise">RŌL Academy · ${d.ry}</div><h2 class="rise d1">${ciEsc(d.first)}, here's your ${d.ry} on the mats.</h2><p class="rise d2">Every class, every early morning, every time you covered for a teammate. Let's look back.</p>${topTier?`<div class="intro-patch rise d3">${bdTierSVG(topTier)}</div>`:''}`});
+  S.push({bg:'bg2',h:()=>`<div class="k rise">Classes taught</div><div class="big rise d1" data-count="${d.total}">0</div><p class="rise d2">class${d.total===1?'':'es'} taught ${sinceTxt}.</p><div class="chips rise d3"><div class="chip"><b>${d.own}</b><small>your classes</small></div><div class="chip"><b>${d.sub}</b><small>as a sub</small></div><div class="chip"><b>${d.extra}</b><small>extra${d.extra===1?'':'s'}</small></div></div>`});
+  if(d.months.length>=2&&d.busy.n){const mx=d.busy.n;S.push({bg:'bg7',h:()=>`<div class="k rise">Month by month</div><h2 class="rise d1">${YR_MONTHS[d.busy.m]} was your busiest month.</h2><p class="rise d2">${d.busy.n} class${d.busy.n===1?'':'es'} in ${YR_MONTHS[d.busy.m]}.</p><div class="mbars">${d.months.map(x=>`<div class="${x.m===d.busy.m?'hi':''}"><b>${x.n}</b><span data-h="${Math.round(x.n/mx*100)}"></span><small>${YR_MONTHS[x.m].slice(0,3)}</small></div>`).join('')}</div>`});}
+  if(d.total>=3){const mx=Math.max(...d.dw),N=YR_DAYS[d.topDay];S.push({bg:'bg4',h:()=>`<div class="k rise">Your day</div><h2 class="rise d1">${N}s belonged to you.</h2><p class="rise d2">${mx} class${mx===1?'':'es'} on ${N}s.${d.early?` Your earliest: <b>${ciEsc(d.early.t)} ${ciEsc(d.early.name)}</b>.`:''}</p><div class="days rise d3">${d.dw.map((n,i)=>`<div class="${i===d.topDay?'hi':''}"><i><b style="height:${Math.round(n/mx*100)}%"></b></i>${YR_DAYS[i].slice(0,3)}</div>`).join('')}</div>`});}
+  if(d.sub||d.covered){const ini=n=>String(n||'').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    const cf=d.coverP?d.coverP.name:'';const h=d.sub?(cf?`You had ${ciEsc(cf.split(' ')[0])}'s back.`:'You had your teammates\' backs.'):'Your teammates had your back.';
+    const p=d.sub?`You covered ${d.sub} class${d.sub===1?'':'es'} for teammates this year.`:`They covered ${d.covered} of your classes. That's what a team is for.`;
+    S.push({bg:'bg3',h:()=>`<div class="k rise">Teammates</div><h2 class="rise d1">${h}</h2><p class="rise d2">${p}</p>${cf?`<div class="team rise d3"><span class="av">${ini(cf)}</span><div><b>${ciEsc(cf)}</b><small>you covered ${d.coverN} of their classes</small></div></div>`:''}${d.covered?`<div class="team rise d4"><span class="av" style="font-size:18px">🤝</span><div><b>${d.covered} class${d.covered===1?'':'es'}</b><small>teammates covered for you</small></div></div>`:''}`});}
+  {const T=d.teams,nm=T.map(t=>t.name);const h=T.length===1?`All ${nm[0]}, all year.`:T[0].n/d.total<.5?`A mix of ${nm.slice(0,-1).slice(0,2).join(', ')} and ${nm[Math.min(2,nm.length-1)]}.`:T.length===2?`Mostly ${nm[0]}, with some ${nm[1]}.`:`Mostly ${nm[0]}, with some ${nm[1]} and ${nm[2]} mixed in.`;
+    S.push({bg:'bg7',h:()=>`<div class="k rise">Your teams</div><h2 class="rise d1">${h}</h2><div class="tbar rise d2">${T.map(t=>`<span style="flex:${t.n};background:${t.col}"></span>`).join('')}</div>${T.slice(0,5).map((t,i)=>`<div class="trow rise d${Math.min(4,i+2)}"><i style="background:${t.col}"></i><b style="flex:1">${t.name}</b><span>${t.n} class${t.n===1?'':'es'}</span></div>`).join('')}`});}
+  if(d.cons){const c=d.cons,medal=['🥇','🥈','🥉'][c.rank-1];S.push({bg:'bg5',h:()=>`<div class="k rise">Consistency</div><h2 class="rise d1">You checked in ${c.pct}% of your classes.</h2><div class="ring rise d2"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle class="fg" cx="100" cy="100" r="88" fill="none" stroke="#f5b81a" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9" data-p="${c.pct/100}"/></svg><div class="n"><b>${c.pct}%</b><small>${c.h} of ${c.s} scheduled</small></div></div>${medal?`<p class="rise d3" style="text-align:center">${medal} <b>#${c.rank} on the RŌL leaderboard</b></p>`:''}`});}
+  if(d.badges.length){const B=d.badges.slice(-6);const nx=d.P&&d.P.next?`Next up: <b>${d.P.next.toLocaleString()} classes</b>. ${(d.P.next-d.P.total).toLocaleString()} to go.`:'';
+    S.push({bg:'bg6',h:()=>`<div class="k rise">Badges</div><h2 class="rise d1">You earned ${d.badges.length} ${d.badges.length===1?'patch':'patches'} this year.</h2><div class="patches">${B.map((b,i)=>`<div class="p" style="animation-delay:${(.4+i*.3).toFixed(2)}s">${b.kind==='m'?bdTierSVG(b.v):bdSpecialSVG(b.v)}<div style="margin-top:4px;opacity:.85">${b.kind==='m'?b.v.toLocaleString()+' classes':BD_SPECIAL[b.v].n}<br>${bdFmt(b.d)}</div></div>`).join('')}</div>${nx?`<p class="rise d4" style="text-align:center;margin-top:18px">${nx}</p>`:''}`});}
+  S.push({bg:'bg1',dur:9,last:1,h:()=>`<div class="k rise">Thank you</div><h2 class="rise d1">Thank you for an amazing ${d.ry}, ${ciEsc(d.first)}.</h2><p class="rise d2">From all of us at RŌL Academy: thank you for showing up for your students and for your team.</p><p class="rise d3" style="margin-top:14px">See you on the mats in ${d.ry+1}. 🥋</p>`});
+  return S;
+}
+let YR=null;
+async function yrOpen(id){
+  if(!currentUser)return;id=String(id||currentUser.id);const I=getInstructor(id);if(!I)return;
+  const ry=yrYear();
+  document.getElementById('yrView')?.remove();
+  const v=document.createElement('div');v.id='yrView';v.setAttribute('role','dialog');v.setAttribute('aria-label','Year in review');
+  v.innerHTML=`<div class="scr bg1"><div class="ld">Loading your year…</div></div>`;document.body.appendChild(v);requestAnimationFrame(()=>v.classList.add('show'));
+  if(!DB.badges){try{await bdLoad();}catch(e){}}
+  const rows=await yrRows(id,ry);
+  if(!document.body.contains(v))return;
+  const d=yrCompute(I,rows,ry);
+  if(!d.total){v.remove();appAlert(`No check-ins yet for ${ry}.`,'Year in Review');return;}
+  if(id===String(currentUser.id)){yrMarkSeen(id);yrOnMain();}
+  const S=yrSlides(d);const ini=String(I.name||'').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  v.innerHTML=`<div class="scr"><div class="bars">${S.map(()=>'<i><b></b></i>').join('')}</div>
+    <div class="top"><span class="av">${ciEsc(ini)}</span>${id===String(currentUser.id)?'Your':ciEsc(d.first)+'\'s'} ${ry} at RŌL<button type="button" class="x" aria-label="Close">×</button></div>
+    <div class="tapl"></div><div class="tapr"></div>
+    ${S.map((s,i)=>`<div class="slide ${s.bg}" data-i="${i}"></div>`).join('')}
+    <div class="share"><button type="button" class="a">Save image</button>${navigator.share?'<button type="button" class="b2">Share</button>':''}</div></div>`;
+  YR={v,S,d,i:-1,t:null,start:0,left:0,down:0};
+  v.querySelector('.x').onclick=yrClose;
+  const hold=e=>{YR.down=performance.now();yrPause();};
+  const rel=dir=>e=>{const held=performance.now()-YR.down>280;if(held)yrResume();else yrGo(dir);};
+  ['tapl','tapr'].forEach((c,k)=>{const el=v.querySelector('.'+c);el.addEventListener('pointerdown',hold);el.addEventListener('pointerup',rel(k?1:-1));el.addEventListener('pointercancel',()=>yrResume());});
+  v.querySelector('.share .a').onclick=()=>yrImage(false);const sb=v.querySelector('.share .b2');if(sb)sb.onclick=()=>yrImage(true);
+  document.addEventListener('keydown',yrKey);
+  yrShowSlide(0);
+}
+function yrKey(e){if(!YR)return;if(e.key==='Escape')yrClose();else if(e.key==='ArrowRight')yrGo(1);else if(e.key==='ArrowLeft')yrGo(-1);}
+function yrClose(){if(!YR)return;clearTimeout(YR.t);const v=YR.v;YR=null;document.removeEventListener('keydown',yrKey);v.classList.remove('show');setTimeout(()=>v.remove(),250);}
+function yrGo(dir){if(!YR)return;const n=YR.i+dir;if(n<0){yrShowSlide(0);return;}if(n>=YR.S.length){return;}yrShowSlide(n);}
+function yrPause(){if(!YR)return;clearTimeout(YR.t);YR.left-=performance.now()-YR.start;const b=YR.v.querySelector('.bars i.on b');if(b)b.style.animationPlayState='paused';}
+function yrResume(){if(!YR)return;const b=YR.v.querySelector('.bars i.on b');if(b)b.style.animationPlayState='running';if(!YR.S[YR.i].last)yrTimer(Math.max(300,YR.left));}
+function yrTimer(ms){clearTimeout(YR.t);YR.left=ms;YR.start=performance.now();YR.t=setTimeout(()=>yrGo(1),ms);}
+function yrShowSlide(i){
+  const {v,S}=YR;YR.i=i;const dur=(S[i].dur||6)*1000;
+  [...v.querySelectorAll('.bars i')].forEach((b,k)=>{b.className=k<i?'done':k===i?'on':'';b.style.setProperty('--dur',dur+'ms');const x=b.firstChild;x.style.animation='none';x.style.animationPlayState='';void x.offsetWidth;x.style.animation='';});
+  v.querySelectorAll('.slide').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)e.innerHTML=S[k].h();else if(Math.abs(k-i)>0)e.innerHTML='';});
+  v.querySelector('.share').classList.toggle('on',!!S[i].last);
+  const el=v.querySelector(`.slide[data-i="${i}"]`);const reduce=holReduce();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.querySelectorAll('[data-h]').forEach(s=>s.style.height=s.dataset.h+'%');
+    el.querySelectorAll('.fg[data-p]').forEach(c=>c.style.strokeDashoffset=String(552.9*(1-c.dataset.p)));
+    el.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count;if(reduce){c.textContent=n;return;}const t0=performance.now();const f=t=>{const p=Math.min(1,Math.max(0,(t-t0-200)/1100));c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1&&c.isConnected)requestAnimationFrame(f);};requestAnimationFrame(f);});
+  }));
+  if(!S[i].last)yrTimer(dur);else clearTimeout(YR.t);
+}
+// A 1080×1920 summary card people can save or post
+async function yrImage(share){
+  if(!YR)return;const d=YR.d;
+  try{await Promise.all([document.fonts.load('800 100px Syne'),document.fonts.load('700 40px Inter'),document.fonts.load('400 40px Inter')]);}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0d0f12');g.addColorStop(.6,'#13204a');g.addColorStop(1,'#1a5cf5');x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,700);g.addColorStop(0,'rgba(26,92,245,.55)');g.addColorStop(1,'rgba(26,92,245,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const SY="'Syne', Inter, sans-serif",IN="Inter, system-ui, sans-serif";
+  x.fillStyle='#f5b81a';x.font=`700 34px ${IN}`;x.letterSpacing='6px';x.fillText(`MY ${d.ry} AT RŌL ACADEMY`,90,200);x.letterSpacing='0px';
+  x.fillStyle='#fff';x.font=`800 104px ${SY}`;x.fillText(d.name.length>16?d.first:d.name,90,330);
+  x.font=`800 380px ${SY}`;x.fillText(String(d.total),76,740);
+  x.font=`400 46px ${IN}`;x.globalAlpha=.85;x.fillText(`classes taught ${d.ry===+BD_LAUNCH.slice(0,4)?'since Oct 17':'in '+d.ry}`,90,830);x.globalAlpha=1;
+  const box=(bx,by,bw,big,small)=>{x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.roundRect(bx,by,bw,170,28);x.fill();x.fillStyle='#fff';x.font=`800 72px ${SY}`;x.fillText(big,bx+34,by+92);x.font=`400 32px ${IN}`;x.globalAlpha=.8;x.fillText(small,bx+34,by+140);x.globalAlpha=1;};
+  const bw=(W-180-40)/3;box(90,900,bw,String(d.own),'your classes');box(90+bw+20,900,bw,String(d.sub),'as a sub');box(90+2*(bw+20),900,bw,String(d.extra),'extras');
+  let yy=1160;
+  const line=(label,val)=>{x.fillStyle='#fff';x.globalAlpha=.75;x.font=`400 34px ${IN}`;x.fillText(label,90,yy);x.globalAlpha=1;x.font=`700 46px ${IN}`;x.fillText(val,90,yy+60);yy+=140;};
+  if(d.cons)line('Checked in',`${d.cons.pct}% of my classes${d.cons.rank&&d.cons.rank<=3?` · #${d.cons.rank} on the leaderboard`:''}`);
+  if(d.busy&&d.busy.n&&d.months.length>=2)line('Busiest month',`${YR_MONTHS[d.busy.m]} · ${d.busy.n} classes`);
+  if(d.badges.length){const B=d.badges.slice(-5);x.fillStyle='#fff';x.globalAlpha=.75;x.font=`400 34px ${IN}`;x.fillText(`Badges earned · ${d.badges.length}`,90,yy);x.globalAlpha=1;
+    const imgs=await Promise.all(B.map(b=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);const svg=(b.kind==='m'?bdTierSVG(b.v):bdSpecialSVG(b.v)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" ');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);})));
+    imgs.forEach((im,k)=>{if(im)x.drawImage(im,90+k*176,yy+30,160,160);});yy+=240;}
+  x.fillStyle='#fff';x.globalAlpha=.7;x.font=`700 34px ${IN}`;x.fillText('RŌL Academy · Orland Park, IL',90,H-110);x.globalAlpha=1;
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
+  const file=new File([blob],`rol-${d.ry}-year-in-review.png`,{type:'image/png'});
+  if(share||(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]}))){
+    try{await navigator.share({files:[file],title:`My ${d.ry} at RŌL Academy`});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
 }
 // ── Year Summary ──
 function bdYearHTML(id,year){
