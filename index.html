@@ -1034,7 +1034,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.5</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.6</div>
   </div>
 </div>
 
@@ -7928,7 +7928,7 @@ async function bdLoad(){
   if(!_session)return;
   try{const res=await fetch(SUPA_URL+'/functions/v1/staff-badges',{method:'POST',headers:await adminFnHeaders(),body:'{}'});
     if(!res.ok)throw new Error('HTTP '+res.status);DB.badges=await res.json();
-    bdRefreshViews();bdCheckNew();bdAnnounce(true);
+    bdRefreshViews();bdCheckNew();
   }catch(e){dbg('Badges: '+e.message,'#888');}
 }
 function bdRefreshViews(){
@@ -7936,14 +7936,10 @@ function bdRefreshViews(){
   try{if(document.getElementById('pageChangePass')?.classList.contains('active'))bdRenderProfile();}catch(e){}
   try{const a=document.querySelector('.page.active');if(a&&['pageDashboard','pageReviews','pageInstructors','pageReports','pageMyHistory'].includes(a.id))rerenderActivePage();}catch(e){}
 }
-let _bdAnnT=0;
-async function bdAnnounce(onLoad){
-  if(!_session||Date.now()-_bdAnnT<(onLoad?60000:15000))return;_bdAnnT=Date.now();
-  try{await fetch(SUPA_URL+'/functions/v1/staff-badges',{method:'POST',headers:await adminFnHeaders(),body:JSON.stringify({action:'announce'})});}catch(e){}
-}
+// Badges are not posted to Slack (Slack is only for missed check-ins and announcements)
 // When the main screen opens: record what's already earned (first run) and fetch everyone's badges if we don't have them yet
 function bdOnMain(){if(!currentUser)return;bdCheckNew();if(!DB.badges)bdLoad();}
-function bdAfterCheckin(){bdCheckNew();setTimeout(()=>{bdLoad();},2500);setTimeout(()=>bdAnnounce(false),3000);}
+function bdAfterCheckin(){bdCheckNew();setTimeout(()=>{bdLoad();},2500);}
 // Celebrate a badge the first time this person sees it on this device. On the very first run, everything already earned is just recorded.
 function bdCheckNew(){
   if(!currentUser||currentUser.role==='admin')return;
