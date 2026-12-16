@@ -665,6 +665,34 @@ details.rv-yr[open] .rv-chev{transform:rotate(90deg)}
 .ann-instructor .ann-title{font-size:12px;}
 .ann-instructor.ann-update{background:var(--success-bg);border-left-color:#16a34a;--ann-glow:22,163,74;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;border-top:0;border-right:0;border-bottom:0;display:block;}
 .ann-instructor.ann-update .ann-title{color:var(--success-ink);}
+/* ── New version: bar on every page, header pill, What's new, admin "waiting to publish" ── */
+.upd-bar{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.35;animation:updIn .35s ease-out}
+.upd-bar b{display:block;font-size:13.5px}.upd-bar small{display:block;opacity:.85;font-size:12px}
+.upd-bar .txt{flex:1;min-width:0}
+.upd-bar .go{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.upd-bar.new{background:var(--success-bg);color:var(--success-ink);border:1px solid #bbf7d0}
+.upd-bar.new .go{background:#16a34a;color:#fff}
+.upd-bar.pub{background:#fff7e6;color:#7a4b00;border:1px solid #fde4a8}
+.upd-bar.pub .go{background:#f5b81a;color:#0d0f12}
+.upd-bar .x{background:none;border:0;font-size:18px;line-height:1;color:inherit;opacity:.6;cursor:pointer;padding:0 2px}
+@keyframes updIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.upd-pill{display:none;align-items:center;gap:6px;border:0;border-radius:99px;background:#16a34a;color:#fff;font:inherit;font-size:12px;font-weight:800;padding:6px 11px;cursor:pointer}
+.upd-pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:updDot 1.6s ease-in-out infinite}
+@keyframes updDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+#wnView{position:fixed;inset:0;z-index:9500;background:rgba(13,15,18,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+#wnView.show{opacity:1}
+#wnView .sh{background:#fff;width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateY(30px);transition:transform .3s cubic-bezier(.2,1,.3,1);max-height:85vh;overflow:auto}
+@media(min-width:520px){#wnView{align-items:center}#wnView .sh{border-radius:22px}}
+#wnView.show .sh{transform:none}
+#wnView .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+#wnView h3{margin:4px 0 14px;font-size:21px}
+#wnView ul{list-style:none;margin:0;padding:0}
+#wnView li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #f1f2f4;font-size:14px;line-height:1.45;color:var(--ink2)}
+#wnView li:first-child{border-top:0}
+#wnView li .e{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center}
+#wnView li b{display:block;color:var(--ink)}
+#wnView .ok{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:14px;background:var(--primary);color:#fff;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.upd-bar,.upd-pill i{animation:none}#wnView,#wnView .sh{transition:none}}
 .ann-instructor .ann-body{font-size:12px;}
 
 /* MOBILE */
@@ -1034,7 +1062,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.6</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.7</div>
   </div>
 </div>
 
@@ -1047,6 +1075,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       <span class="hdr-sub">Check-In</span>
     </div>
     <div class="header-right">
+      <button id="updPill" class="upd-pill" type="button" onclick="applyUpdate()" title="A new version is ready. Tap to restart" aria-label="Update to the new version"><i></i>Update</button>
       <button id="refreshBtn" class="header-logout" onclick="refreshData(true)" title="Get the latest data" aria-label="Refresh"><span class="rf-ico">↻</span></button>
       <button id="auditLogBtn" class="header-logout" onclick="openAuditLog()" style="display:none" title="View audit log">📋 Audit</button>
       <button id="adminPwBtn" class="header-logout" onclick="switchPage('pageChangePass')" style="display:none" title="Change your password" aria-label="Change password">🔑</button>
@@ -1056,18 +1085,14 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
     </div>
   </div>
   <div id="holStrip" class="hol-strip" style="display:none"></div>
+  <div id="updBar"></div>
+  <div id="pubBar"></div>
   <div id="yrBanner"></div>
   <div class="nav-tabs" id="navTabs"></div>
   <div class="main-content">
 
     <!-- INSTRUCTOR: CHECK-IN -->
     <div class="page" id="pageCheckin">
-      <div id="updateBannerWrap" style="display:none;margin-bottom:12px">
-        <button type="button" class="ann-instructor ann-update ann-pop" onclick="applyUpdate()">
-          <div class="ann-title"><span class="ann-icon">🔄</span> New version available</div>
-          <div class="ann-body" style="margin-top:4px">Tap here to restart and load it. You'll stay signed in.</div>
-        </button>
-      </div>
       <div id="instrAnnouncementBannerWrap" style="display:none;margin-bottom:16px">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:6px">📢 Important Announcements</div>
         <div id="instrAnnouncementBanner"></div>
@@ -3665,7 +3690,7 @@ function sessionLogoutNow(){
 });
 
 function doLogout(){setSession(null);Object.keys(_earnHist).forEach(k=>delete _earnHist[k]);_docsOpen=false;_toWho='mine';DB.reviews=[];_annPopped.clear();{const b=document.getElementById('instrAnnouncementBanner');if(b){b.innerHTML='';delete b.dataset.annKey;}}closeModal('modalReviews');closeModal('modalReviewForm');clearTimeout(_sessionTimer);clearTimeout(_sessionWarningTimer);currentUser=null;selectedClasses.clear();checkinDay='today';document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';showScreen('loginScreen');}
-function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}try{showUpdateBanner();wnCheck();pubCheck();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
 async function changePassword(){
   const cur=document.getElementById('cpCurrent').value;
@@ -4813,7 +4838,6 @@ function placeAnnouncements(){
   const pg=document.getElementById(pageId);if(!pg)return;
   const head=pg.querySelector(':scope > .page-head');
   if(head){if(head.nextElementSibling!==wrap)head.after(wrap);}else if(pg.firstElementChild!==wrap)pg.prepend(wrap);
-  const up=document.getElementById('updateBannerWrap');if(up&&wrap.previousElementSibling!==up)wrap.before(up);
 }
 function renderAnnouncementsBanner(){
   const banner=document.getElementById('instrAnnouncementBanner'),wrap=document.getElementById('instrAnnouncementBannerWrap');
@@ -7440,10 +7464,12 @@ async function fetchLatestVersion(){
   const m=(await res.text()).match(/class="login-foot"[^>]*>[^<]*v(\d{4}\.\d+\.\d+)/);
   return m?m[1]:'';
 }
-let _updateReady='',_lastUpdateCheck=0;
+let _updateReady='',_lastUpdateCheck=0,_liveVer='';
 async function checkForUpdate(){
   _lastUpdateCheck=Date.now();
   let latest='';try{latest=await fetchLatestVersion();}catch(e){return;}
+  if(latest)_liveVer=latest;
+  try{pubCheck();}catch(e){}
   if(!latest||!versionNewer(latest,appVersion()))return;
   _updateReady=latest;
   if(!currentUser){
@@ -7452,9 +7478,60 @@ async function checkForUpdate(){
   }
   showUpdateBanner();
 }
+// Shown on every page (and as a pill in the header) for everyone once a newer version is live
 function showUpdateBanner(){
-  const w=document.getElementById('updateBannerWrap');if(!w||!_updateReady)return;
-  placeAnnouncements();w.style.display='block';
+  if(!_updateReady||!currentUser)return;
+  const b=document.getElementById('updBar');
+  if(b)b.innerHTML=`<div class="upd-bar new" role="status"><span style="font-size:20px">🔄</span><span class="txt"><b>New version available</b><small>v${_updateReady} is ready. Restart to get it. You'll stay signed in.</small></span><button type="button" class="go" onclick="applyUpdate()">Restart</button></div>`;
+  const p=document.getElementById('updPill');if(p)p.style.display='inline-flex';
+}
+// ── What's new: shown once per person after they move to a newer version ──
+// Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
+const RELEASE_NOTES=[
+  {v:'2026.12.7',notes:[
+    {e:'🔄',t:'Update notices everywhere',d:'When a new version is out you\'ll see it at the top of every page, with an Update button in the header.',who:'all'},
+    {e:'🥋',t:'Milestone badges',d:'Earn a Gi patch at 10, 25, 50, 100 classes and beyond, plus special badges. See them on your Profile and tap any badge to see what it\'s for.',who:'all'},
+    {e:'🏆',t:'Leaderboard',d:'Profile now has a consistency leaderboard for the month, year and all time.',who:'all'},
+    {e:'🎬',t:'Your 2026 in review',d:'From Dec 15, watch your year on the mats from the card on your Profile.',who:'all'},
+    {e:'⏳',t:'Publish reminder',d:'Admins see a note when a new version is on GitHub but not yet published in Netlify.',who:'admin'},
+  ]},
+];
+function wnKey(){return STORE_KEY+'_seenVer_'+(currentUser?currentUser.id:'');}
+function wnCheck(){
+  if(!currentUser)return;const cur=appVersion();if(!cur)return;
+  let seen='';try{seen=localStorage.getItem(wnKey())||'';}catch(e){return;}
+  // first time on this device: show only the newest notes
+  if(!seen)seen=RELEASE_NOTES[1]?RELEASE_NOTES[1].v:'0.0.0';
+  if(!versionNewer(cur,seen))return;
+  const admin=currentUser.role==='admin';
+  const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,2);
+  const items=rel.flatMap(r=>r.notes).filter(n=>n.who==='all'||(admin&&n.who==='admin'));
+  try{localStorage.setItem(wnKey(),cur);}catch(e){}
+  if(items.length)wnShow(cur,items);
+}
+function wnShow(ver,items){
+  document.getElementById('wnView')?.remove();
+  const el=document.createElement('div');el.id='wnView';el.setAttribute('role','dialog');el.setAttribute('aria-label',"What's new");
+  el.innerHTML=`<div class="sh"><div class="k">Updated to v${ciEsc(ver)}</div><h3>What's new</h3><ul>${items.map(n=>`<li><span class="e">${n.e}</span><span><b>${ciEsc(n.t)}</b>${ciEsc(n.d)}</span></li>`).join('')}</ul><button type="button" class="ok">Got it</button></div>`;
+  el.addEventListener('click',e=>{if(e.target===el||e.target.classList.contains('ok')){el.classList.remove('show');setTimeout(()=>el.remove(),250);}});
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));
+}
+// ── Admin only: a newer version is on GitHub but hasn't been published in Netlify yet ──
+const PUB_SRC='https://raw.githubusercontent.com/rozdzynski/rolcheckin/main/index.html';
+const PUB_NETLIFY='https://app.netlify.com/sites/rolcheckin/deploys';
+let _pubT=0,_pubVer='',_pubHide='';
+async function pubCheck(force){
+  if(!currentUser||currentUser.role!=='admin'||!/^https?:/.test(location.protocol))return pubRender();
+  if(!force&&Date.now()-_pubT<15*60*1000)return pubRender();
+  _pubT=Date.now();
+  try{const res=await fetch(PUB_SRC+'?t='+Date.now(),{cache:'no-store'});if(res.ok){const m=(await res.text()).match(/class="login-foot"[^>]*>[^<]*v(\d{4}\.\d+\.\d+)/);_pubVer=m?m[1]:'';}}catch(e){}
+  pubRender();
+}
+function pubRender(){
+  const b=document.getElementById('pubBar');if(!b)return;
+  const live=_liveVer||appVersion();
+  if(!currentUser||currentUser.role!=='admin'||!_pubVer||!versionNewer(_pubVer,live)||_pubHide===_pubVer){b.innerHTML='';return;}
+  b.innerHTML=`<div class="upd-bar pub" role="status"><span style="font-size:20px">⏳</span><span class="txt"><b>v${_pubVer} is ready but not live yet</b><small>Live now: v${live}. Publish the newest deploy in Netlify.</small></span><a class="go" href="${PUB_NETLIFY}" target="_blank" rel="noopener">Open Netlify</a><button type="button" class="x" aria-label="Hide" onclick="_pubHide=_pubVer;pubRender()">×</button></div>`;
 }
 function applyUpdate(){
   try{
