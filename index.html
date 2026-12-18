@@ -1074,7 +1074,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.8</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.9</div>
   </div>
 </div>
 
@@ -1506,6 +1506,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       <div id="annPaneAnn">
         <div id="holAdminCard"></div>
         <div id="smartAdminCard"></div>
+        <div id="pushAdminCard"></div>
         <div id="announcementsActive"></div>
         <div style="margin-top:20px" id="announcementsExpired"></div>
       </div>
@@ -4876,7 +4877,7 @@ function annIcon(priority){
 }
 
 function renderAnnouncements(){
-  holRenderAdmin();smRenderAdmin();
+  holRenderAdmin();smRenderAdmin();try{pnRenderAdmin();}catch(e){}
   const today=todayStr();
   const scheduled=DB.announcements.filter(a=>a.active&&(!a.expiresAt||a.expiresAt>=today)&&annScheduled(a))
     .sort((a,b)=>a.publishAt.localeCompare(b.publishAt));
@@ -7468,7 +7469,7 @@ function appConfirm(title, msg, okLabel, okClass, onOk){
 
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
-// 10 minutes before each of their own classes, only if they haven't checked in (skips time off and closures).
+// 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
 // iPhone: works only from the Home Screen app (iOS 16.4+).
 const PN_FN=SUPA_URL+'/functions/v1/checkin-push';
 const pnB64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));};
@@ -7511,10 +7512,11 @@ function pnRender(refresh=true){
       ?'<div class="pn-note warn">On iPhone, add the app to your Home Screen first: tap <b>Share</b> → <b>Add to Home Screen</b>, then open RŌL Check-In from there and come back here.</div>'
       :'<div class="pn-note warn">This browser can\'t show notifications. Try the app on your phone.</div>';}
   else if(Notification.permission==='denied'){sw=false;note='<div class="pn-note warn">Notifications are blocked for this app. Turn them on in your phone\'s <b>Settings → Notifications → RŌL Check-In</b>, then come back here.</div>';}
+  if(!pnAdminOn())note+='<div class="pn-note warn">Check-in notifications are turned off for everyone right now.</div>';
   if(_pnState.msg)note+=`<div class="pn-note">${_pnState.msg}</div>`;
   const on=_pnState.on&&sw;
   w.innerHTML=`<div class="bd-card"><div class="bd-h">Check-in notifications</div>
-    <div class="pn-row"><span class="t"><b>${on?'On':'Off'}</b>Get a reminder 10 minutes before your class if you haven't checked in yet.</span>
+    <div class="pn-row"><span class="t"><b>${on?'On':'Off'}</b>If you haven't checked in, get a reminder 15 min before your class and 15 min after it starts.</span>
     <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Check-in notifications" ${!sw||_pnState.busy||!_pnState.checked?'disabled':''} onclick="pnToggle()"></button></div>
     ${note}${on?'<button type="button" class="pn-test" onclick="pnTest()" '+(_pnState.busy?'disabled':'')+'>Send a test notification</button>':''}</div>`;
   if(refresh&&!_pnState.checked)pnRefresh().then(()=>pnRender(false));
@@ -7538,6 +7540,27 @@ async function pnToggle(){
     }
   }catch(e){_pnState.msg='Couldn\'t change notifications: '+ciEsc(e.message||String(e));}
   finally{_pnState.busy=false;pnRender(false);}
+}
+// Admin: on/off for everyone (next to Smart check-in). Stored as ROLConfig app.push; the server checks it before sending.
+function pnAdminOn(){try{const v=(DB.appConfig||{})['app.push'];return v?JSON.parse(v).enabled!==false:true;}catch(e){return true;}}
+let _pnStats=null;
+function pnRenderAdmin(){
+  const el=document.getElementById('pushAdminCard');if(!el)return;
+  if(!currentUser||currentUser.role!=='admin'){el.innerHTML='';return;}
+  const on=pnAdminOn();
+  const st=_pnStats?`${_pnStats.people} ${_pnStats.people===1?'person has':'people have'} it on (${_pnStats.phones} phone${_pnStats.phones===1?'':'s'}).`:'';
+  el.innerHTML=`<div class="hol-admin"><div class="m"><b>🔔 Check-in notifications</b>
+    <small>${on?'On for everyone.':'Off for everyone. No notifications are sent.'} ${st}</small>
+    <small>If someone hasn't checked in, their phone gets a reminder 15 min before their class and 15 min after it starts. Each person turns it on for their phone in Profile. Skipped on days off, holidays and closures, and when a sub is covering.</small></div>
+    <button type="button" class="hol-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Check-in notifications for everyone" onclick="pnSaveAdmin(${!on})"></button></div>`;
+  if(!_pnStats){_pnStats={people:0,phones:0,loading:1};pnCall({action:'stats'}).then(r=>{_pnStats={people:r.people||0,phones:r.phones||0};pnRenderAdmin();}).catch(()=>{_pnStats=null;});}
+}
+async function pnSaveAdmin(on){
+  DB.appConfig=DB.appConfig||{};const prev=DB.appConfig['app.push'];
+  DB.appConfig['app.push']=JSON.stringify({enabled:!!on});pnRenderAdmin();
+  try{await supaFetch('ROLConfig?on_conflict=key',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key:'app.push',value:DB.appConfig['app.push'],updated_at:new Date().toISOString()})});
+    logAuditAction(on?'Turned on':'Turned off','Setting','Check-in notifications','');}
+  catch(e){DB.appConfig['app.push']=prev;pnRenderAdmin();showSaveErrorToast("Couldn't save the notifications setting. Please try again.");}
 }
 async function pnTest(){
   _pnState.busy=true;pnRender(false);
@@ -7584,8 +7607,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
-  {v:'2026.12.8',notes:[
-    {e:'🔔',t:'Check-in notifications',d:'Turn them on in Profile to get a reminder 10 minutes before your class if you haven\'t checked in. On iPhone, open the app from your Home Screen first.',who:'all'},
+  {v:'2026.12.9',notes:[
+    {e:'🔔',t:'Check-in notifications',d:'Turn them on in Profile. If you haven\'t checked in, your phone reminds you 15 minutes before your class and 15 minutes after it starts. On iPhone, open the app from your Home Screen first.',who:'all'},
+    {e:'⚙️',t:'On/off for everyone',d:'Admins can turn check-in notifications off for everyone on the Announcements page, next to Smart check-in.',who:'admin'},
   ]},
   {v:'2026.12.7',notes:[
     {e:'🔄',t:'Update notices everywhere',d:'When a new version is out you\'ll see it at the top of every page, with an Update button in the header.',who:'all'},
