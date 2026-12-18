@@ -934,6 +934,18 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel .why{background:#f7f8fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:left;line-height:1.45}
 #bdCel .why b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:3px}
 .bd-tap{cursor:pointer}
+/* ── Check-in notifications (Profile card) ── */
+.pn-row{display:flex;align-items:center;gap:12px}
+.pn-row .t{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.45}
+.pn-row .t b{display:block;font-size:14.5px;color:var(--ink)}
+.pn-sw{position:relative;width:50px;height:30px;flex:none;border:0;border-radius:99px;background:#d1d5db;cursor:pointer;transition:background .2s;padding:0}
+.pn-sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.pn-sw.on{background:#16a34a}.pn-sw.on::after{transform:translateX(20px)}
+.pn-sw:disabled{opacity:.55;cursor:default}
+.pn-note{margin-top:10px;font-size:12.5px;line-height:1.45;border-radius:10px;padding:9px 11px;background:#f7f8fa;color:var(--ink2)}
+.pn-note.warn{background:#fff7e6;color:#7a4b00}
+.pn-test{margin-top:10px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.pn-sw,.pn-sw::after{transition:none}}
 /* ── Year in Review (story viewer) ── */
 #yrView{position:fixed;inset:0;z-index:9600;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
 #yrView.show{opacity:1}
@@ -1062,7 +1074,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.7</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.8</div>
   </div>
 </div>
 
@@ -1243,6 +1255,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
           <div id="profileReviews" style="margin-top:10px"></div>
         </div>
       </div>
+      <div id="pushWrap"></div>
       <div id="yrWrap"></div>
       <div id="badgesWrap"></div>
       <div id="docsWrap" class="docs-card" style="display:none">
@@ -3690,7 +3703,7 @@ function sessionLogoutNow(){
 });
 
 function doLogout(){setSession(null);Object.keys(_earnHist).forEach(k=>delete _earnHist[k]);_docsOpen=false;_toWho='mine';DB.reviews=[];_annPopped.clear();{const b=document.getElementById('instrAnnouncementBanner');if(b){b.innerHTML='';delete b.dataset.annKey;}}closeModal('modalReviews');closeModal('modalReviewForm');clearTimeout(_sessionTimer);clearTimeout(_sessionWarningTimer);currentUser=null;selectedClasses.clear();checkinDay='today';document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';showScreen('loginScreen');}
-function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}try{showUpdateBanner();wnCheck();pubCheck();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}try{showUpdateBanner();wnCheck();pubCheck();}catch(e){}try{pnApplyPending();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
 async function changePassword(){
   const cur=document.getElementById('cpCurrent').value;
@@ -4409,6 +4422,7 @@ function renderProfilePage(){
   renderProfileCard();
   bdRenderProfile();
   try{yrRenderProfile();}catch(e){}
+  try{pnRender();}catch(e){}
   renderDocs();
 }
 function renderCheckinPage(){
@@ -7451,6 +7465,88 @@ function appConfirm(title, msg, okLabel, okClass, onOk){
   document.getElementById('confirmCancelBtn').style.display='';
   openModal('modalConfirm');
 }
+
+// ══ CHECK-IN NOTIFICATIONS (Web Push) ══
+// Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
+// 10 minutes before each of their own classes, only if they haven't checked in (skips time off and closures).
+// iPhone: works only from the Home Screen app (iOS 16.4+).
+const PN_FN=SUPA_URL+'/functions/v1/checkin-push';
+const pnB64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));};
+const pnIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pnStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+const pnSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let _pnState={on:false,busy:false,msg:'',checked:false};
+let _pnPending=null;
+// service worker: needed for notifications (no caching, so updates work as before)
+if('serviceWorker' in navigator&&/^https:$|^http:$/.test(location.protocol)&&location.hostname!==''){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(e=>dbg('SW: '+e.message,'#b84c2e'));});
+  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='checkin'&&d.classId){_pnPending=String(d.classId);pnApplyPending();}});
+}
+// opened from a notification: /?checkin=<classId>
+try{const q=new URLSearchParams(location.search);const c=q.get('checkin');if(c){_pnPending=c;q.delete('checkin');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}}catch(e){}
+function pnApplyPending(){
+  if(!_pnPending||!currentUser||currentUser.role==='admin')return;
+  const id=_pnPending;_pnPending=null;
+  const tab=document.querySelector('#navTabs .nav-tab[data-page="pageCheckin"]');
+  try{switchPage('pageCheckin',tab);}catch(e){}
+  try{if(checkinDay!=='today')setCheckinDay('today');}catch(e){}
+  setTimeout(()=>{
+    const done=DB.checkins.some(c=>c.instructorId===currentUser.id&&c.date===todayStr()&&c.classId===id&&!c.archived);
+    if(!done&&!selectedClasses.has(id)&&getClass(id)){try{toggleClass(id);}catch(e){}}
+    const card=document.querySelector('#classGrid .selected');if(card)card.scrollIntoView({block:'center',behavior:'smooth'});
+  },250);
+}
+async function pnCall(body){const r=await fetch(PN_FN,{method:'POST',headers:await adminFnHeaders(),body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Error '+r.status));return j;}
+async function pnRefresh(){
+  if(!pnSupported()){_pnState.checked=true;return;}
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+    _pnState.on=!!sub&&Notification.permission==='granted'&&!!(await pnCall({action:'status',endpoint:sub.endpoint})).on;}catch(e){}
+  _pnState.checked=true;
+}
+function pnRender(refresh=true){
+  const w=document.getElementById('pushWrap');if(!w)return;
+  if(!currentUser||currentUser.role==='admin'){w.innerHTML='';return;}
+  let note='',sw=true;
+  if(!pnSupported()){sw=false;note=pnIOS()&&!pnStandalone()
+      ?'<div class="pn-note warn">On iPhone, add the app to your Home Screen first: tap <b>Share</b> → <b>Add to Home Screen</b>, then open RŌL Check-In from there and come back here.</div>'
+      :'<div class="pn-note warn">This browser can\'t show notifications. Try the app on your phone.</div>';}
+  else if(Notification.permission==='denied'){sw=false;note='<div class="pn-note warn">Notifications are blocked for this app. Turn them on in your phone\'s <b>Settings → Notifications → RŌL Check-In</b>, then come back here.</div>';}
+  if(_pnState.msg)note+=`<div class="pn-note">${_pnState.msg}</div>`;
+  const on=_pnState.on&&sw;
+  w.innerHTML=`<div class="bd-card"><div class="bd-h">Check-in notifications</div>
+    <div class="pn-row"><span class="t"><b>${on?'On':'Off'}</b>Get a reminder 10 minutes before your class if you haven't checked in yet.</span>
+    <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Check-in notifications" ${!sw||_pnState.busy||!_pnState.checked?'disabled':''} onclick="pnToggle()"></button></div>
+    ${note}${on?'<button type="button" class="pn-test" onclick="pnTest()" '+(_pnState.busy?'disabled':'')+'>Send a test notification</button>':''}</div>`;
+  if(refresh&&!_pnState.checked)pnRefresh().then(()=>pnRender(false));
+}
+async function pnToggle(){
+  if(_pnState.busy)return;_pnState.busy=true;_pnState.msg='';pnRender(false);
+  try{
+    if(_pnState.on){
+      const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+      if(sub){try{await pnCall({action:'unsubscribe',endpoint:sub.endpoint});}catch(e){}try{await sub.unsubscribe();}catch(e){}}
+      _pnState.on=false;_pnState.msg='Notifications are off on this phone.';
+    }else{
+      // must run straight from the tap (iPhone requirement)
+      const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+      if(perm!=='granted'){_pnState.msg=perm==='denied'?'':'Notifications weren\'t allowed.';return;}
+      const reg=await navigator.serviceWorker.ready;
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub){const key=(await (await fetch(PN_FN)).json()).key;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pnB64(key)});}
+      await pnCall({action:'subscribe',sub:sub.toJSON(),ua:navigator.userAgent});
+      _pnState.on=true;_pnState.msg='You\'re all set. Tap "Send a test notification" to try it.';
+    }
+  }catch(e){_pnState.msg='Couldn\'t change notifications: '+ciEsc(e.message||String(e));}
+  finally{_pnState.busy=false;pnRender(false);}
+}
+async function pnTest(){
+  _pnState.busy=true;pnRender(false);
+  try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+    const r=await pnCall({action:'test',endpoint:sub?sub.endpoint:''});
+    _pnState.msg=r.sent?'Test sent. It should show up in a few seconds.':'Couldn\'t reach this phone. Turn notifications off and on again.';
+  }catch(e){_pnState.msg='Couldn\'t send a test: '+ciEsc(e.message||String(e));}
+  finally{_pnState.busy=false;pnRender(false);}
+}
 // ══ NEW VERSION CHECK ══
 // Every few minutes (and when the app comes back to the front) the app looks at the published page.
 // If a newer version is out: on the sign-in screen it simply reloads; signed in, a banner offers a one-tap restart
@@ -7488,6 +7584,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.8',notes:[
+    {e:'🔔',t:'Check-in notifications',d:'Turn them on in Profile to get a reminder 10 minutes before your class if you haven\'t checked in. On iPhone, open the app from your Home Screen first.',who:'all'},
+  ]},
   {v:'2026.12.7',notes:[
     {e:'🔄',t:'Update notices everywhere',d:'When a new version is out you\'ll see it at the top of every page, with an Update button in the header.',who:'all'},
     {e:'🥋',t:'Milestone badges',d:'Earn a Gi patch at 10, 25, 50, 100 classes and beyond, plus special badges. See them on your Profile and tap any badge to see what it\'s for.',who:'all'},
