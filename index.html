@@ -934,6 +934,21 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel .why{background:#f7f8fa;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:left;line-height:1.45}
 #bdCel .why b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:3px}
 .bd-tap{cursor:pointer}
+
+/* ══ Opening animation (dark; holiday colors when applicable) ══ */
+#rolSplash{position:fixed;inset:0;z-index:10000;background:#0d0f12;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#rolSplash .sp-glow{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--sp-glow,26,92,245),.55),rgba(var(--sp-glow,26,92,245),0) 60%);opacity:0;pointer-events:none}
+#rolSplash canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rolSplash .sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+#rolSplash .sp-logo{width:118px;height:118px;overflow:visible}
+#rolSplash .sp-ring,#rolSplash .sp-comet,#rolSplash .sp-chk,#rolSplash .sp-chkbg{stroke-dasharray:100;stroke-dashoffset:100}
+#rolSplash .sp-comet{stroke-dasharray:7 93;stroke-dashoffset:7;opacity:0}
+#rolSplash .sp-mac{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+#rolSplash .sp-ripple{opacity:0;transform-box:fill-box;transform-origin:center}
+#rolSplash .sp-sparks line{opacity:0}
+#rolSplash .sp-word{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;width:280px}
+#rolSplash .sp-w{font-family:'Syne',Inter,sans-serif;font-weight:800;font-size:32px;letter-spacing:.08em;color:#fff;opacity:0;display:inline-block}
+#rolSplash .sp-word small{flex-basis:100%;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.3em;color:#9aa3b2;margin-top:6px;opacity:0;text-transform:uppercase}
 /* ── Check-in notifications (Profile card) ── */
 .pn-row{display:flex;align-items:center;gap:12px}
 .pn-row .t{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.45}
@@ -1052,6 +1067,27 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 </style>
 </head>
 <body>
+<div id="rolSplash" aria-hidden="true"><div class="sp-glow"></div><canvas></canvas>
+ <div class="sp-stage"><svg class="sp-logo" viewBox="0 0 100 100"><defs>
+  <linearGradient id="spRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c2d3"/></linearGradient>
+  <linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#1a4fe0"/></linearGradient>
+  <linearGradient id="spB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#1a4fe0"/></linearGradient>
+  <filter id="spGlowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <linearGradient id="spShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="spMask"><rect x="33" y="6" width="34" height="9" rx="4.5" fill="#fff"/><rect x="17" y="25" width="62" height="62" rx="19" fill="none" stroke="#fff" stroke-width="12"/><polyline points="36,58 49,71 90,32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+  <ellipse class="sp-ripple" cx="50" cy="14" rx="20" ry="4" fill="none" stroke="#5b8cff" stroke-width="1.5"/>
+  <rect class="sp-ring" x="17" y="25" width="62" height="62" rx="19" fill="none" stroke="url(#spRing)" stroke-width="12" pathLength="100"/>
+  <rect class="sp-comet" x="17" y="25" width="62" height="62" rx="19" fill="none" stroke="#9fbaff" stroke-width="12" stroke-linecap="round" pathLength="100" filter="url(#spGlowF)"/>
+  <rect class="sp-mac" x="33" y="6" width="34" height="9" rx="4.5" fill="url(#spA)"/>
+  <polyline class="sp-chkbg" points="36,58 49,71 90,32" fill="none" stroke="#0d0f12" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+  <polyline class="sp-chk" points="36,58 49,71 90,32" fill="none" stroke="url(#spB)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+  <g mask="url(#spMask)"><rect class="sp-shine" x="-40" y="0" width="30" height="100" fill="url(#spShine)" transform="skewX(-20)"/></g>
+  <g class="sp-sparks"><line/><line/><line/><line/><line/><line/><line/><line/><line/><line/></g></svg>
+  <div class="sp-word"><span class="sp-w">R</span><span class="sp-w">Ō</span><span class="sp-w">L</span><small>Check-In</small></div></div></div>
+<script>
+// Skip the opening animation right after an update restart, or when it already played in this session (e.g. a refresh)
+(function(){try{var k='rolcheckin';var s=document.getElementById('rolSplash');if(sessionStorage.getItem('rol_splash_done')||Object.keys(sessionStorage).some(function(x){return /_resume$/.test(x);}))s.parentNode.removeChild(s);}catch(e){}})();
+</script>
 <div id="app">
 
 <!-- ══ LOGIN ══ -->
@@ -1074,7 +1110,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.9</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.10</div>
   </div>
 </div>
 
@@ -7467,6 +7503,120 @@ function appConfirm(title, msg, okLabel, okClass, onOk){
   openModal('modalConfirm');
 }
 
+
+// ══ OPENING ANIMATION ══
+// Dark logo build (ring light trail → Ō drop → check snap + sparks → shine → name), then it flies into the login logo.
+// On holidays (same dates and switch as Holiday touches) it takes the holiday's colors, effect and greeting.
+// Remembrance days stay calm. Plays once per app open; tap to skip; Reduce Motion gets a simple fade.
+const SP_THEMES={
+  reg:{a:['#5b8cff','#1a4fe0'],b:['#5b8cff','#1a4fe0'],glow:'26,92,245',comet:'#9fbaff',sp:['#5b8cff','#f5b81a','#ffffff'],fx:''},
+  xm1:{a:['#7dd3fc','#0284c7'],b:['#7dd3fc','#0284c7'],glow:'56,189,248',comet:'#e0f2fe',sp:['#e0f2fe','#7dd3fc','#ffffff'],fx:'snow',t:'Happy Holidays'},
+  xm3:{a:['#7dd3fc','#0284c7'],b:['#7dd3fc','#0284c7'],glow:'56,189,248',comet:'#e0f2fe',sp:['#e0f2fe','#7dd3fc','#ffffff'],fx:'snow',t:'Happy Holidays'},
+  xm2:{a:['#f87171','#b91c1c'],b:['#4ade80','#15803d'],glow:'22,163,74',comet:'#fecaca',sp:['#ef4444','#22c55e','#fde68a'],fx:'snow',t:'Merry Christmas'},
+  ny1:{a:['#fde68a','#d97706'],b:['#fde68a','#d97706'],glow:'245,184,26',comet:'#fef3c7',sp:['#fde68a','#f59e0b','#ffffff'],fx:'confetti',cc:['#fde68a','#f59e0b','#ffffff','#facc15'],t:y=>'Happy New Year '+y},
+  nye:{a:['#fde68a','#d97706'],b:['#fde68a','#d97706'],glow:'245,184,26',comet:'#fef3c7',sp:['#fde68a','#f59e0b','#ffffff'],fx:'confetti',cc:['#fde68a','#f59e0b','#ffffff','#facc15'],t:"Happy New Year's Eve"},
+  val:{a:['#f9a8d4','#db2777'],b:['#f9a8d4','#db2777'],glow:'236,72,153',comet:'#fce7f3',sp:['#f9a8d4','#f43f5e','#ffffff'],fx:'hearts',t:"Happy Valentine's Day"},
+  pat:{a:['#86efac','#16a34a'],b:['#86efac','#16a34a'],glow:'22,163,74',comet:'#dcfce7',sp:['#86efac','#facc15','#ffffff'],fx:'shamrocks',t:"Happy St. Patrick's Day"},
+  eas:{a:['#d8b4fe','#9333ea'],b:['#f9a8d4','#db2777'],glow:'168,85,247',comet:'#f3e8ff',sp:['#d8b4fe','#f9a8d4','#fde68a'],fx:'petals',t:'Happy Easter'},
+  mom:{a:['#f9a8d4','#db2777'],b:['#f9a8d4','#be185d'],glow:'236,72,153',comet:'#fce7f3',sp:['#f9a8d4','#fde68a','#ffffff'],fx:'flowers',t:"Happy Mother's Day"},
+  dad:{a:['#93c5fd','#1d4ed8'],b:['#93c5fd','#1e40af'],glow:'37,99,235',comet:'#dbeafe',sp:['#93c5fd','#ffffff','#f5b81a'],fx:'confetti',cc:['#93c5fd','#1d4ed8','#ffffff'],t:"Happy Father's Day"},
+  jul:{a:['#f87171','#b91c1c'],b:['#93c5fd','#1d4ed8'],glow:'37,99,235',comet:'#ffffff',sp:['#ef4444','#ffffff','#3b82f6'],fx:'fireworks',t:'Happy 4th of July'},
+  lab:{a:['#fcd34d','#d97706'],b:['#fcd34d','#b45309'],glow:'245,158,11',comet:'#fef3c7',sp:['#fcd34d','#fb923c','#ffffff'],fx:'confetti',cc:['#fcd34d','#fb923c','#fde68a','#ffffff'],t:'Happy Labor Day'},
+  hal:{a:['#fdba74','#ea580c'],b:['#fdba74','#ea580c'],glow:'124,58,237',comet:'#fed7aa',sp:['#fb923c','#a855f7','#facc15'],fx:'bats',t:'Happy Halloween'},
+  thx:{a:['#fcd34d','#b45309'],b:['#fcd34d','#b45309'],glow:'217,119,6',comet:'#fef3c7',sp:['#f59e0b','#dc2626','#fde68a'],fx:'leaves',t:'Happy Thanksgiving'},
+  pres:{a:['#f87171','#b91c1c'],b:['#93c5fd','#1e3a8a'],glow:'30,58,138',comet:'#dbeafe',sp:[],fx:'',calm:1,t:"Happy Presidents' Day"},
+  mlk:{a:['#cbd5e1','#64748b'],b:['#93c5fd','#1e3a8a'],glow:'100,116,139',comet:'#e2e8f0',sp:[],fx:'',calm:1,t:'Honoring Dr. Martin Luther King Jr.'},
+  jun:{a:['#cbd5e1','#64748b'],b:['#93c5fd','#1e3a8a'],glow:'100,116,139',comet:'#e2e8f0',sp:[],fx:'',calm:1,t:'Celebrating Juneteenth'},
+  mem:{a:['#cbd5e1','#64748b'],b:['#93c5fd','#1e3a8a'],glow:'100,116,139',comet:'#e2e8f0',sp:[],fx:'',calm:1,t:'Remembering those who gave all'},
+  vet:{a:['#cbd5e1','#64748b'],b:['#93c5fd','#1e3a8a'],glow:'100,116,139',comet:'#e2e8f0',sp:[],fx:'',calm:1,t:'Thank you to all who served'},
+};
+function spTheme(date){
+  let h=null;try{if(holEnabled())h=holidayOn(date);}catch(e){}
+  const th=SP_THEMES[h&&SP_THEMES[h.k]?h.k:'reg'];const y=+date.slice(0,4);
+  return {...th,key:h?h.k:'reg',line:th.t?(typeof th.t==='function'?th.t(y):th.t):'Check-In'};
+}
+const SP_FX={
+  snow:{n:46,make:(w,h)=>({x:Math.random()*w,y:Math.random()*h*1.1-h*.25,s:1+Math.random()*2.2,vy:.5+Math.random()*.8,vx:(Math.random()-.5)*.3}),draw:(c,p)=>{c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(p.x,p.y,p.s,0,6.28);c.fill();}},
+  confetti:{n:56,burst:1,make:(w,h,th)=>({x:w/2,y:h*.42,vx:(Math.random()-.5)*8,vy:-Math.random()*6.5-2,g:.16,s:4+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:(th.cc||['#fde68a','#f59e0b','#fff'])[Math.random()*(th.cc||[1,2,3]).length|0]}),draw:(c,p)=>{c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*Math.abs(Math.cos(p.r*2))+1);c.restore();}},
+  hearts:{n:18,make:(w,h)=>({x:Math.random()*w,y:h*.45+Math.random()*h*.7,vy:-(.7+Math.random()*.9),vx:0,s:11+Math.random()*9,ph:Math.random()*6}),draw:(c,p)=>{c.font=`${p.s}px serif`;c.fillStyle='#f472b6';c.fillText('♥',p.x+Math.sin(p.y/30+p.ph)*6,p.y);}},
+  shamrocks:{n:16,emo:['☘️']},leaves:{n:16,emo:['🍂','🍁'],sway:1},petals:{n:18,emo:['🌸','🌼'],sway:1},flowers:{n:16,emo:['🌷','🌸'],sway:1},
+  bats:{n:8,make:(w,h)=>({x:-30-Math.random()*w*.6,y:h*(.12+Math.random()*.6),vx:1.8+Math.random()*1.5,vy:0,s:16+Math.random()*10,ph:Math.random()*6}),draw:(c,p)=>{c.font=`${p.s}px serif`;c.fillText('🦇',p.x,p.y+Math.sin(p.x/18+p.ph)*6);}},
+  fireworks:{custom:1},
+};
+function spRunFx(el,th,ms){
+  const cv=el.querySelector('canvas');if(!cv||!th.fx)return;const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  let f=SP_FX[th.fx];if(!f)return;
+  if(f.emo){const emo=f.emo,sway=f.sway;f={n:f.n,make:(w,h)=>({x:Math.random()*w,y:Math.random()*h*.8-h*.35,vy:.7+Math.random()*.7,vx:0,s:13+Math.random()*8,r:Math.random()*6,e:emo[Math.random()*emo.length|0]}),draw:(c,p)=>{c.save();c.translate(p.x+(sway?Math.sin(p.y/40)*10:0),p.y);c.rotate(p.r+p.y/80);c.font=`${p.s}px serif`;c.fillText(p.e,0,0);c.restore();}};}
+  let ps=[],bursts=[],t0=null;
+  if(f.custom)[[.3,.28,500],[.72,.22,900],[.5,.15,1300],[.26,.55,1700],[.75,.6,2000]].forEach(([x,y,t])=>bursts.push({x:x*w,y:y*h,t,d:0}));
+  else ps=Array.from({length:f.n},()=>f.make(w,h,th));
+  const loop=ts=>{if(!el.isConnected)return;t0=t0||ts;const e=ts-t0;ctx.clearRect(0,0,w,h);
+    if(f.custom){bursts.forEach(b=>{if(!b.d&&e>=b.t){b.d=1;for(let i=0;i<40;i++){const a=i/40*6.28,v=1.6+Math.random()*2;ps.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:th.sp[i%th.sp.length],l:1});}}});
+      ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.985;p.l-=.012;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,6.28);ctx.fill();});ctx.globalAlpha=1;ps=ps.filter(p=>p.l>0);}
+    else ps.forEach(p=>{if(f.burst&&e<900)return;p.x+=p.vx||0;p.y+=p.vy;if(p.g)p.vy+=p.g;if(p.vr)p.r+=p.vr;f.draw(ctx,p);});
+    if(e<ms)requestAnimationFrame(loop);else ctx.clearRect(0,0,w,h);};
+  requestAnimationFrame(loop);
+}
+function spFinish(el,fast){
+  if(!el||el._done)return;el._done=true;try{sessionStorage.setItem('rol_splash_done','1');}catch(e){}
+  el.getAnimations({subtree:true}).forEach(a=>{try{a.cancel();}catch(e){}});
+  el.style.transition=`opacity ${fast?180:300}ms ease`;el.style.opacity='0';el.style.pointerEvents='none';
+  setTimeout(()=>el.remove(),fast?200:320);
+}
+function spPlay(){
+  const el=document.getElementById('rolSplash');if(!el)return;
+  if(!el.animate){spFinish(el,true);return;}
+  const th=spTheme(holToday());const calm=!!th.calm;
+  const q=s=>el.querySelector(s),qa=s=>[...el.querySelectorAll(s)];
+  // theme colors + greeting
+  const st=(id,c)=>{const g=document.getElementById(id);if(g){g.children[0].setAttribute('stop-color',c[0]);g.children[1].setAttribute('stop-color',c[1]);}};
+  st('spA',th.a);st('spB',th.b);el.style.setProperty('--sp-glow',th.glow);
+  q('.sp-comet').setAttribute('stroke',th.comet);q('.sp-ripple').setAttribute('stroke',th.a[0]);
+  q('.sp-word small').textContent=th.line;
+  el.addEventListener('click',()=>spFinish(el,true));
+  if(holReduce()){ // calm version: show the finished logo, then fade
+    ['.sp-ring','.sp-chk','.sp-chkbg'].forEach(s=>q(s).style.strokeDashoffset='0');q('.sp-mac').style.opacity='1';qa('.sp-w').forEach(w=>w.style.opacity='1');q('.sp-word small').style.opacity='1';
+    setTimeout(()=>spFinish(el),900);return;}
+  const E={out:'cubic-bezier(.2,1,.3,1)',inout:'cubic-bezier(.65,0,.35,1)',snap:'cubic-bezier(.3,1.7,.5,1)',fast:'cubic-bezier(.5,0,.2,1)'};
+  const A=(n,kf,o)=>n&&n.animate(kf,{fill:'both',...o});
+  const logo=q('.sp-logo'),stage=q('.sp-stage');
+  A(q('.sp-comet'),[{opacity:0,strokeDashoffset:7},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0,strokeDashoffset:-93}],{duration:calm?900:620,easing:E.inout});
+  A(q('.sp-ring'),[{strokeDashoffset:100},{strokeDashoffset:0}],{duration:calm?900:620,easing:E.inout});
+  A(logo,[{transform:'scale(.85) rotate(-8deg)'},{transform:'none'}],{duration:700,easing:E.out});
+  A(q('.sp-mac'),calm?[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}]:[{opacity:0,transform:'translateY(-60px) scaleY(1.6) scaleX(.7)'},{opacity:1,transform:'translateY(0) scaleY(1.3) scaleX(.8)',offset:.55},{transform:'translateY(0) scaleY(.6) scaleX(1.25)',offset:.72},{transform:'none',opacity:1}],{duration:calm?500:420,delay:470,easing:calm?E.out:'ease-in'});
+  if(!calm)A(q('.sp-ripple'),[{opacity:.9,transform:'scale(.6)'},{opacity:0,transform:'scale(1.6)'}],{duration:450,delay:700,easing:E.out});
+  A(q('.sp-chkbg'),[{strokeDashoffset:100},{strokeDashoffset:0}],{duration:calm?400:240,delay:820,easing:E.fast});
+  A(q('.sp-chk'),[{strokeDashoffset:100},{strokeDashoffset:0}],{duration:calm?400:240,delay:820,easing:E.fast});
+  if(!calm&&th.sp.length)qa('.sp-sparks line').forEach((l,i)=>{const a=(i*36+10)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),len=4+(i%3)*2,d=12+(i%3)*5;
+    l.setAttribute('x1',90+c*3);l.setAttribute('y1',32+s*3);l.setAttribute('x2',90+c*(3+len));l.setAttribute('y2',32+s*(3+len));
+    l.setAttribute('stroke',th.sp[i%th.sp.length]);l.setAttribute('stroke-width','2.4');l.setAttribute('stroke-linecap','round');
+    A(l,[{opacity:0,transform:'translate(0,0)'},{opacity:1,transform:`translate(${c*d*.45}px,${s*d*.45}px)`,offset:.3},{opacity:0,transform:`translate(${c*d}px,${s*d}px)`}],{duration:520,delay:1030,easing:E.out});});
+  if(!calm)A(logo,[{transform:'none'},{transform:'scale(1.09)',offset:.35},{transform:'none'}],{duration:380,delay:1040,easing:E.out});
+  A(q('.sp-shine'),[{transform:'skewX(-20deg) translateX(0)'},{transform:'skewX(-20deg) translateX(190px)'}],{duration:calm?800:520,delay:1100,easing:E.inout});
+  A(q('.sp-glow'),[{opacity:0,transform:'scale(.5)'},{opacity:calm?.45:1,transform:'scale(1)',offset:.4},{opacity:calm?.35:.55,transform:'scale(1.05)'}],{duration:700,delay:1020,easing:E.out});
+  qa('.sp-w').forEach((w,i)=>A(w,[{opacity:0,transform:'translateY(14px) scale(.9)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:360,delay:1080+i*80,easing:E.snap}));
+  A(q('.sp-word small'),[{opacity:0,letterSpacing:'.9em'},{opacity:1,letterSpacing:'.3em'}],{duration:420,delay:1300,easing:E.out});
+  spRunFx(el,th,2300);
+  // fly into the visible logo (login screen, or the header after an update restart)
+  const T=1900,D=520;
+  setTimeout(()=>{
+    if(el._done)return;
+    const tgt=['loginLogoImg','headerLogoImg'].map(id=>document.getElementById(id)).find(n=>n&&n.offsetParent&&n.getBoundingClientRect().width>0);
+    A(q('.sp-word'),[{opacity:1},{opacity:0}],{duration:200});
+    A(q('.sp-glow'),[{opacity:calm?.35:.55},{opacity:0}],{duration:300});
+    A(q('canvas'),[{opacity:1},{opacity:0}],{duration:300});
+    A(el,[{background:'#0d0f12'},{background:'rgba(13,15,18,0)'}],{duration:D,easing:E.inout});
+    if(tgt){const tr=tgt.getBoundingClientRect(),lr=logo.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+      const lcx=lr.left+lr.width/2,lcy=lr.top+lr.height/2;stage.style.transformOrigin=`${lcx-sr.left}px ${lcy-sr.top}px`;
+      A(stage,[{transform:'none'},{transform:`translate(${tr.left+tr.width/2-lcx}px,${tr.top+tr.height/2-lcy}px) scale(${tr.width/lr.width})`}],{duration:D,easing:'cubic-bezier(.7,0,.2,1)'});
+      A(logo,[{opacity:1},{opacity:0}],{duration:160,delay:D-80});}
+    else A(stage,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:D,easing:E.inout});
+    setTimeout(()=>spFinish(el),D+40);
+  },T);
+  setTimeout(()=>spFinish(el,true),6000); // safety net
+}
+document.addEventListener('DOMContentLoaded',()=>{try{spPlay();}catch(e){const el=document.getElementById('rolSplash');if(el)el.remove();}});
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
 // 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
@@ -7607,6 +7757,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.10',notes:[
+    {e:'✨',t:'New opening animation',d:'The app now opens with the RŌL logo building itself. On holidays it dresses up in the holiday\'s colors.',who:'all'},
+  ]},
   {v:'2026.12.9',notes:[
     {e:'🔔',t:'Check-in notifications',d:'Turn them on in Profile. If you haven\'t checked in, your phone reminds you 15 minutes before your class and 15 minutes after it starts. On iPhone, open the app from your Home Screen first.',who:'all'},
     {e:'⚙️',t:'On/off for everyone',d:'Admins can turn check-in notifications off for everyone on the Announcements page, next to Smart check-in.',who:'admin'},
@@ -7623,8 +7776,7 @@ function wnKey(){return STORE_KEY+'_seenVer_'+(currentUser?currentUser.id:'');}
 function wnCheck(){
   if(!currentUser)return;const cur=appVersion();if(!cur)return;
   let seen='';try{seen=localStorage.getItem(wnKey())||'';}catch(e){return;}
-  // first time on this device: show only the newest notes
-  if(!seen)seen=RELEASE_NOTES[1]?RELEASE_NOTES[1].v:'0.0.0';
+  if(!seen)seen=RELEASE_NOTES[2]?RELEASE_NOTES[2].v:'0.0.0'; // first time on this device: the last two releases
   if(!versionNewer(cur,seen))return;
   const admin=currentUser.role==='admin';
   const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,2);
