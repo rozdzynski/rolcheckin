@@ -908,7 +908,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .bd-it{text-align:center;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}.bd-it svg{width:100%;max-width:62px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15))}
 .bd-it b{display:block;font-size:11px;margin-top:2px}.bd-it small{display:block;font-size:10px;color:var(--slate)}
 .bd-it.lock svg{filter:grayscale(1) opacity(.3)}
-.bd-seg{display:inline-flex;background:#e9ebef;border-radius:8px;padding:2px;gap:2px}.bd-seg button{font:inherit;font-size:11.5px;font-weight:600;color:var(--slate);border:0;background:none;border-radius:6px;padding:4px 9px;cursor:pointer}.bd-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bd-seg{display:inline-flex;background:#e9ebef;border-radius:8px;padding:2px;gap:2px}.bd-seg button{font:inherit;font-size:12px;font-weight:600;color:var(--slate);border:0;background:none;border-radius:6px;padding:8px 11px;min-height:34px;cursor:pointer}.bd-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .bd-lb{display:flex;flex-direction:column}
 .bd-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid #f1f2f4;font-size:13px}.bd-row:last-child{border:none}
 .bd-row .rk{width:22px;text-align:center;font-weight:800;color:var(--slate)}.bd-row .rk.t1{color:#b7791f}.bd-row .rk.t2{color:#8b939e}.bd-row .rk.t3{color:#b87333}
@@ -1026,10 +1026,10 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #yrView .share button{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 #yrView .share .a{background:#f5b81a;color:#0d0f12}#yrView .share .b2{background:rgba(255,255,255,.16);color:#fff}
 #yrView .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.8}
-.yr-card{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px;margin-bottom:14px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 70%,#1a5cf5);color:#fff;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.yr-card{display:flex;align-items:center;gap:12px;max-width:560px;border-radius:14px;padding:14px;margin-bottom:14px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 70%,#1a5cf5);color:#fff;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
 .yr-card .e{font-size:26px}.yr-card b{display:block;font-size:15.5px}.yr-card small{opacity:.78;font-size:12px}
 .yr-card .go{margin-left:auto;background:#f5b81a;color:#0d0f12;font-weight:800;border-radius:99px;padding:7px 13px;font-size:12px;white-space:nowrap}
-.yr-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 75%,#1a5cf5);color:#fff;font-size:13px}
+.yr-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 75%,#1a5cf5);color:#fff;font-size:13px}
 .yr-banner b{flex:1}.yr-banner .go{background:#f5b81a;color:#0d0f12;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
 .yr-banner .x{background:none;border:0;color:#fff;opacity:.7;font-size:18px;cursor:pointer;padding:0 4px}
 @media(prefers-reduced-motion:reduce){#yrView .on .rise,#yrView .on .patches .p{animation:none}#yrView .mbars span,#yrView .ring .fg,#yrView .slide{transition:none}}
@@ -1110,7 +1110,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.10</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.11</div>
   </div>
 </div>
 
@@ -1135,12 +1135,12 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
   <div id="holStrip" class="hol-strip" style="display:none"></div>
   <div id="updBar"></div>
   <div id="pubBar"></div>
-  <div id="yrBanner"></div>
   <div class="nav-tabs" id="navTabs"></div>
   <div class="main-content">
 
     <!-- INSTRUCTOR: CHECK-IN -->
     <div class="page" id="pageCheckin">
+      <div id="yrBanner"></div>
       <div id="instrAnnouncementBannerWrap" style="display:none;margin-bottom:16px">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:6px">📢 Important Announcements</div>
         <div id="instrAnnouncementBanner"></div>
@@ -1187,7 +1187,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
         </div>
         <!-- Notes — expandable -->
         <div style="margin-bottom:12px">
-          <button type="button" onclick="toggleNoteExpand()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12px;color:var(--slate);cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center">
+          <button type="button" onclick="toggleNoteExpand()" style="font:inherit;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12px;color:var(--slate);cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center">
             <span>📝 Add a note (optional)</span>
             <span id="noteExpandIcon">▼</span>
           </button>
@@ -3924,6 +3924,8 @@ function maybeShowA2HSBanner(){
     if(localStorage.getItem(A2HS_DISMISS_KEY)) return; // user clicked "I got it" — never show again
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     if(isStandalone) return; // already installed, no need to prompt
+    const isPhone=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!isPhone) return; // the tip is about phones; skip it on computers
 
     let count = parseInt(localStorage.getItem(A2HS_COUNT_KEY) || '0', 10);
     if(count >= A2HS_MAX_SHOWS) return; // already shown 3 times
@@ -6180,7 +6182,7 @@ function renderGlance(el){
   const staffOf=t=>sortedInstructors().filter(i=>!i.archived&&Array.isArray(i.teams)&&i.teams.includes(t)).length;
   const classesOf=t=>DB.classes.filter(c=>!c.archived&&c.team===t).length;
   const mx=Math.max(1,...teams.map(t=>S.per[t].checkins));
-  const rows=teams.filter(t=>g.team||staffOf(t)||classesOf(t)||S.per[t].checkins||S.per[t].missed).map(t=>{const p=S.per[t],cov=p.sched?Math.round(p.covered/p.sched*100):null,st=staffOf(t),cl=classesOf(t);
+  const rows=teams.filter(t=>g.team||staffOf(t)||classesOf(t)||S.per[t].checkins||S.per[t].missed).map(t=>{const p=S.per[t],cov=p.sched&&t!=='roltv'?Math.round(p.covered/p.sched*100):null,st=staffOf(t),cl=classesOf(t);
     return `<div class="gl-tr tap" role="button" tabindex="0" onclick="openGlanceTeam('${t}')" onkeydown="if(event.key==='Enter')openGlanceTeam('${t}')" title="${rvTeamName(t)}: ${p.checkins} check-ins, ${p.subs} subs, ${p.missed} classes missed${cov!=null?', '+cov+'% covered ('+p.covered+' of '+p.sched+')':''}">
       <div class="gl-tn"><b>${rvTeamName(t)}</b><small>${st} staff · ${cl} class${cl===1?'':'es'}</small></div>
       <div class="gl-tb"><div class="gl-bar"><i style="width:${(p.checkins/mx*100).toFixed(0)}%"></i></div><span>${p.checkins}</span></div>
@@ -6242,7 +6244,7 @@ function openGlanceTeam(team){
   const p=glanceStats(from,to,[team]).per[team];
   const sec=(t,n,body,empty)=>`<div class="gl-dsec">${t}<span>${n}</span></div>${body||`<div class="gl-li"><span><small>${empty}</small></span></div>`}`;
   document.getElementById('glListTitle').textContent=rvTeamName(team);
-  document.getElementById('glListSub').textContent=R.label+' · '+p.checkins+' check-ins · '+(p.sched?Math.round(p.covered/p.sched*100)+'% covered ('+p.covered+' of '+p.sched+')':'no scheduled classes yet');
+  document.getElementById('glListSub').textContent=R.label+' · '+p.checkins+' check-ins · '+(team==='roltv'?'filming isn\'t tracked for coverage':p.sched?Math.round(p.covered/p.sched*100)+'% covered ('+p.covered+' of '+p.sched+')':'no scheduled classes yet');
   document.getElementById('glListBody').innerHTML=
     sec('Check-ins by person',cks.length,ckRows,'No check-ins in this period.')+
     sec('Missed · time off',p.missed+' class'+(p.missed===1?'':'es'),missRows,'Nobody was off.')+
