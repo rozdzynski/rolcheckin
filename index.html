@@ -1184,7 +1184,7 @@ tr:hover td{background:#fafbfc;}
 .hm-ann b{display:block;font-size:13px;color:var(--ink);font-weight:600;}
 .hm-ann span{display:block;font-size:12px;color:var(--slate);line-height:1.45;margin-top:1px;}
 #hmAnn:not(:empty){border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px;}
-#instrAnnouncementBannerWrap{display:none!important;}
+#pageDashboard #instrAnnouncementBannerWrap,#pageReviews #instrAnnouncementBannerWrap{margin-bottom:14px!important;}
 /* folding dashboard sections */
 .gl-fold .gl-att-i{font-size:13px;}
 .gl-fold .gl-att-i i{transition:transform .25s;}
@@ -1289,7 +1289,6 @@ tr:hover td{background:#fafbfc;}
 .ci-upd.open .qt.clip span{display:block;-webkit-line-clamp:unset;}
 .ci-upd .qgo{height:28px;padding:0 12px;border-radius:999px;background:var(--gold);color:#0b0d12;font:700 12px 'Inter',sans-serif;border:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;flex:none;}
 .ci-upd .qx-x{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;}
-#instrAnnouncementBannerWrap>div:first-child{display:none;}
 #pageCheckin #instrAnnouncementBannerWrap{display:none!important;}
 /* class list */
 .ci-bar{display:flex;align-items:center;gap:8px;margin:18px 0 10px;}
@@ -1452,7 +1451,7 @@ tr:hover td{background:#fafbfc;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.14</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.15</div>
   </div>
 </div>
 
@@ -1477,6 +1476,7 @@ tr:hover td{background:#fafbfc;}
     <div id="hmAnn"></div>
     <button id="hmProfile" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</button>
     <button id="adminPwBtn" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg>Change password</button>
+    <button id="hmAnnPage" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageAnnouncements')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Announcements &amp; documents</button>
     <button id="auditLogBtn" class="hm-i" type="button" role="menuitem" onclick="hdrMenuClose();openAuditLog()" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>Audit log</button>
     <button class="hm-i header-debug-btn" type="button" role="menuitem" onclick="hdrMenuClose();showDebug()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Debug</button>
     <button class="hm-i danger" type="button" role="menuitem" onclick="hdrMenuClose();doLogout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign Out</button>
@@ -4522,8 +4522,7 @@ function showMainScreen(){
       <div class="nav-tab" data-page="pageReports" data-label="Reports" onclick="switchPage('pageReports',this)">${navIcon('reports')}<span class="tab-label">Reports</span></div>
       <div class="nav-tab" data-page="pageClasses" data-label="Classes" onclick="switchPage('pageClasses',this)">${navIcon('classes')}<span class="tab-label">Classes</span></div>
       <div class="nav-tab" data-page="pageInstructors" data-label="Instructors" onclick="switchPage('pageInstructors',this)">${navIcon('instructors')}<span class="tab-label">Instructors</span></div>
-      <div class="nav-tab" data-page="pageTimeOff" data-label="Time Off" onclick="switchPage('pageTimeOff',this)">${navIcon('timeoff')}<span class="tab-label">Time Off</span></div>
-      <div class="nav-tab" data-page="pageAnnouncements" data-label="Announce" onclick="switchPage('pageAnnouncements',this)">${navIcon('announce')}<span class="tab-label">Announce</span></div>`;
+      <div class="nav-tab" data-page="pageTimeOff" data-label="Time Off" onclick="switchPage('pageTimeOff',this)">${navIcon('timeoff')}<span class="tab-label">Time Off</span></div>`;
     navMore();
     switchPage('pageDashboard');
     // Only load from Wix if not already loaded (it starts at DOMContentLoaded)
@@ -8134,6 +8133,7 @@ function hdrRender(){
   const n=document.getElementById('hmName');if(n)n.textContent=currentUser.name||'';
   const r=document.getElementById('hmRole');if(r)r.textContent=admin?'Admin':currentUser.role==='depthead'?'Department head':'Instructor';
   const pf=document.getElementById('hmProfile');if(pf)pf.style.display=admin?'none':'flex';
+  const ap=document.getElementById('hmAnnPage');if(ap)ap.style.display=admin?'flex':'none';
   try{hdrAnnRender();}catch(e){}
 }
 function hdrMenu(e){if(e)e.stopPropagation();const m=document.getElementById('hdrMenu'),s=document.getElementById('hmScrim');const open=!m.classList.contains('open');if(open){try{hdrAnnRender();}catch(x){}setTimeout(hdrAnnMarkSeen,400);}m.classList.toggle('open',open);s.classList.toggle('open',open);document.getElementById('hdrAvatar').setAttribute('aria-expanded',String(open));}
@@ -8257,7 +8257,7 @@ function glSpark(pts){
 }
 
 // ── Announcements live under the avatar: gold dot = something you haven't opened yet ──
-function hdrAnnList(){if(!currentUser)return [];try{return currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);}catch(e){return [];}}
+function hdrAnnList(){if(!currentUser||currentUser.role==='admin'||currentUser.role==='depthead')return [];try{return currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);}catch(e){return [];}}
 function hdrAnnKey(a){return a.id+'|'+(a.title||'').length+'|'+(a.body||'').length;}
 function hdrAnnSeen(){try{return JSON.parse(localStorage.getItem(STORE_KEY+'_annSeen_'+currentUser.id)||'[]');}catch(e){return [];}}
 function hdrAnnRender(){
@@ -8414,6 +8414,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.15',notes:[
+    {e:'📢',t:'Announcements & documents',d:'Now in the menu under your photo (top right). Live announcements show at the top of the Dashboard.',who:'admin'},
+  ]},
   {v:'2026.12.14',notes:[
     {e:'🔔',t:'Announcements under your photo',d:'Tap your photo at the top right to read announcements. A gold dot shows when there\'s something new.',who:'all'},
   ]},
