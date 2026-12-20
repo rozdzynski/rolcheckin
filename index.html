@@ -1170,6 +1170,28 @@ tr:hover td{background:#fafbfc;}
 .hm-i .ic{color:var(--slate);vertical-align:0;}
 .hm-i.danger,.hm-i.danger .ic{color:#dc2626;}
 .hm-scrim{position:fixed;inset:0;z-index:1290;display:none;}.hm-scrim.open{display:block;}
+/* announcements under the avatar */
+.hdr-avw{position:relative;display:inline-flex;}
+.hdr-dot{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#0b0d12;font:800 10.5px 'Inter',sans-serif;display:none;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0b0d12;pointer-events:none;animation:hdDot 2.4s ease-in-out infinite;}
+@keyframes hdDot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hdr-menu{max-height:calc(100vh - env(safe-area-inset-top) - 140px);overflow-y:auto;width:min(340px,calc(100vw - 24px));}
+.hm-lbl{font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:8px 10px 4px;}
+.hm-ann{display:flex;gap:10px;padding:9px 10px;border-radius:12px;}
+.hm-ann.new{background:#fffbeb;}
+.hm-ann .qic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;}
+.hm-ann .qic.info{background:rgba(26,92,245,.09);color:var(--primary);}.hm-ann .qic.warning{background:var(--gold-t);color:#b7791f;}.hm-ann .qic.urgent{background:#fee2e2;color:#dc2626;}
+.hm-ann .qic .ic{vertical-align:0;}
+.hm-ann b{display:block;font-size:13px;color:var(--ink);font-weight:600;}
+.hm-ann span{display:block;font-size:12px;color:var(--slate);line-height:1.45;margin-top:1px;}
+#hmAnn:not(:empty){border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px;}
+#instrAnnouncementBannerWrap{display:none!important;}
+/* folding dashboard sections */
+.gl-fold .gl-att-i{font-size:13px;}
+.gl-fold .gl-att-i i{transition:transform .25s;}
+.gl-fold.open .gl-att-i i{transform:rotate(90deg);}
+.gl-fold .gl-fb{display:none;border-top:1px solid var(--line);padding:2px 14px 6px;}
+.gl-fold.open .gl-fb{display:block;}
+.gl-fold .gl-fb .gl-ms{border:0;box-shadow:none;background:none;padding:0;}
 /* desktop nav: pill tabs */
 @media(min-width:769px){
   .nav-tabs{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(15,23,42,.06);padding:8px 24px;gap:4px;position:sticky;top:52px;z-index:90;}
@@ -1375,6 +1397,7 @@ tr:hover td{background:#fafbfc;}
   .gl-fab:active{transform:scale(.93);}
   .gl-fab .ic{width:24px;height:24px;stroke-width:2.2;vertical-align:0;}
   body:not(.on-dash) .gl-fab{display:none;}
+  body.on-dash #mainScreen .main-content{padding-bottom:calc(160px + env(safe-area-inset-bottom));}
 }
 /* announcement cards (admin + dashboard) */
 .ann-banner,.ann-instructor{border-radius:14px;}
@@ -1429,7 +1452,7 @@ tr:hover td{background:#fafbfc;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.13</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.14</div>
   </div>
 </div>
 
@@ -1444,13 +1467,14 @@ tr:hover td{background:#fafbfc;}
     <div class="header-right">
       <button id="updPill" class="upd-pill" type="button" onclick="applyUpdate()" title="A new version is ready. Tap to restart" aria-label="Update to the new version"><i></i>Update</button>
       <button id="refreshBtn" class="hdr-ib" type="button" onclick="refreshData(true)" title="Get the latest data" aria-label="Refresh"><span class="rf-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/></svg></span></button>
-      <button id="hdrAvatar" class="hdr-av" type="button" onclick="hdrMenu(event)" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false"></button>
+      <span class="hdr-avw"><button id="hdrAvatar" class="hdr-av" type="button" onclick="hdrMenu(event)" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false"></button><i id="hdrDot" class="hdr-dot"></i></span>
       <span class="header-user" id="headerUser" style="display:none"></span>
     </div>
   </div>
   <div id="hmScrim" class="hm-scrim" onclick="hdrMenuClose()"></div>
   <div id="hdrMenu" class="hdr-menu" role="menu">
     <div class="hm-who"><span class="hdr-av" id="hmAv"></span><div><b id="hmName"></b><small id="hmRole"></small></div></div>
+    <div id="hmAnn"></div>
     <button id="hmProfile" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</button>
     <button id="adminPwBtn" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg>Change password</button>
     <button id="auditLogBtn" class="hm-i" type="button" role="menuitem" onclick="hdrMenuClose();openAuditLog()" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>Audit log</button>
@@ -5240,7 +5264,7 @@ function renderAnnouncementsBanner(){
   const anns=currentUser.role==='admin'?activeAnnouncements(null).slice(0,3):activeAnnouncements(getInstructor(currentUser.id)||currentUser).slice(0,3);
   if(wrap)wrap.style.display=anns.length?'block':'none';
   renderAnnBanner(banner,anns);
-  try{if(document.getElementById('pageCheckin').classList.contains('active'))ciRenderTop();}catch(e){}
+  try{hdrAnnRender();}catch(e){}
 }
 function renderAnnBanner(banner,anns){
   const key=anns.map(a=>a.id+'|'+a.priority+'|'+a.title+'|'+a.body).join('§');
@@ -8110,8 +8134,9 @@ function hdrRender(){
   const n=document.getElementById('hmName');if(n)n.textContent=currentUser.name||'';
   const r=document.getElementById('hmRole');if(r)r.textContent=admin?'Admin':currentUser.role==='depthead'?'Department head':'Instructor';
   const pf=document.getElementById('hmProfile');if(pf)pf.style.display=admin?'none':'flex';
+  try{hdrAnnRender();}catch(e){}
 }
-function hdrMenu(e){if(e)e.stopPropagation();const m=document.getElementById('hdrMenu'),s=document.getElementById('hmScrim');const open=!m.classList.contains('open');m.classList.toggle('open',open);s.classList.toggle('open',open);document.getElementById('hdrAvatar').setAttribute('aria-expanded',String(open));}
+function hdrMenu(e){if(e)e.stopPropagation();const m=document.getElementById('hdrMenu'),s=document.getElementById('hmScrim');const open=!m.classList.contains('open');if(open){try{hdrAnnRender();}catch(x){}setTimeout(hdrAnnMarkSeen,400);}m.classList.toggle('open',open);s.classList.toggle('open',open);document.getElementById('hdrAvatar').setAttribute('aria-expanded',String(open));}
 function hdrMenuClose(){document.getElementById('hdrMenu')?.classList.remove('open');document.getElementById('hmScrim')?.classList.remove('open');document.getElementById('hdrAvatar')?.setAttribute('aria-expanded','false');}
 function hdrGo(pg){hdrMenuClose();switchPage(pg,document.querySelector(`#navTabs .nav-tab[data-page="${pg}"]`));}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hdrMenuClose();moreClose();}});
@@ -8141,11 +8166,12 @@ let _ciUpdOpen=false;
 function ciGreet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
 function ciRenderTop(){
   const el=document.getElementById('yrBanner');if(!el||!currentUser)return;
+  try{hdrAnnRender();}catch(e){}
   const first=String(currentUser.name||'').split(' ')[0]||'';
   const date=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   const rows=[];
-  if(currentUser.role!=='admin'){
-    let anns=[];try{anns=activeAnnouncements(getInstructor(currentUser.id)||currentUser).slice(0,3);}catch(e){}
+  if(false){
+    let anns=[];
     anns.forEach(a=>{const p=['info','warning','urgent'].includes(a.priority)?a.priority:'info';
       rows.push(`<div class="qr" onclick="ciUpdToggle()"><span class="qic ${p}">${IC(p==='info'?'mega':'alert')}</span><span class="qt clip"><b>${a.title}</b><span>${a.body}</span></span>§</div>`);});
   }
@@ -8229,6 +8255,24 @@ function glSpark(pts){
   const xy=pts.map((v,i)=>[i*w/(pts.length-1),h-3-(v-mn)/((mx-mn)||1)*(h-6)]);const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   return `<svg class="gl-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="glSpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5cf5" stop-opacity=".22"/><stop offset="1" stop-color="#1a5cf5" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#glSpk)"/><path d="${d}" fill="none" stroke="#1a5cf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
+
+// ── Announcements live under the avatar: gold dot = something you haven't opened yet ──
+function hdrAnnList(){if(!currentUser)return [];try{return currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);}catch(e){return [];}}
+function hdrAnnKey(a){return a.id+'|'+(a.title||'').length+'|'+(a.body||'').length;}
+function hdrAnnSeen(){try{return JSON.parse(localStorage.getItem(STORE_KEY+'_annSeen_'+currentUser.id)||'[]');}catch(e){return [];}}
+function hdrAnnRender(){
+  const box=document.getElementById('hmAnn'),dot=document.getElementById('hdrDot');if(!box||!currentUser)return;
+  const anns=hdrAnnList(),seen=new Set(hdrAnnSeen()),unseen=anns.filter(a=>!seen.has(hdrAnnKey(a))).length;
+  if(dot){dot.textContent=unseen>9?'9+':String(unseen);dot.style.display=unseen?'flex':'none';}
+  const lbl=document.getElementById('hdrAvatar');if(lbl)lbl.setAttribute('aria-label',unseen?`Account menu, ${unseen} new announcement${unseen===1?'':'s'}`:'Account menu');
+  box.innerHTML=anns.length?`<div class="hm-lbl">Announcements</div>${anns.map(a=>{const p=['info','warning','urgent'].includes(a.priority)?a.priority:'info';
+    return `<div class="hm-ann${seen.has(hdrAnnKey(a))?'':' new'}"><span class="qic ${p}">${IC(p==='info'?'mega':'alert','sm')}</span><div><b>${a.title}</b><span>${a.body}</span></div></div>`;}).join('')}`:'';
+}
+function hdrAnnMarkSeen(){if(!currentUser)return;try{localStorage.setItem(STORE_KEY+'_annSeen_'+currentUser.id,JSON.stringify(hdrAnnList().map(hdrAnnKey)));}catch(e){}const d=document.getElementById('hdrDot');if(d)d.style.display='none';}
+
+// ── Dashboard: Recent milestones / Top this month fold up like "Needs attention" ──
+const _glFold={ms:false,top:false};
+function glFold(k){_glFold[k]=!_glFold[k];document.querySelectorAll(`[data-fold="${k}"]`).forEach(el=>el.classList.toggle('open',_glFold[k]));}
 
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
@@ -8370,6 +8414,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.14',notes:[
+    {e:'🔔',t:'Announcements under your photo',d:'Tap your photo at the top right to read announcements. A gold dot shows when there\'s something new.',who:'all'},
+  ]},
   {v:'2026.12.13',notes:[
     {e:'💎',t:'A fresh new look',d:'Cleaner screens, softer cards and new icons. Check In now puts your next class up top with one big button, and Profile shows your stats at a glance.',who:'all'},
   ]},
@@ -8398,7 +8445,7 @@ function wnCheck(){
   if(!seen)seen='2026.12.6'; // first time: everything since the last version before "What's new" existed
   if(!versionNewer(cur,seen))return;
   const admin=currentUser.role==='admin';
-  const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,4);
+  const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,6);
   const items=rel.flatMap(r=>r.notes).filter(n=>n.who==='all'||(admin&&n.who==='admin'));
   try{localStorage.setItem(wnKey(),cur);}catch(e){}
   if(items.length)wnShow(cur,items);
@@ -9025,7 +9072,10 @@ function bdGlanceHTML(teams){
   const R=(bdRanked('month')||[]).filter(r=>inTeams(r.p)).slice(0,5);
   const ms=recent.length?recent.slice(0,6).map(r=>`<div class="r bd-tap" role="button" onclick="bdShow('${r.kind}','${r.v}','${r.p.id}')">${r.svg}<div><b>${ciEsc(r.p.name)}</b><small>${r.what} · ${bdFmt(r.date)}</small></div></div>`).join(''):'<div class="r"><small>No new badges in the last 2 weeks.</small></div>';
   const top=R.length?R.map((r,i)=>`<div class="r"><span style="width:20px;text-align:center;font-weight:800;color:${['#b7791f','#8b939e','#b87333'][i]||'var(--slate)'}">${i+1}</span><div style="flex:1;min-width:0"><b>${ciEsc(r.p.name)}${bdMini(r.p.id)}</b><small>${r.c.h} of ${r.c.s} scheduled classes</small></div><b>${r.pct}%</b></div>`).join(''):'<div class="r"><small>Not enough classes yet this month.</small></div>';
-  return `<div class="gl-two" style="margin-top:14px"><div><div class="gl-sect">Recent milestones</div><div class="gl-ms">${ms}</div></div><div><div class="gl-sect">Top this month <span>consistency</span></div><div class="gl-ms">${top}</div></div></div>`;
+  const msSum=recent.length?`<b>${recent.length}</b> new badge${recent.length===1?'':'s'} in the last 2 weeks`:'No new badges in the last 2 weeks';
+  const topSum=R.length?`<b>${ciEsc(R[0].p.name.split(' ')[0])}</b> leads at ${R[0].pct}%`:'Not enough classes yet this month';
+  const fold=(k,sum,body)=>`<div class="gl-att gl-fold${_glFold[k]?' open':''}" data-fold="${k}"><button type="button" class="gl-att-i" onclick="glFold('${k}')" aria-expanded="${_glFold[k]}"><span class="gl-dot" style="background:${k==='ms'?'var(--gold)':'var(--primary)'}"></span>${sum}<i>›</i></button><div class="gl-fb"><div class="gl-ms">${body}</div></div></div>`;
+  return `<div class="gl-two" style="margin-top:4px"><div><div class="gl-sect">Recent milestones</div>${fold('ms',msSum,ms)}</div><div><div class="gl-sect">Top this month <span>consistency</span></div>${fold('top',topSum,top)}</div></div>`;
 }
 
 // ── Year in Review: story-style recap for each instructor, Dec 15 – Jan 31 ──
