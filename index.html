@@ -1075,6 +1075,311 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .gl-ms .r{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f2f4;font-size:12.5px}.gl-ms .r:last-child{border:none}
 .gl-ms .r svg{width:34px;flex:none}.gl-ms .r b{display:block;font-size:13px}.gl-ms .r small{color:var(--slate);font-size:11px}
 .gl-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.gl-two{grid-template-columns:1fr}}
+
+/* ════════ PREMIUM LOOK (v2026.12.13) ════════
+   One layer on top of everything above: softer surfaces, shadows instead of borders,
+   sentence-case buttons, pill segmented controls, floating tab bar on phones. */
+:root{
+  --bg:#f3f4f7;--border:#e7e9ee;--radius:14px;--slate:#5b6475;--muted:#8a919e;--gold:#f5b81a;--gold-t:rgba(245,184,26,.14);
+  --sh1:0 1px 2px rgba(16,24,40,.04),0 6px 18px -8px rgba(16,24,40,.12);
+  --sh2:0 1px 2px rgba(16,24,40,.06),0 18px 40px -14px rgba(16,24,40,.24);
+  --line:#eef0f3;
+}
+body{letter-spacing:-.005em;}
+#mainScreen{background:radial-gradient(140% 60% at 50% 0%,#fbfbfd 0%,var(--bg) 55%);}
+.main-content{max-width:1100px;}
+/* type */
+.page-title{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+.page-sub{color:var(--muted);font-size:12.5px;}
+.card-title{font-size:14px;}
+.gl-sect,.sec-h,.gl-dsec,.rv-avgs-h,.rv-for-h{color:var(--muted);letter-spacing:.1em;}
+/* surfaces: shadows instead of grey borders */
+.card,.stat-card,.settings-section,.instructor-row-card,.list-card,.summary-strip,.collapse-toggle,.month-nav,
+.gl-today,.gl-kpi,.gl-att,.gl-table,.docs-card,.rv-card,.rv-summary,.rv-avgs,.rv-for,.earn-card,.bd-card,.yr-card,.cl-card,
+.date-pill,.rv-empty,.hol-admin{border-color:transparent!important;box-shadow:var(--sh1);border-radius:16px;}
+.docs-list{border-color:var(--line);}
+.card{padding:18px;}
+.success-banner{border:0;border-radius:16px;box-shadow:var(--sh1);background:#fff;}
+.success-icon{background:#16a34a;box-shadow:0 0 0 5px rgba(22,163,74,.12);}
+.success-text h3{color:var(--ink);}.success-text p{color:var(--slate);}
+.msg-box{border-radius:12px;}
+td{border-bottom-color:var(--line);}
+th{background:transparent;color:var(--muted);font-size:9.5px;border-bottom-color:var(--line);}
+tr:hover td{background:#fafbfc;}
+.lrow,.instr-row,.gl-tr,.gl-cls,.doc-wrap,.rv-team-row,.gl-att-i{border-color:var(--line)!important;}
+/* fields */
+.field-label{color:var(--muted);font-size:10px;}
+.field-input,.fsheet-panel select,.fsheet-panel input[type="date"],.filter-bar select,.filter-bar input[type="date"]{border:1px solid #e3e6ec;border-radius:11px;background:#fff;}
+.field-input{padding:11px 13px;}
+.field-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(26,92,245,.12);}
+.chip-select,.chip-btn,.gl-team{border-color:transparent;box-shadow:var(--sh1);background-color:#fff;}
+/* buttons: sentence case, rounder, press-in */
+.btn{text-transform:none;letter-spacing:0;font-size:13px;height:40px;border-radius:12px;padding:0 18px;transition:transform .16s cubic-bezier(.3,.7,.4,1.4),box-shadow .2s,background .15s,opacity .15s;}
+.btn:active{transform:scale(.96);}
+.btn-sm{height:32px;font-size:12px;border-radius:10px;padding:0 12px;}
+.btn-sm.icon-btn-sm{width:32px;height:32px;}
+.btn-primary{box-shadow:0 8px 18px -10px rgba(13,15,18,.7);}
+.btn-gold{box-shadow:0 8px 18px -10px rgba(26,92,245,.8);}
+.btn-sage{background:#16a34a;box-shadow:0 8px 18px -10px rgba(22,163,74,.8);}
+.btn-ghost{background:#fff;border:1px solid #e3e6ec;color:var(--ink2);}
+.btn-ghost:hover{border-color:#cfd4dc;}
+/* segmented: soft track + white pill */
+.segmented{background:#e9ebf0;border:0;border-radius:12px;padding:3px;}
+.segment{border-radius:9px;font-size:12.5px;color:var(--slate);padding:7px 14px;}
+.segment.active{box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);}
+.ci-type .segment:has(input:checked){background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);}
+.underline-tab.active{border-bottom-color:var(--ink);}
+/* switches */
+.toggle{width:46px;height:28px;}
+.toggle-slider{background:#e3e6ec;}
+.toggle-slider:before{width:22px;height:22px;box-shadow:0 2px 5px rgba(0,0,0,.2);}
+.toggle input:checked+.toggle-slider{background:#16a34a;}
+.toggle input:checked+.toggle-slider:before{transform:translateX(18px);}
+/* modals + menus */
+.modal{border:0;border-radius:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.35);}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.015em;}
+.modal-overlay{background:rgba(10,12,16,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+#rowMenuPop,.kebab-menu{border:0;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.28),0 0 0 1px rgba(15,23,42,.05);}
+.fsheet-panel{border-radius:22px 22px 0 0;}
+/* empty states: icon in a soft circle */
+.empty-icon{width:52px;height:52px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:#eef1f6;color:var(--slate);font-size:22px;}
+.empty-icon svg{width:24px;height:24px;}
+/* line icons */
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;}
+.ic.sm{width:15px;height:15px;vertical-align:-3px;}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(#0b0d12,#0b0d12f5);border-bottom:1px solid rgba(255,255,255,.06);}
+.header-right{gap:8px;}
+.hdr-ib{width:34px;height:34px;border-radius:11px;border:0;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,transform .15s;}
+.hdr-ib:hover{background:rgba(255,255,255,.12);}.hdr-ib:active{transform:scale(.94);}
+.hdr-ib .ic{width:17px;height:17px;vertical-align:0;}
+#refreshBtn.spinning .rf-ico{animation:spin .8s linear infinite;}
+#refreshBtn .rf-ico{display:inline-flex;}
+.hdr-av{width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(145deg,#2b2f3a,#151821);color:#fff;font:700 12.5px 'Inter',sans-serif;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0b0d12,0 0 0 3.5px var(--gold);overflow:hidden;flex:none;transition:transform .15s;}
+.hdr-av:active{transform:scale(.94);}
+.hdr-av img{width:100%;height:100%;object-fit:cover;}
+.hdr-menu{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 58px);z-index:1300;min-width:230px;background:#fff;border-radius:16px;box-shadow:0 24px 50px -14px rgba(0,0,0,.35),0 0 0 1px rgba(15,23,42,.06);padding:6px;display:none;transform-origin:top right;}
+.hdr-menu.open{display:block;animation:hmIn .18s cubic-bezier(.2,.9,.3,1.2);}
+@keyframes hmIn{from{opacity:0;transform:scale(.94) translateY(-4px)}to{opacity:1;transform:none}}
+.hm-who{display:flex;align-items:center;gap:10px;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;}
+.hm-who .hdr-av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--gold);width:36px;height:36px;cursor:default;}
+.hm-who b{display:block;font-size:13.5px;color:var(--ink);}.hm-who small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;}
+.hm-i{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px;border-radius:10px;font:500 13.5px 'Inter',sans-serif;color:var(--ink2);cursor:pointer;text-align:left;}
+.hm-i:hover{background:#f4f5f8;}
+.hm-i .ic{color:var(--slate);vertical-align:0;}
+.hm-i.danger,.hm-i.danger .ic{color:#dc2626;}
+.hm-scrim{position:fixed;inset:0;z-index:1290;display:none;}.hm-scrim.open{display:block;}
+/* desktop nav: pill tabs */
+@media(min-width:769px){
+  .nav-tabs{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(15,23,42,.06);padding:8px 24px;gap:4px;position:sticky;top:52px;z-index:90;}
+  .nav-tab{padding:8px 14px;border-radius:10px;border-bottom:0;text-transform:none;letter-spacing:0;font-size:13px;color:var(--slate);}
+  .nav-tab:hover{background:#f1f3f6;}
+  .nav-tab.active{background:var(--ink);color:#fff;border-bottom:0;font-weight:600;}
+  .tab-icon-svg{display:block;width:16px;height:16px;}
+  .nav-more{display:none!important;}
+}
+/* phone nav: floating frosted bar */
+.nav-more{display:none;}
+@media(max-width:768px){
+  .nav-tabs{position:absolute;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:64px;padding:0 6px;border:0;border-radius:22px;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+    box-shadow:0 1px 2px rgba(16,24,40,.06),0 18px 40px -12px rgba(16,24,40,.3),0 0 0 1px rgba(15,23,42,.05);align-items:center;}
+  .nav-tab{border-top:0;padding:6px 0;gap:3px;color:var(--muted);border-radius:16px;-webkit-tap-highlight-color:transparent;}
+  .nav-tab .tab-icon-svg{width:42px;height:28px;padding:4px 11px;border-radius:10px;box-sizing:border-box;transition:background .25s,color .25s;}
+  .nav-tab.active{border-top:0;color:var(--ink);}
+  .nav-tab.active .tab-icon-svg{background:var(--ink);color:#fff;}
+  .tab-label{font-size:10.5px;}
+  .nav-tabs.has-more .nav-tab.ovf{display:none;}
+  .nav-tabs.has-more .nav-more{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .nav-more .tab-icon-svg{display:block;width:42px;height:28px;padding:4px 11px;border-radius:10px;box-sizing:border-box;}
+  .nav-more .tab-label{display:block;font-size:10.5px;font-weight:600;}
+  .nav-more.active{color:var(--ink);}.nav-more.active .tab-icon-svg{background:var(--ink);color:#fff;}
+  #mainScreen .main-content{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  .checkin-action{bottom:calc(80px + env(safe-area-inset-bottom));padding:10px 0;background:none;}
+  #a2hsBanner{bottom:calc(84px + env(safe-area-inset-bottom))!important;}
+  .page-title{font-size:20px;}
+  .card{padding:14px;}
+}
+.more-sheet{position:fixed;inset:0;z-index:1250;background:rgba(10,12,16,.38);display:none;}
+.more-sheet.open{display:block;}
+.more-sheet .ms-p{position:absolute;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));background:#fff;border-radius:20px;padding:8px;box-shadow:0 24px 50px -14px rgba(0,0,0,.35);animation:hmIn .18s cubic-bezier(.2,.9,.3,1.2);transform-origin:bottom right;}
+.more-sheet .hm-i{padding:13px 12px;font-size:14px;}
+.more-sheet .hm-i .tab-icon-svg{display:block;width:20px;height:20px;color:var(--slate);}
+.more-sheet .hm-i.on{background:#f1f3f6;font-weight:600;color:var(--ink);}
+
+/* ── CHECK IN ── */
+@media(min-width:769px){#pageCheckin{max-width:640px;margin:0 auto;}#pageChangePass{max-width:560px;margin:0 auto;}}
+.ci-hello{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 14px;}
+.ci-hello small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-bottom:1px;}
+.ci-hello h2{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1;}
+.ci-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;background:#fff;box-shadow:var(--sh1);font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap;}
+.ci-lbl{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:18px 4px 9px;}
+.ci-lbl .live{display:inline-flex;align-items:center;gap:6px;color:#c48a00;letter-spacing:.06em;}
+.ci-lbl .live i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:ciPulse 1.8s infinite;}
+.ci-lbl .live.done{color:#16a34a;}
+@keyframes ciPulse{0%{box-shadow:0 0 0 0 rgba(245,184,26,.6)}70%{box-shadow:0 0 0 8px rgba(245,184,26,0)}100%{box-shadow:0 0 0 0 rgba(245,184,26,0)}}
+.ci-hero{position:relative;border-radius:22px;padding:18px 18px 16px;color:#fff;overflow:hidden;margin-bottom:4px;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(79,131,255,.55) 0%,rgba(26,92,245,0) 55%),linear-gradient(155deg,#141a2b 0%,#0b0d12 70%);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 20px 40px -16px rgba(11,13,18,.6);}
+.ci-hero .h-top{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.58);}
+.ci-hero .h-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.015em;margin:9px 0 4px;line-height:1.15;}
+.ci-hero .h-meta{display:flex;gap:6px 14px;font-size:12.5px;color:rgba(255,255,255,.72);align-items:center;flex-wrap:wrap;}
+.ci-hero .h-meta span{display:inline-flex;align-items:center;gap:6px;}
+.ci-hero .h-meta .ic{width:15px;height:15px;opacity:.8;vertical-align:0;}
+.ci-hero .h-btn{margin-top:16px;width:100%;height:48px;border:0;border-radius:14px;background:#fff;color:#0b0d12;font:700 15px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.5);position:relative;overflow:hidden;transition:transform .16s cubic-bezier(.3,.7,.4,1.4);}
+.ci-hero .h-btn:active{transform:scale(.97);}
+.ci-hero .h-btn .ic{stroke-width:2.3;vertical-align:0;}
+.ci-hero .h-btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(26,92,245,.13),transparent);animation:ciSheen 3.2s ease-in-out infinite;}
+@keyframes ciSheen{0%,55%{left:-60%}100%{left:130%}}
+.ci-hero .h-btn:disabled{opacity:.7;cursor:default;}
+.ci-hero .h-sub{display:flex;justify-content:space-between;gap:10px;margin-top:11px;font-size:12.5px;}
+.ci-hero .h-sub button{background:none;border:0;padding:4px 0;color:#fff;font:600 12.5px 'Inter',sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+.ci-hero .h-sub .ic{width:15px;height:15px;vertical-align:0;}
+.ci-hero .h-note{margin-top:10px;width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;padding:10px 12px;font:13px 'Inter',sans-serif;resize:none;outline:none;}
+.ci-hero .h-note::placeholder{color:rgba(255,255,255,.5);}
+.ci-hero.is-done{background:radial-gradient(120% 90% at 100% 0%,rgba(34,197,94,.42) 0%,rgba(34,197,94,0) 55%),linear-gradient(155deg,#0f1d17 0%,#0b0d12 70%);}
+.ci-hero .d-row{display:flex;align-items:center;gap:13px;margin-top:12px;}
+.ci-hero .d-check{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(34,197,94,.16);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(34,197,94,.35) inset;}
+.ci-hero .d-check svg{width:25px;height:25px;stroke:#4ade80;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:0;}
+.ci-hero.just .d-check{animation:ciPop .5s cubic-bezier(.3,1.6,.5,1);}
+.ci-hero.just .d-check svg{animation:ciDraw .55s .15s cubic-bezier(.6,0,.2,1) both;}
+@keyframes ciDraw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}@keyframes ciPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.ci-hero .d-row b{display:block;font-size:15px;font-weight:700;}.ci-hero .d-row span{font-size:12.5px;color:rgba(255,255,255,.65);}
+.ci-hero .rcpt{margin-top:14px;border-top:1px dashed rgba(255,255,255,.18);padding-top:11px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.09em;font-weight:600;}
+.ci-hero .rcpt b{display:block;color:#fff;font:700 13px 'Syne',sans-serif;letter-spacing:0;text-transform:none;margin-top:3px;font-variant-numeric:tabular-nums;}
+.ci-hero .d-next{margin-top:12px;width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:600 12.5px 'Inter',sans-serif;height:38px;cursor:pointer;}
+/* updates row (announcements, Year in Review) */
+.ci-upd{background:#fff;border-radius:16px;box-shadow:var(--sh1);overflow:hidden;margin-bottom:4px;}
+.ci-upd .qr{display:flex;align-items:center;gap:12px;padding:11px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ci-upd .qr+.qr,.ci-upd .qx .qr{border-top:1px solid var(--line);}
+.ci-upd .qic{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px;}
+.ci-upd .qic .ic{vertical-align:0;}
+.ci-upd .qic.info{background:rgba(26,92,245,.09);color:var(--primary);}.ci-upd .qic.warning{background:var(--gold-t);color:#b7791f;}.ci-upd .qic.urgent{background:#fee2e2;color:#dc2626;}.ci-upd .qic.yr{background:#0b0d12;color:var(--gold);}
+.ci-upd .qt{flex:1;min-width:0;}.ci-upd .qt b{display:block;font-size:13px;font-weight:600;color:var(--ink);}
+.ci-upd .qt span{display:block;font-size:12px;color:var(--slate);line-height:1.4;margin-top:1px;}
+.ci-upd .qt.clip span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.ci-upd .qn{height:22px;min-width:22px;padding:0 7px;border-radius:11px;background:#eef0f4;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--ink2);flex:none;}
+.ci-upd .qc{color:var(--muted);flex:none;transition:transform .3s;display:flex;}
+.ci-upd.open .qc.tg{transform:rotate(180deg);}
+.ci-upd .qx{display:none;}.ci-upd.open .qx{display:block;}
+.ci-upd.open .qt.clip span{display:block;-webkit-line-clamp:unset;}
+.ci-upd .qgo{height:28px;padding:0 12px;border-radius:999px;background:var(--gold);color:#0b0d12;font:700 12px 'Inter',sans-serif;border:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;flex:none;}
+.ci-upd .qx-x{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;}
+#instrAnnouncementBannerWrap>div:first-child{display:none;}
+#pageCheckin #instrAnnouncementBannerWrap{display:none!important;}
+/* class list */
+.ci-bar{display:flex;align-items:center;gap:8px;margin:18px 0 10px;}
+.ci-bar .segmented{flex:1;}
+#classGrid.ci-list{display:block;background:#fff;border-radius:16px;box-shadow:var(--sh1);overflow:hidden;margin:0;max-width:none!important;}
+#pageCheckin #checkinForm>.card{background:none;box-shadow:none;padding:0;margin-bottom:12px;}
+#pageCheckin #classGridTitle{margin:0 4px 9px!important;font-size:10.5px!important;letter-spacing:.11em!important;color:var(--muted)!important;}
+.ci-list .class-card{display:flex;align-items:center;gap:13px;text-align:left;border:0;border-radius:0;padding:12px 14px;background:#fff;box-shadow:none;transition:background .15s;}
+.ci-list .class-card+.class-card{border-top:1px solid var(--line);}
+.ci-list .class-card:hover{box-shadow:none;background:#fafbfc;}
+.ci-list .cc-t{width:44px;flex:none;}
+.ci-list .cc-t b{display:block;font:700 13px 'Syne',sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);}
+.ci-list .cc-t span{font-size:10.5px;color:var(--muted);font-weight:600;}
+.ci-list .cc-bar{width:3px;align-self:stretch;border-radius:2px;flex:none;background:#cbd2dc;}
+.ci-list .cc-n{flex:1;min-width:0;}
+.ci-list .class-name{font-size:13px;font-weight:600;margin:0;}
+.ci-list .class-time{font-size:11.5px;color:var(--muted);}
+.ci-list .cc-tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;background:#eef0f4;color:var(--ink2);flex:none;}
+.ci-list .cc-tag.ok{background:rgba(22,163,74,.1);color:#15803d;}
+.ci-list .class-check{position:static;display:flex;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #d5dae2 inset;color:transparent;font-size:12px;flex:none;}
+.ci-list .class-card.selected{background:rgba(26,92,245,.05);}
+.ci-list .class-card.selected .class-check{background:var(--primary);box-shadow:none;color:#fff;}
+.ci-list .class-card.sub-mode{background:#faf5ff;}
+.ci-list .class-card.sub-mode .class-check{background:#7c3aed;box-shadow:none;color:#fff;}
+.ci-list .class-card.already-in{background:#fff;opacity:1;}
+.ci-list .class-card.already-in .class-check{display:none;}
+.ci-list .already-in-badge{display:none;}
+.ci-list .empty-state{padding:28px 16px;}
+#pageCheckin .checkin-action{display:none;}
+#pageCheckin .checkin-action.show{display:block;animation:ciUp .25s cubic-bezier(.2,.9,.3,1.1);}
+@keyframes ciUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.btn-checkin{text-transform:none;letter-spacing:0;font-size:15px;height:50px;border-radius:15px;background:var(--ink);box-shadow:0 14px 30px -10px rgba(11,13,18,.6);}
+.ci-note-btn{font:inherit;background:#fff;border:0;border-radius:12px;box-shadow:var(--sh1);padding:11px 14px!important;font-size:12.5px!important;color:var(--slate)!important;}
+#pageCheckin .ci-policy{border:0;background:#fff;box-shadow:var(--sh1);}
+/* smart check-in, compact */
+.sm-card{text-align:left;border:0;border-radius:16px;box-shadow:var(--sh1);padding:13px;}
+.sm-card h4{font-size:13.5px;}
+.sm-banner{border-radius:14px;}
+.sm-offer{margin-top:10px;}
+.sm-how{margin:0;padding:2px 16px 12px 62px;font-size:12px;color:var(--slate);line-height:1.6;}
+/* toast */
+.ci-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);transform:translate(-50%,-14px);opacity:0;background:#0b0d12;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:.35s cubic-bezier(.3,1.3,.5,1);z-index:2100;white-space:nowrap;pointer-events:none;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;}
+.ci-toast.show{opacity:1;transform:translate(-50%,0);}
+.ci-toast .ic{color:#4ade80;stroke-width:2.4;vertical-align:0;}
+
+/* ── PROFILE ── */
+.pf-hero{text-align:center;padding:4px 0 2px;max-width:560px;margin:0 auto;}
+.pf-av{width:74px;height:74px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font:800 24px 'Syne',sans-serif;color:#fff;background:linear-gradient(145deg,#2b3142,#0b0d12);
+  box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold),0 14px 30px -10px rgba(0,0,0,.45);overflow:hidden;}
+.pf-av img{width:100%;height:100%;object-fit:cover;}
+.pf-hero h2{font:800 19px 'Syne',sans-serif;letter-spacing:-.02em;}
+.pf-hero p{color:var(--muted);font-size:12.5px;margin-top:2px;}
+.pf-rank{margin-top:8px;}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto 4px;max-width:560px;}
+.pf-stat{background:#fff;border-radius:16px;box-shadow:var(--sh1);padding:13px 12px;text-align:left;min-width:0;}
+.pf-stat b{display:block;font:800 20px 'Syne',sans-serif;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pf-stat span{display:block;font-size:11px;color:var(--muted);margin-top:5px;font-weight:500;}
+.pf-more{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px auto 6px;background:none;border:0;color:var(--primary);font:600 12.5px 'Inter',sans-serif;cursor:pointer;}
+.pf-more .ic{transition:transform .25s;}
+.pf-more.open .ic{transform:rotate(180deg);}
+#profileExpandBody{background:#fff!important;border:0!important;border-radius:16px;box-shadow:var(--sh1);padding:14px 16px!important;max-width:560px;margin:0 auto 12px;}
+#instrProfileCard{border:0!important;box-shadow:none!important;overflow:visible!important;max-width:none!important;background:none;}
+.pf-sect{font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:20px 4px 9px;max-width:560px;}
+#pageChangePass .bd-card,#pageChangePass .docs-card,#pageChangePass .yr-card,#pageChangePass>.card{max-width:560px;}
+/* settings rows */
+#pkWrap .bd-card,#pushWrap .bd-card{padding:12px 14px;}
+#pkWrap .bd-h,#pushWrap .bd-h{display:none;}
+.pn-row .t{font-size:12px;color:var(--muted);line-height:1.4;}
+.pn-row .t b{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:1px;}
+.pn-row .pf-ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;align-self:flex-start;}
+.pn-sw{background:#e3e6ec;}
+.pn-sw.on{background:#16a34a;}
+.pn-note{border-radius:10px;font-size:12px;}
+.docs-hic{border-radius:10px;width:32px;height:32px;font-size:15px;}
+.docs-head b{font-size:13px;}
+.yr-banner{border-radius:16px;box-shadow:var(--sh1);}
+
+/* ── DASHBOARD ── */
+.gl-today-h{padding:14px 16px;gap:14px;}
+.gl-today-h b{font-size:14px;}
+.gl-ring{width:64px;height:64px;margin-left:0;order:-1;}
+.gl-ring svg{width:64px;height:64px;}
+.gl-ring .rb{stroke:#eef0f4;stroke-width:3.6;}
+.gl-ring .rf{stroke:url(#glGrad);stroke-width:3.6;transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1);}
+.gl-ring span{font:800 15px 'Syne',sans-serif;font-variant-numeric:tabular-nums;}
+.gl-today-t{margin-left:auto;text-align:right;}
+.gl-today-t a{display:inline-flex;align-items:center;gap:3px;margin-top:4px;background:rgba(26,92,245,.09);padding:4px 10px;border-radius:999px;font-size:12px;}
+.gl-kpis{gap:10px;margin-bottom:4px;}
+.gl-kpi{padding:13px 14px;}
+.gl-kpi small{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.09em;}
+.gl-kpi small .ic{width:15px;height:15px;color:#a3aab6;}
+.gl-kpi b{font-size:22px;font-weight:800;letter-spacing:-.025em;margin:7px 0 3px;font-variant-numeric:tabular-nums;}
+.gl-kpi em{font-size:11px;}
+.gl-kpi em.chg.up{color:#15803d;}.gl-kpi em.chg.down{color:#b45309;}
+.gl-spark{display:block;width:100%;height:26px;margin-top:6px;}
+.gl-mini{height:5px;border-radius:3px;background:#eef0f4;margin-top:9px;overflow:hidden;}
+.gl-mini i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),#ffd666);}
+.gl-att-i .gl-dot{width:8px;height:8px;}
+.gl-bar{height:7px;background:#eef0f4;}
+.gl-bar i{background:linear-gradient(90deg,var(--primary),#7aa2ff);border-radius:4px;}
+.gl-fab{display:none;}
+@media(max-width:768px){
+  #pageDashboard .page-head>.btn{display:none;}
+  .gl-fab{display:flex;position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px;border:0;background:var(--primary);color:#fff;align-items:center;justify-content:center;box-shadow:0 14px 28px -8px rgba(26,92,245,.75);z-index:150;cursor:pointer;transition:transform .16s cubic-bezier(.3,.7,.4,1.4);}
+  .gl-fab:active{transform:scale(.93);}
+  .gl-fab .ic{width:24px;height:24px;stroke-width:2.2;vertical-align:0;}
+  body:not(.on-dash) .gl-fab{display:none;}
+}
+/* announcement cards (admin + dashboard) */
+.ann-banner,.ann-instructor{border-radius:14px;}
+@media(prefers-reduced-motion:reduce){.ci-hero .h-btn::after,.ci-lbl .live i{animation:none;}}
+
 </style>
 </head>
 <body>
@@ -1124,7 +1429,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.12</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.13</div>
   </div>
 </div>
 
@@ -1138,14 +1443,22 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
     </div>
     <div class="header-right">
       <button id="updPill" class="upd-pill" type="button" onclick="applyUpdate()" title="A new version is ready. Tap to restart" aria-label="Update to the new version"><i></i>Update</button>
-      <button id="refreshBtn" class="header-logout" onclick="refreshData(true)" title="Get the latest data" aria-label="Refresh"><span class="rf-ico">↻</span></button>
-      <button id="auditLogBtn" class="header-logout" onclick="openAuditLog()" style="display:none" title="View audit log">📋 Audit</button>
-      <button id="adminPwBtn" class="header-logout" onclick="switchPage('pageChangePass')" style="display:none" title="Change your password" aria-label="Change password">🔑</button>
-      <button class="header-logout header-debug-btn" onclick="showDebug()" title="Show debug console">⚙ Debug</button>
-      <span class="header-user" id="headerUser"></span>
-      <button class="header-logout" onclick="doLogout()">Sign Out</button>
+      <button id="refreshBtn" class="hdr-ib" type="button" onclick="refreshData(true)" title="Get the latest data" aria-label="Refresh"><span class="rf-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/></svg></span></button>
+      <button id="hdrAvatar" class="hdr-av" type="button" onclick="hdrMenu(event)" aria-label="Account menu" aria-haspopup="menu" aria-expanded="false"></button>
+      <span class="header-user" id="headerUser" style="display:none"></span>
     </div>
   </div>
+  <div id="hmScrim" class="hm-scrim" onclick="hdrMenuClose()"></div>
+  <div id="hdrMenu" class="hdr-menu" role="menu">
+    <div class="hm-who"><span class="hdr-av" id="hmAv"></span><div><b id="hmName"></b><small id="hmRole"></small></div></div>
+    <button id="hmProfile" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</button>
+    <button id="adminPwBtn" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg>Change password</button>
+    <button id="auditLogBtn" class="hm-i" type="button" role="menuitem" onclick="hdrMenuClose();openAuditLog()" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>Audit log</button>
+    <button class="hm-i header-debug-btn" type="button" role="menuitem" onclick="hdrMenuClose();showDebug()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Debug</button>
+    <button class="hm-i danger" type="button" role="menuitem" onclick="hdrMenuClose();doLogout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign Out</button>
+  </div>
+  <div id="moreSheet" class="more-sheet" onclick="if(event.target===this)moreClose()"><div class="ms-p"></div></div>
+  <button type="button" class="gl-fab" onclick="openAddCheckinFor(null)" aria-label="Add a check-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <div id="holStrip" class="hol-strip" style="display:none"></div>
   <div id="updBar"></div>
   <div id="pubBar"></div>
@@ -1156,17 +1469,12 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
     <div class="page" id="pageCheckin">
       <div id="yrBanner"></div>
       <div id="instrAnnouncementBannerWrap" style="display:none;margin-bottom:16px">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:6px">📢 Important Announcements</div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Important announcements</div>
         <div id="instrAnnouncementBanner"></div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <div class="segmented ci-days" style="flex:1">
-          <button class="segment active" id="btnToday" onclick="setCheckinDay('today')">Today</button>
-          <button class="segment" id="btnYesterday" onclick="setCheckinDay('yesterday')">Yesterday</button>
-          <button class="segment" id="btnTwoDaysAgo" onclick="setCheckinDay('twoDaysAgo')">2 Days Ago</button>
-        </div>
-        <button class="btn btn-ghost icon-btn-sm btn-sm" onclick="openPolicyModal()" title="Check-in policy" style="border-radius:999px">?</button>
-      </div>
+      <div id="smartWrap"></div>
+      <div id="ciHeroWrap"></div>
+      <div id="checkinWarning" style="display:none" class="msg-box msg-error"></div>
       <div id="alreadyCheckedIn" style="display:none">
         <div class="success-banner">
           <div class="success-icon">✓</div>
@@ -1179,8 +1487,15 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
           <div class="success-text"><h3>Checked in!</h3><p id="checkinToastText"></p></div>
         </div>
       </div>
-      <div id="checkinWarning" style="display:none" class="msg-box msg-error"></div>
-      <div id="smartWrap"></div>
+      <div class="ci-lbl" style="margin-top:20px">Classes</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div class="segmented ci-days" style="flex:1">
+          <button class="segment active" id="btnToday" onclick="setCheckinDay('today')">Today</button>
+          <button class="segment" id="btnYesterday" onclick="setCheckinDay('yesterday')">Yesterday</button>
+          <button class="segment" id="btnTwoDaysAgo" onclick="setCheckinDay('twoDaysAgo')">2 days ago</button>
+        </div>
+        <button class="btn btn-ghost icon-btn-sm btn-sm ci-policy" onclick="openPolicyModal()" title="Check-in policy" aria-label="Check-in policy" style="border-radius:999px">?</button>
+      </div>
       <div id="checkinForm">
         <!-- Sub toggle — compact -->
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">
@@ -1196,13 +1511,13 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
         <div class="card">
           <div style="font-size:10.5px;font-weight:700;letter-spacing:.09em;color:var(--slate);margin-bottom:8px;text-transform:uppercase" id="classGridTitle">Select class</div>
           <div style="display:flex;justify-content:center">
-            <div class="class-grid" id="classGrid" style="width:100%;max-width:700px"></div>
+            <div class="class-grid ci-list" id="classGrid" style="width:100%;max-width:700px"></div>
           </div>
         </div>
         <!-- Notes — expandable -->
         <div style="margin-bottom:12px">
-          <button type="button" onclick="toggleNoteExpand()" style="font:inherit;background:none;border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12px;color:var(--slate);cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center">
-            <span>📝 Add a note (optional)</span>
+          <button type="button" class="ci-note-btn" onclick="toggleNoteExpand()" style="cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center">
+            <span style="display:inline-flex;align-items:center;gap:8px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Add a note (optional)</span>
             <span id="noteExpandIcon">▼</span>
           </button>
           <div id="noteExpandBody" style="display:none;margin-top:4px">
@@ -1269,49 +1584,40 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       <div class="page-title" id="cpPageTitle">Change Password</div>
       <div class="page-sub" id="cpPageSub">Update your login password.</div>
       <!-- Profile card -->
-      <div id="instrProfileCard" style="display:none;margin-bottom:16px;max-width:560px;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px var(--shadow)">
-        <!-- Always visible: photo + name + rank + toggle -->
-        <div onclick="toggleProfileExpand()" style="display:flex;align-items:center;gap:12px;background:#fff;padding:10px 14px;cursor:pointer;user-select:none">
-          <div id="instrAvatarWrap" style="flex-shrink:0"></div>
-          <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-              <strong id="profileName" style="font-size:15px"></strong>
-              <span id="profileRank"></span>
-            </div>
-            <div id="profileSubLine" style="font-size:11.5px;color:var(--slate);margin-top:1px"></div>
-          </div>
-          <span id="profileExpandIcon" style="font-size:12px;color:var(--slate);flex-shrink:0">▼</span>
+      <div id="instrProfileCard" style="display:none;margin-bottom:6px">
+        <div class="pf-hero">
+          <div class="pf-av" id="instrAvatarWrap"></div>
+          <h2 id="profileName"></h2>
+          <p id="profileSubLine"></p>
+          <div class="pf-rank" id="profileRank"></div>
         </div>
-        <!-- Collapsible: status + time off + certs -->
-        <div id="profileExpandBody" style="display:none;background:#f9fafb;border-top:1px solid var(--border);padding:10px 16px">
+        <div class="pf-stats">
+          <div class="pf-stat"><b id="profileYTD">0</b><span>Classes this year</span></div>
+          <div class="pf-stat"><b id="profileSubsN">0</b><span>Subs covered</span></div>
+          <div class="pf-stat"><b id="profileDaysOff">0</b><span>Classes off</span></div>
+        </div>
+        <button type="button" class="pf-more" id="profileMoreBtn" onclick="toggleProfileExpand()"><span id="profileExpandIcon">Certifications &amp; details</span><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="profileExpandBody" style="display:none">
           <div id="profileStatus" style="font-size:12px;color:var(--slate);margin-bottom:8px"></div>
-          <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px">
-            <div>
-              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:2px">Classes This Year</div>
-              <div id="profileYTD" style="font-size:18px;font-weight:700;color:var(--ink)"></div>
-            </div>
-            <div id="profileSinceWrap" style="display:none">
-              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:2px">Staff Since</div>
-              <div id="profileSince" style="font-size:18px;font-weight:700;color:var(--ink)"></div>
-              <div id="profileTenure" style="font-size:11px;color:var(--slate)"></div>
-            </div>
-            <div>
-              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:2px">Time Off</div>
-              <div id="profileDaysOff" style="font-size:18px;font-weight:700;color:var(--ink)"></div>
-            </div>
+          <div id="profileSinceWrap" style="display:none;margin-bottom:10px">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px">Staff since</div>
+            <div id="profileSince" style="font-size:15px;font-weight:700;color:var(--ink)"></div>
+            <div id="profileTenure" style="font-size:11.5px;color:var(--slate)"></div>
           </div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px">Certifications</div>
           <div id="profileCerts" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px"></div>
           <div id="profileCertSummary" style="font-size:11px;color:var(--slate)"></div>
           <div id="profileReviews" style="margin-top:10px"></div>
         </div>
       </div>
-      <div id="pkWrap"></div>
-      <div id="pushWrap"></div>
       <div id="yrWrap"></div>
       <div id="badgesWrap"></div>
+      <div class="pf-sect">Settings</div>
+      <div id="pkWrap"></div>
+      <div id="pushWrap"></div>
       <div id="docsWrap" class="docs-card" style="display:none">
         <div class="docs-head" role="button" aria-expanded="false" onclick="toggleDocs()">
-          <span class="docs-hic">📄</span>
+          <span class="docs-hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <div style="flex:1;min-width:0"><b>Important documents</b><small id="docsCount"></small></div>
           <span id="docsChev" class="docs-chev">▼</span>
         </div>
@@ -1367,7 +1673,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       <!-- SUBTAB: Attendance Records -->
       <div id="reportsPaneRecords">
       <div class="toolbar">
-        <button type="button" class="chip-btn fsheet-btn" data-sheet="repFilters" onclick="openFilterSheet('repFilters')">⚙ Filters <span class="fsheet-count" style="display:none"></span></button>
+        <button type="button" class="chip-btn fsheet-btn" data-sheet="repFilters" onclick="openFilterSheet('repFilters')"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filters <span class="fsheet-count" style="display:none"></span></button>
         <div class="fsheet" id="repFilters"><div class="fsheet-panel">
           <div class="fsheet-head"><b>Filters</b><button type="button" onclick="clearFilters()">Clear all</button></div>
           <span class="fs-lbl">Instructor</span>
@@ -1456,7 +1762,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
         </div>
         <span id="clsTodayLabel" style="display:none;font-size:11px;color:var(--slate)"></span>
         <div id="clsListFilters" style="display:flex;gap:8px;align-items:center">
-          <button type="button" class="chip-btn fsheet-btn" data-sheet="clsFilters" onclick="openFilterSheet('clsFilters')">⚙ Filters <span class="fsheet-count" style="display:none"></span></button>
+          <button type="button" class="chip-btn fsheet-btn" data-sheet="clsFilters" onclick="openFilterSheet('clsFilters')"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filters <span class="fsheet-count" style="display:none"></span></button>
           <div class="fsheet" id="clsFilters"><div class="fsheet-panel">
             <div class="fsheet-head"><b>Filters</b><button type="button" onclick="clsClearFilters()">Clear all</button></div>
             <span class="fs-lbl">Day</span>
@@ -1487,7 +1793,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       </div>
       <div class="toolbar">
         <input type="search" id="instrSearchInput" class="field-input" placeholder="Search name…" style="flex:1;min-width:140px;max-width:320px;height:34px;padding:0 12px;font-size:14px;border-radius:999px" oninput="renderInstructorsList()">
-        <button type="button" class="chip-btn fsheet-btn" data-sheet="instrFilters" onclick="openFilterSheet('instrFilters')">⚙ Filters <span class="fsheet-count" style="display:none"></span></button>
+        <button type="button" class="chip-btn fsheet-btn" data-sheet="instrFilters" onclick="openFilterSheet('instrFilters')"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filters <span class="fsheet-count" style="display:none"></span></button>
         <div class="fsheet" id="instrFilters"><div class="fsheet-panel">
           <div class="fsheet-head"><b>Filters</b><button type="button" onclick="instrClearFilters()">Clear all</button></div>
           <span class="fs-lbl">Team</span>
@@ -3083,7 +3389,7 @@ function toggleProfileExpand(){
   if(!body)return;
   const open=body.style.display!=='none';
   body.style.display=open?'none':'block';
-  if(icon)icon.textContent=open?'▼':'▲';
+  document.getElementById('profileMoreBtn')?.classList.toggle('open',!open);
 }
 
 function toggleNoteExpand(){
@@ -3995,6 +4301,7 @@ function navIcon(name){
     history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
     password:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     profile:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.6 7.5-6.6s7.5 2.6 7.5 6.6"/>',
+    more:'<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
     reviews:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   };
   return `<svg class="tab-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]||''}</svg>`;
@@ -4182,8 +4489,8 @@ function showMainScreen(){
   placeAnnouncements();if(_updateReady)showUpdateBanner();
   DB.reviews=[];loadReviews().then(()=>rerenderActivePage(true));
   const auditBtn=document.getElementById('auditLogBtn');
-  if(auditBtn)auditBtn.style.display=isAdmin?'inline-flex':'none';
-  const pwBtn=document.getElementById('adminPwBtn');if(pwBtn)pwBtn.style.display=isAdmin?'inline-flex':'none';
+  if(auditBtn)auditBtn.style.display=isAdmin?'flex':'none';
+  const pwBtn=document.getElementById('adminPwBtn');if(pwBtn)pwBtn.style.display=isAdmin?'flex':'none';try{hdrRender();}catch(e){}
   const tourBox=document.querySelector('#pageChangePass button[onclick="openInstrTour()"]');if(tourBox){const box=tourBox.closest('.card,.settings-section,div');if(box)box.style.display=isAdmin?'none':'flex';}
   if(isAdmin){
     nav.innerHTML=`
@@ -4193,6 +4500,7 @@ function showMainScreen(){
       <div class="nav-tab" data-page="pageInstructors" data-label="Instructors" onclick="switchPage('pageInstructors',this)">${navIcon('instructors')}<span class="tab-label">Instructors</span></div>
       <div class="nav-tab" data-page="pageTimeOff" data-label="Time Off" onclick="switchPage('pageTimeOff',this)">${navIcon('timeoff')}<span class="tab-label">Time Off</span></div>
       <div class="nav-tab" data-page="pageAnnouncements" data-label="Announce" onclick="switchPage('pageAnnouncements',this)">${navIcon('announce')}<span class="tab-label">Announce</span></div>`;
+    navMore();
     switchPage('pageDashboard');
     // Only load from Wix if not already loaded (it starts at DOMContentLoaded)
     if(!wixLoaded&&!_wixReady) loadFromWix();
@@ -4203,6 +4511,7 @@ function showMainScreen(){
       <div class="nav-tab" data-page="pageMyHistory" data-label="History" onclick="switchPage('pageMyHistory',this)">${navIcon('history')}<span class="tab-label">History</span></div>
       <div class="nav-tab" data-page="pageTimeOff" data-label="Time Off" onclick="switchPage('pageTimeOff',this)">${navIcon('timeoff')}<span class="tab-label">Time Off</span></div>
       <div class="nav-tab" data-page="pageChangePass" data-label="Profile" onclick="switchPage('pageChangePass',this)">${navIcon('profile')}<span class="tab-label">Profile</span></div>`;
+    navMore();
     switchPage('pageReviews');
     if(!wixLoaded&&!_wixReady) loadFromWix();
     let tourSeen=false;
@@ -4219,6 +4528,7 @@ function showMainScreen(){
       <div class="nav-tab" data-page="pageMyHistory" data-label="History" onclick="switchPage('pageMyHistory',this)">${navIcon('history')}<span class="tab-label">History</span></div>
       <div class="nav-tab" data-page="pageTimeOff" data-label="Time Off" onclick="switchPage('pageTimeOff',this)">${navIcon('timeoff')}<span class="tab-label">Time Off</span></div>
       <div class="nav-tab" data-page="pageChangePass" data-label="Profile" onclick="switchPage('pageChangePass',this)">${navIcon('profile')}<span class="tab-label">Profile</span></div>`;
+    navMore();
     switchPage('pageCheckin');
     if(!wixLoaded&&!_wixReady) loadFromWix();
     let tourSeen=false;
@@ -4242,6 +4552,7 @@ function switchPage(pageId,tabEl){
   const tab=tabEl?(tabEl.classList.contains('nav-tab')?tabEl:tabEl.closest('.nav-tab')):null;
   if(tab){document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');}
   else document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===pageId));
+  try{navMoreSync();hdrMenuClose();moreClose();document.body.classList.toggle('on-dash',pageId==='pageDashboard');}catch(e){}
   const renders={
     pageCheckin:renderCheckinPage,pageMyHistory:renderMyHistory,pageChangePass:renderProfilePage,
     pageDashboard:renderDashboard,
@@ -4268,6 +4579,7 @@ function updateCheckinBtn(){
   const n=selectedClasses.size;
   b.disabled=n===0;
   b.textContent=n?`Check In · ${n} class${n===1?'':'es'}`:'Select a class';
+  b.closest('.checkin-action')?.classList.toggle('show',n>0);
 }
 function onCiTypeChange(){
   ciType=document.querySelector('input[name="ciType"]:checked').value;
@@ -4314,18 +4626,19 @@ function renderProfileCard(){
   const profileCard=document.getElementById('instrProfileCard');
   if(currentUser.role!=='admin'){
     profileCard.style.display='block';
-    document.getElementById('profileName').textContent='Hi, '+String(currentUser.name||'').split(' ')[0];
+    document.getElementById('profileName').textContent=String(currentUser.name||'');
     const wrap=document.getElementById('instrAvatarWrap');
     wrap.innerHTML=currentUser.photo
-      ?`<img class="instr-avatar" src="${currentUser.photo}" alt="${currentUser.name}" style="width:38px;height:38px">`
-      :`<div class="instr-avatar-placeholder">${rvEsc(rvInitials(currentUser.name))}</div>`;
-    document.getElementById('profileRank').innerHTML=rankBadge(currentUser.rank)||'<span style="font-size:12px;color:var(--slate)">No rank set</span>';
+      ?`<img src="${currentUser.photo}" alt="${currentUser.name}">`
+      :rvEsc(rvInitials(currentUser.name));
+    document.getElementById('profileRank').innerHTML=rankBadge(currentUser.rank)||'';
     const daysOff=classesOffThisYear(currentUser.id);
     const ytd=ytdClasses(currentUser.id);
     const ytdEl=document.getElementById('profileYTD');
     if(ytdEl)ytdEl.textContent=ytd;
     const subLine=document.getElementById('profileSubLine');
-    if(subLine)subLine.textContent=`${ytd} class${ytd===1?'':'es'} this year · tap for details`;
+    if(subLine){const tl={adults:'Adults',kids:'Kids',fitness:'Fitness',striking:'Striking',fis:'FIS',roltv:'RŌL TV'};const tm=(Array.isArray(currentUser.teams)?currentUser.teams:[]).map(t=>tl[t]||t);subLine.textContent=[currentUser.role==='depthead'?'Department head':'Instructor',tm.length?tm.join(', ')+(tm.length===1?' team':''):''].filter(Boolean).join(' · ');}
+    const subsEl=document.getElementById('profileSubsN');if(subsEl){const y=todayStr().slice(0,5);subsEl.textContent=DB.checkins.filter(c=>c.instructorId===currentUser.id&&!c.archived&&c.type==='sub'&&c.date.startsWith(y)).length;}
     const sinceWrap=document.getElementById('profileSinceWrap');
     if(sinceWrap){
       const sd=(getInstructor(currentUser.id)||currentUser).startDate||'';
@@ -4335,7 +4648,7 @@ function renderProfileCard(){
         document.getElementById('profileTenure').textContent=tenureText(sd);
       }
     }
-    document.getElementById('profileDaysOff').textContent=daysOff+(daysOff!==1?' classes':' class');
+    document.getElementById('profileDaysOff').textContent=daysOff;
     document.getElementById('profileStatus').textContent=''; // cleared below
     // Certs display
     const cr=currentUser.certs||{};
@@ -4484,6 +4797,7 @@ function renderProfilePage(){
   renderDocs();
 }
 function renderCheckinPage(){
+  try{ciRenderTop();ciRenderHero();}catch(e){dbg('Check In top: '+e.message,'#b84c2e');}
   setTimeout(()=>{try{smOnCheckinPage();}catch(e){dbg('Smart check-in: '+e.message,'#b84c2e');}},0);
   const today=todayStr();
   const selectedDate=checkinDateStr();
@@ -4580,28 +4894,32 @@ function renderClassGrid(){
     updateCheckinBtn();
     return;
   }
-  const sortedTodays=[...todaysClasses].sort((a,b)=>a.name.localeCompare(b.name));
+  const sortedTodays=[...todaysClasses].sort((a,b)=>(ciMins(a)??9999)-(ciMins(b)??9999)||a.name.localeCompare(b.name));
+  const teamLbl={adults:'Adults',kids:'Kids',fitness:'Fitness',striking:'Striking',fis:'FIS',roltv:'RŌL TV'};
   grid.innerHTML=sortedTodays.map(cls=>{
     const isSelected=selectedClasses.has(cls.id);
     const isSub=isSelected&&ciType==='sub';
     const isDupe=alreadyIn.has(cls.id)&&!isSelected;
-    // Disable selecting more if limit would be exceeded
     const wouldExceed=!isSelected&&!isDupe&&(selectedClasses.size-[...selectedClasses].filter(id=>alreadyIn.has(id)).length)>=slotsLeft;
     let cls2='class-card';
     if(isSub) cls2+=' sub-mode';
     else if(isSelected) cls2+=' selected';
     else if(isDupe) cls2+=' already-in';
-    else if(wouldExceed) cls2+=' already-in'; // visually dim
+    else if(wouldExceed) cls2+=' already-in';
     const clickable=!isDupe&&!wouldExceed||isSelected;
     const onclickAttr=clickable?'onclick="toggleClass(\''+cls.id+'\')"':'';
     const styleAttr=(!clickable&&!isDupe)?'style="opacity:.45;cursor:not-allowed"':'';
+    const tp=ciTimeParts(cls);
+    const who=(Array.isArray(cls.instructors)?cls.instructors:[]).map(id=>id===currentUser.id?'You':((getInstructor(id)||{}).name||'').split(' ')[0]).filter(Boolean).join(', ');
+    const sub=[cls.team?(teamLbl[cls.team]||cls.team)+' team':'',who].filter(Boolean).join(' · ');
+    const rec=isDupe?todayCheckins.find(c=>c.classId===cls.id):null;
     return '<div class="'+cls2+'" '+onclickAttr+' '+styleAttr+'>'
-      +'<div class="class-check">'+(isSub?'&#8596;':'&#10003;')+'</div>'
-      +(isDupe?'<div class="already-in-badge">Already checked in</div>':'')
+      +'<div class="cc-n" style="order:3"><div class="class-name">'+cls.name+'</div><div class="class-time">'+(sub||cls.schedule)+'</div></div>'
+      +'<div class="cc-t" style="order:1"><b>'+tp[0]+'</b><span>'+tp[1]+'</span></div>'
+      +'<i class="cc-bar" style="order:2;background:'+(YR_TEAM_COLORS[cls.team]||'#cbd2dc')+'"></i>'
+      +(isDupe?'<div class="already-in-badge">Already checked in</div><span class="cc-tag ok" style="order:4">✓ '+(rec?fmtTime(rec.time):'Checked in')+'</span>':'')
       +(wouldExceed&&!isDupe&&!isSelected?'<div class="already-in-badge">Limit reached</div>':'')
-      +'<div class="class-name">'+cls.name+'</div>'
-      +'<div class="class-time">'+cls.schedule+'</div>'
-      +(cls.team?'<div class="class-time" style="margin-top:2px">'+({adults:'Adults',kids:'Kids',fitness:'Fitness',striking:'Striking'}[cls.team]||'')+' Team</div>':'')
+      +'<div class="class-check" style="order:5">'+(isSub?'&#8596;':'&#10003;')+'</div>'
       +'</div>';
   }).join('')||emptyState('🏫','No classes yet','Ask an admin to add classes.');
   updateCheckinBtn();
@@ -4618,6 +4936,8 @@ function showCheckinWarning(msg){
   el._hideTimer=setTimeout(()=>{el.style.display='none';},6000);
 }
 function showCheckinToast(msg){
+  if(_ciJust&&Date.now()-_ciJust.at<8000)return;
+  ciToast('Checked in · '+msg);return;
   const el=document.getElementById('checkinToast');
   const txt=document.getElementById('checkinToastText');
   if(!el||!txt)return;
@@ -4908,6 +5228,7 @@ function placeAnnouncements(){
   const wrap=document.getElementById('instrAnnouncementBannerWrap');if(!wrap||!currentUser)return;
   const pageId=currentUser.role==='admin'?'pageDashboard':currentUser.role==='depthead'?'pageReviews':'pageCheckin';
   const pg=document.getElementById(pageId);if(!pg)return;
+  if(pageId==='pageCheckin'&&wrap.parentNode===pg)return;
   const head=pg.querySelector(':scope > .page-head');
   if(head){if(head.nextElementSibling!==wrap)head.after(wrap);}else if(pg.firstElementChild!==wrap)pg.prepend(wrap);
 }
@@ -4919,6 +5240,7 @@ function renderAnnouncementsBanner(){
   const anns=currentUser.role==='admin'?activeAnnouncements(null).slice(0,3):activeAnnouncements(getInstructor(currentUser.id)||currentUser).slice(0,3);
   if(wrap)wrap.style.display=anns.length?'block':'none';
   renderAnnBanner(banner,anns);
+  try{if(document.getElementById('pageCheckin').classList.contains('active'))ciRenderTop();}catch(e){}
 }
 function renderAnnBanner(banner,anns){
   const key=anns.map(a=>a.id+'|'+a.priority+'|'+a.title+'|'+a.body).join('§');
@@ -6153,7 +6475,7 @@ function renderGlanceActive(){if(currentUser&&currentUser.role==='admin')renderD
 function glanceDelta(cur,prev,R,good){
   if(!R.canCompare||prev==null||cur==null)return '';
   const d=cur-prev;if(!d)return `<em>same as ${R.prevLabel}</em>`;
-  return `<em class="chg">${d>0?'▲':'▼'} ${Math.abs(d)}${good==='pct'?' pts':''} vs ${R.prevLabel}</em>`;
+  return `<em class="chg${good==='neutral'?'':d>0?' up':' down'}">${d>0?'▲':'▼'} ${Math.abs(d)}${good==='pct'?' pts':''} vs ${R.prevLabel}</em>`;
 }
 function renderGlance(el){
   if(!el||!currentUser)return;
@@ -6176,18 +6498,18 @@ function renderGlance(el){
   const todayHTML=`<div class="gl-today">
     <div class="gl-today-h" onclick="setGlance('todayOpen',${!g.todayOpen})">
       <div><b>Today</b><small>${new Date(today+'T00:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</small></div>
-      ${sched.length?`<div class="gl-ring" title="${done.length} of ${sched.length} classes checked in"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="rb"/><circle cx="18" cy="18" r="15" class="rf" stroke-dasharray="${(pct*C).toFixed(1)} ${C}"/></svg><span>${done.length}/${sched.length}</span></div>
+      ${sched.length?`<div class="gl-ring" title="${done.length} of ${sched.length} classes checked in"><svg viewBox="0 0 36 36"><defs><linearGradient id="glGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5cf5"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs><circle cx="18" cy="18" r="15" class="rb"/><circle cx="18" cy="18" r="15" class="rf" stroke-dasharray="${(pct*C).toFixed(1)} ${C}"/></svg><span>${done.length}/${sched.length}</span></div>
       <div class="gl-today-t">classes checked in<br><a>${open.length?open.length+' still open':'All checked in ✓'} ${g.todayOpen?'▴':'›'}</a></div>`:`<div class="gl-today-t" style="margin-left:auto">No classes scheduled today<br><a>${todayCk.length?todayCk.length+' check-in'+(todayCk.length===1?'':'s')+' '+(g.todayOpen?'▴':'›'):''}</a></div>`}
     </div>
     ${g.todayOpen?`<div class="gl-today-b">${open.length?`<div class="gl-lbl">Still open</div>${openRows}`:''}${doneRows?`<div class="gl-lbl">Checked in</div>${doneRows}`:''}${!open.length&&!doneRows?'<div class="gl-cls"><small>Nothing yet.</small></div>':''}</div>`:''}
   </div>`;
   // KPIs
-  const kpi=(lbl,val,sub)=>`<div class="gl-kpi"><small>${lbl}</small><b>${val}</b>${sub||''}</div>`;
+  const kpi=(lbl,val,sub,ic,extra)=>`<div class="gl-kpi"><small>${lbl}${ic?IC(ic):''}</small><b>${val}</b>${sub||''}${extra||''}</div>`;
   const kpis=`<div class="gl-kpis">
-    ${kpi('Check-ins',S.checkins,glanceDelta(S.checkins,P&&P.checkins,R)||'<em>own classes + subs</em>')}
-    ${kpi('Coverage',S.coverage==null?'—':S.coverage+'%',S.coverage==null?'<em>starts tomorrow</em>':(glanceDelta(S.coverage,P&&P.coverage,R,'pct')||`<em>${S.covered} of ${S.sched} classes${R.from<COVERAGE_FROM?' · since Oct 17':''}</em>`))}
-    ${kpi('Subs',S.subs,glanceDelta(S.subs,P&&P.subs,R)||'<em>classes covered by a sub</em>')}
-    ${kpi('Classes missed',S.missed,`<em>time off · ${S.people} ${S.people===1?'person':'people'}</em>`)}
+    ${kpi('Check-ins',S.checkins,glanceDelta(S.checkins,P&&P.checkins,R)||'<em>own classes + subs</em>','check',glSpark(glSeries(R,teams,g.period)))}
+    ${kpi('Coverage',S.coverage==null?'—':S.coverage+'%',S.coverage==null?'<em>starts tomorrow</em>':(glanceDelta(S.coverage,P&&P.coverage,R,'pct')||`<em>${S.covered} of ${S.sched} classes${R.from<COVERAGE_FROM?' · since Oct 17':''}</em>`),'shield',S.coverage==null?'':`<div class="gl-mini"><i style="width:${Math.min(100,S.coverage)}%"></i></div>`)}
+    ${kpi('Subs',S.subs,glanceDelta(S.subs,P&&P.subs,R,'neutral')||'<em>classes covered by a sub</em>','swap')}
+    ${kpi('Classes missed',S.missed,`<em>time off · ${S.people} ${S.people===1?'person':'people'}</em>`,'clock')}
   </div>`;
   // Needs attention
   const A=glanceAttention(teams);
@@ -7509,7 +7831,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{if(m.id==='modalForcePas
 // Friendly empty state with optional action. While data is still loading, shows a skeleton instead.
 function emptyState(icon,title,sub,btnLabel,btnAction){
   if(_dataLoading) return `<div class="empty-state"><div class="skeleton"><span></span><span></span><span></span></div><div class="empty-sub">Loading…</div></div>`;
-  return `<div class="empty-state"><div class="empty-icon">${icon}</div><div class="empty-title">${title}</div>${sub?`<div class="empty-sub">${sub}</div>`:''}${btnLabel?`<button class="btn btn-gold btn-sm" style="margin-top:14px" onclick="${btnAction}">${btnLabel}</button>`:''}</div>`;
+  return `<div class="empty-state"><div class="empty-icon">${EMPTY_IC[icon]?IC(EMPTY_IC[icon]):icon}</div><div class="empty-title">${title}</div>${sub?`<div class="empty-sub">${sub}</div>`:''}${btnLabel?`<button class="btn btn-gold btn-sm" style="margin-top:14px" onclick="${btnAction}">${btnLabel}</button>`:''}</div>`;
 }
 function emptyRow(cols,...args){return `<tr><td colspan="${cols}">${emptyState(...args)}</td></tr>`;}
 
@@ -7734,7 +8056,7 @@ function pkRender(){
   if(_pkPlatform===false&&!on)note=`<div class="pn-note warn">This device doesn't have ${L} set up. Turn it on in the phone's settings first.</div>`;
   if(_pkMsg)note+=`<div class="pn-note">${_pkMsg}</div>`;
   w.innerHTML=`<div class="bd-card"><div class="bd-h">Sign-in</div>
-    <div class="pn-row"><span class="t"><b>${L} sign-in · ${on?'On':'Off'}</b>${desc}</span>
+    <div class="pn-row"><span class="pf-ic" style="background:rgba(26,92,245,.09);color:var(--primary)">${IC('face')}</span><span class="t"><b>${L} sign-in · ${on?'On':'Off'}</b>${desc}</span>
     <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="${L} sign-in" ${_pkBusy||(_pkPlatform===false&&!on)?'disabled':''} onclick="pkToggle()"></button></div>${note}</div>`;
 }
 async function pkToggle(){
@@ -7756,6 +8078,158 @@ async function pkToggle(){
   }catch(e){_pkMsg=e&&e.name==='NotAllowedError'?`${pkLabel()} was cancelled, so nothing changed.`:e&&e.name==='InvalidStateError'?`${pkLabel()} is already set up for you on this phone. Turn it off and on again to reset it.`:'Couldn\'t change '+pkLabel()+' sign-in: '+ciEsc((e&&e.message)||String(e));}
   finally{_pkBusy=false;pkRender();}
 }
+
+// ══ PREMIUM LOOK (v2026.12.13): line icons, header menu, phone "More" tab, Check In hero ══
+const IC_P={check:'<path d="M20 6 9 17l-5-5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.6c2.4.4 4 2 4 5"/>',
+ bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',mega:'<path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',alert:'<path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17v.5"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',note:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>',play:'<path d="M7 4.5v15l12-7.5z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',face:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5V13h-1M9.5 16a3.5 3.5 0 0 0 5 0"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/>',out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>',
+ audit:'<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ star:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'};
+function IC(n,c){return `<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC_P[n]||''}</svg>`;}
+const EMPTY_IC={'📅':'cal','🏫':'cal','👥':'users','👤':'user','📄':'file','📢':'mega','🔍':'search','📋':'list','⭐':'star','🌴':'sun'};
+
+// ── Header: avatar + menu ──
+function hdrInitials(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase()||'?';}
+function hdrAvHTML(){if(!currentUser)return '';const p=currentUser.photo;return p?`<img src="${ciEsc(p)}" alt="">`:ciEsc(hdrInitials(currentUser.name));}
+function hdrRender(){
+  if(!currentUser)return;const admin=currentUser.role==='admin';
+  const a=document.getElementById('hdrAvatar');if(a)a.innerHTML=hdrAvHTML();
+  const b=document.getElementById('hmAv');if(b)b.innerHTML=hdrAvHTML();
+  const n=document.getElementById('hmName');if(n)n.textContent=currentUser.name||'';
+  const r=document.getElementById('hmRole');if(r)r.textContent=admin?'Admin':currentUser.role==='depthead'?'Department head':'Instructor';
+  const pf=document.getElementById('hmProfile');if(pf)pf.style.display=admin?'none':'flex';
+}
+function hdrMenu(e){if(e)e.stopPropagation();const m=document.getElementById('hdrMenu'),s=document.getElementById('hmScrim');const open=!m.classList.contains('open');m.classList.toggle('open',open);s.classList.toggle('open',open);document.getElementById('hdrAvatar').setAttribute('aria-expanded',String(open));}
+function hdrMenuClose(){document.getElementById('hdrMenu')?.classList.remove('open');document.getElementById('hmScrim')?.classList.remove('open');document.getElementById('hdrAvatar')?.setAttribute('aria-expanded','false');}
+function hdrGo(pg){hdrMenuClose();switchPage(pg,document.querySelector(`#navTabs .nav-tab[data-page="${pg}"]`));}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hdrMenuClose();moreClose();}});
+
+// ── Phone tab bar: more than 5 tabs → first 4 + "More" ──
+function navMore(){
+  const nav=document.getElementById('navTabs');if(!nav)return;
+  nav.querySelector('.nav-more')?.remove();
+  const tabs=[...nav.querySelectorAll('.nav-tab')];tabs.forEach(t=>t.classList.remove('ovf'));
+  nav.classList.toggle('has-more',tabs.length>5);
+  if(tabs.length<=5)return;
+  tabs.slice(4).forEach(t=>t.classList.add('ovf'));
+  nav.insertAdjacentHTML('beforeend',`<div class="nav-more" role="button" tabindex="0" aria-label="More" onclick="moreOpen()">${navIcon('more')}<span class="tab-label">More</span></div>`);
+  navMoreSync();
+}
+function navMoreSync(){const nav=document.getElementById('navTabs');const m=nav&&nav.querySelector('.nav-more');if(!m)return;m.classList.toggle('active',!!nav.querySelector('.nav-tab.ovf.active'));}
+function moreOpen(){
+  const s=document.getElementById('moreSheet');if(!s)return;
+  const tabs=[...document.querySelectorAll('#navTabs .nav-tab.ovf')];
+  s.querySelector('.ms-p').innerHTML=tabs.map(t=>`<button type="button" class="hm-i${t.classList.contains('active')?' on':''}" onclick="moreClose();switchPage('${t.dataset.page}',document.querySelector('#navTabs .nav-tab[data-page=&quot;${t.dataset.page}&quot;]'))">${t.querySelector('svg').outerHTML}${ciEsc(t.querySelector('.tab-label').textContent==='Announce'?'Announcements':t.querySelector('.tab-label').textContent)}</button>`).join('');
+  s.classList.add('open');
+}
+function moreClose(){document.getElementById('moreSheet')?.classList.remove('open');}
+
+// ── Check In: greeting + updates row ──
+let _ciUpdOpen=false;
+function ciGreet(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';}
+function ciRenderTop(){
+  const el=document.getElementById('yrBanner');if(!el||!currentUser)return;
+  const first=String(currentUser.name||'').split(' ')[0]||'';
+  const date=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const rows=[];
+  if(currentUser.role!=='admin'){
+    let anns=[];try{anns=activeAnnouncements(getInstructor(currentUser.id)||currentUser).slice(0,3);}catch(e){}
+    anns.forEach(a=>{const p=['info','warning','urgent'].includes(a.priority)?a.priority:'info';
+      rows.push(`<div class="qr" onclick="ciUpdToggle()"><span class="qic ${p}">${IC(p==='info'?'mega':'alert')}</span><span class="qt clip"><b>${a.title}</b><span>${a.body}</span></span>§</div>`);});
+  }
+  let yr='';
+  try{if(yrWindow()&&yrEligible(currentUser.id)&&!yrSeen(currentUser.id)&&yrTotal(currentUser.id)){const n=yrTotal(currentUser.id),b=yrBadgesIn(yrMyP(),yrYear()).length;
+    yr=`<div class="qr" onclick="yrOpen()"><span class="qic yr">${IC('play')}</span><span class="qt"><b>Your ${yrYear()} in review</b><span>${n} class${n===1?'':'es'}${b?` · ${b} badge${b===1?'':'s'}`:''} · tap to watch</span></span><button type="button" class="qgo" onclick="event.stopPropagation();yrOpen()">Watch</button><button type="button" class="qx-x" aria-label="Dismiss" onclick="event.stopPropagation();yrMarkSeen(currentUser.id);ciRenderTop()">${IC('x','sm')}</button></div>`;}}catch(e){}
+  if(yr)rows.push(yr);
+  let upd='';
+  if(rows.length){
+    const more=rows.length-1,annFirst=!rows[0].includes('class="qic yr"');
+    const ctl=more?`<span class="qn">+${more}</span><span class="qc tg">${IC('down')}</span>`:annFirst?`<span class="qc tg">${IC('down')}</span>`:'';
+    const fix=r=>r.replace('§','');
+    upd=`<div class="ci-upd${_ciUpdOpen?' open':''}">${rows[0].replace('§',ctl)}${more?`<div class="qx">${rows.slice(1).map(fix).join('')}</div>`:''}</div>`;
+  }
+  el.innerHTML=`<div class="ci-hello"><div><small>${ciGreet()},</small><h2>${ciEsc(first)}</h2></div><span class="ci-chip">${IC('cal','sm')} ${date}</span></div>${upd}`;
+}
+function ciUpdToggle(){_ciUpdOpen=!_ciUpdOpen;document.querySelector('#yrBanner .ci-upd')?.classList.toggle('open',_ciUpdOpen);}
+
+// ── Check In: hero card for your next class ──
+let _ciJust=null; // {id,at} right after a check-in from the hero card
+function ciMins(cl){try{return smClassMins(cl);}catch(e){return null;}}
+function ciTimeParts(cl){const t=classStartTime(cl)||'';const m=String(t).match(/(\d{1,2}:\d{2})\s*([AP]M)/i);return m?[m[1],m[2].toUpperCase()]:[t||'—',''];}
+function ciMyClassesOn(dayIdx){return DB.classes.filter(c=>!c.archived&&classIsOnDay(c,dayIdx)&&Array.isArray(c.instructors)&&c.instructors.includes(currentUser.id));}
+function ciHeroHTML(){
+  if(!currentUser||checkinDay!=='today'||ciType!=='own')return '';
+  const today=todayStr(),mine=ciMyClassesOn(new Date().getDay());if(!mine.length)return '';
+  const ck=DB.checkins.filter(c=>c.instructorId===currentUser.id&&c.date===today&&!c.archived&&!isExtra(c));
+  const done=new Set(ck.map(c=>c.classId));
+  const now=new Date(),nowM=now.getHours()*60+now.getMinutes();
+  const sorted=[...mine].sort((a,b)=>(ciMins(a)??9999)-(ciMins(b)??9999));
+  const open=sorted.filter(c=>!done.has(c.id));
+  const cand=open.find(c=>(ciMins(c)??9999)>=nowM-90)||open[open.length-1]||null;
+  const just=_ciJust&&Date.now()-_ciJust.at<10*60*1000&&done.has(_ciJust.id)?_ciJust:null;
+  if(just||!cand){
+    const id=just?just.id:[...sorted].reverse().find(c=>done.has(c.id))?.id;const cl=getClass(id);if(!cl)return '';
+    const rec=ck.find(c=>c.classId===id);const ytd=ytdClasses(currentUser.id);
+    const nxt=just&&cand?`<button type="button" class="d-next" onclick="_ciJust=null;renderCheckinPage()">Also today: ${ciEsc(cand.name)} · ${ciEsc(classStartTime(cand)||'')}</button>`:'';
+    const anim=just&&!just.shown?' just':'';if(just)just.shown=true;
+    return `<div class="ci-lbl"><span>${cand?'Checked in':'All done for today'}</span><span class="live done">${IC('check','sm')} Done</span></div>
+    <div class="ci-hero is-done${anim}" id="ciHero"><div class="h-top"><span>Checked in</span><span>${ciEsc(cl.name)}</span></div>
+      <div class="d-row"><div class="d-check"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div><div><b>${cand?"You're in. Have a great class!":"You're all checked in. Great work!"}</b><span>That's ${ytd} this year.</span></div></div>
+      <div class="rcpt"><div>Checked in<b>${ciEsc(rec?fmtTime(rec.time):'—')}</b></div><div>Class<b>${ciEsc(classStartTime(cl)||'—')}</b></div><div>This year<b>${ytd}</b></div></div>${nxt}</div>`;
+  }
+  const st=ciMins(cand),diff=st==null?null:st-nowM;
+  const live=diff==null?'Today':diff>120?'Today at '+ciEsc(classStartTime(cand)):diff>0?`Starts in ${diff} min`:diff>-5?'Starting now':diff>-90?`Started ${-diff} min ago`:'Earlier today';
+  const co=cand.instructors.filter(id=>id!==currentUser.id).map(id=>(getInstructor(id)||{}).name).filter(Boolean).map(n=>n.split(' ')[0]);
+  const team=cand.team?(CI_TEAM_NAMES[cand.team]||rvTeamName(cand.team))+' team':'Your class';
+  return `<div class="ci-lbl"><span>${diff!=null&&diff<-5?'Not checked in yet':'Your next class'}</span><span class="live"><i></i>${live}</span></div>
+  <div class="ci-hero" id="ciHero"><div class="h-top"><span>${ciEsc(team)}</span><span>${open.length>1?open.length+' left today':'Today'}</span></div>
+    <div class="h-title">${ciEsc(cand.name)}</div>
+    <div class="h-meta"><span>${IC('clock')}${ciEsc(classStartTime(cand)||cand.schedule||'')}</span>${co.length?`<span>${IC('users')}with ${ciEsc(co.join(', '))}</span>`:''}</div>
+    <button type="button" class="h-btn" onclick="ciHeroCheckin('${cand.id}',this)">${IC('check')}Check In</button>
+    <div class="h-sub"><button type="button" onclick="ciHeroNote()">${IC('note')}Add a note</button>${sorted.length>1?`<button type="button" onclick="ciToList()">${IC('swap')}Different class</button>`:''}</div>
+    <textarea class="h-note" id="ciHeroNote" rows="2" placeholder="Note for this check-in (optional)" style="display:none"></textarea></div>`;
+}
+function ciRenderHero(){const w=document.getElementById('ciHeroWrap');if(w)w.innerHTML=ciHeroHTML();}
+function ciHeroNote(){const t=document.getElementById('ciHeroNote');if(!t)return;const on=t.style.display==='none';t.style.display=on?'block':'none';if(on)t.focus();}
+function ciToList(){document.getElementById('classGrid')?.scrollIntoView({behavior:'smooth',block:'center'});}
+function ciHeroCheckin(id,btn){
+  if(btn)btn.disabled=true;
+  const n=document.getElementById('ciHeroNote'),main=document.getElementById('checkinNote');if(main)main.value=n?n.value:'';
+  selectedClasses.clear();selectedClasses.add(id);ciType='own';
+  const own=document.querySelector('input[name="ciType"][value="own"]');if(own)own.checked=true;
+  _ciJust={id,at:Date.now()};
+  try{navigator.vibrate&&navigator.vibrate(18);}catch(e){}
+  Promise.resolve(submitCheckin()).finally(()=>{if(btn&&btn.isConnected)btn.disabled=false;});
+}
+function ciToast(msg){let t=document.getElementById('ciToast');if(!t){t=document.createElement('div');t.id='ciToast';t.className='ci-toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.innerHTML=IC('check')+ciEsc(msg);t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+
+// ── Dashboard sparkline ──
+function glSeries(R,teams,period){
+  const ck=DB.checkins.filter(c=>!c.archived&&c.date>=R.from&&c.date<=R.to&&teams.includes(ciTeamKey(c)));
+  const out=[];
+  if(period==='year'){const y=R.from.slice(0,4),m=+R.to.slice(5,7);let run=0;for(let i=1;i<=m;i++){const k=y+'-'+String(i).padStart(2,'0');run+=ck.filter(c=>c.date.startsWith(k)).length;out.push(run);}}
+  else{let run=0;for(let d=R.from;d<=R.to;d=addDays(d,1)){run+=ck.filter(c=>c.date===d).length;out.push(run);}}
+  return out;
+}
+function glSpark(pts){
+  if(pts.length<3)return '';const w=140,h=26,mx=Math.max(...pts),mn=Math.min(...pts);
+  const xy=pts.map((v,i)=>[i*w/(pts.length-1),h-3-(v-mn)/((mx-mn)||1)*(h-6)]);const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  return `<svg class="gl-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="glSpk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a5cf5" stop-opacity=".22"/><stop offset="1" stop-color="#1a5cf5" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#glSpk)"/><path d="${d}" fill="none" stroke="#1a5cf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
 // 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
@@ -7805,7 +8279,7 @@ function pnRender(refresh=true){
   if(_pnState.msg)note+=`<div class="pn-note">${_pnState.msg}</div>`;
   const on=_pnState.on&&sw;
   w.innerHTML=`<div class="bd-card"><div class="bd-h">Check-in notifications</div>
-    <div class="pn-row"><span class="t"><b>${on?'On':'Off'}</b>If you haven't checked in, get a reminder 15 min before your class and 15 min after it starts.</span>
+    <div class="pn-row"><span class="pf-ic" style="background:var(--gold-t);color:#b7791f">${IC('bell')}</span><span class="t"><b>Check-in notifications · ${on?'On':'Off'}</b>If you haven't checked in, get a reminder 15 min before your class and 15 min after it starts.</span>
     <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Check-in notifications" ${!sw||_pnState.busy||!_pnState.checked?'disabled':''} onclick="pnToggle()"></button></div>
     ${note}${on?'<button type="button" class="pn-test" onclick="pnTest()" '+(_pnState.busy?'disabled':'')+'>Send a test notification</button>':''}</div>`;
   if(refresh&&!_pnState.checked)pnRefresh().then(()=>pnRender(false));
@@ -7896,6 +8370,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.13',notes:[
+    {e:'💎',t:'A fresh new look',d:'Cleaner screens, softer cards and new icons. Check In now puts your next class up top with one big button, and Profile shows your stats at a glance.',who:'all'},
+  ]},
   {v:'2026.12.12',notes:[
     {e:'🙂',t:'Face ID sign-in',d:'Turn it on in Profile to sign in with Face ID or your fingerprint. You\'ll stay signed in on that phone for 7 days.',who:'all'},
   ]},
@@ -7938,6 +8415,7 @@ const PUB_SRC='https://raw.githubusercontent.com/rozdzynski/rolcheckin/main/inde
 const PUB_NETLIFY='https://app.netlify.com/sites/rolcheckin/deploys';
 let _pubT=0,_pubVer='',_pubHide='';
 async function pubCheck(force){
+  {const b=document.getElementById('pubBar');if(b)b.innerHTML='';return;} // off: only tell people once a new version is live
   if(!currentUser||currentUser.role!=='admin'||!/^https?:/.test(location.protocol))return pubRender();
   if(!force&&Date.now()-_pubT<15*60*1000)return pubRender();
   _pubT=Date.now();
@@ -8299,9 +8777,8 @@ async function smOnCheckinPage(){
   if(_smTimer||_smLast)return; // countdown or result card on screen
   const consent=smConsent();
   if(!consent){
-    w.innerHTML=`<div class="sm-card"><h4>📍 Check in automatically</h4><p>When you open the app at the academy near class time, we'll check you in for you.</p>
-      <ul><li>Only checked when you open the app</li><li>Never tracked in the background</li><li>Only "at the academy" or "not" is saved, not your exact location</li></ul>
-      <div class="sm-row"><button type="button" onclick="smSetConsent('off');smOnCheckinPage()">Not now</button><button type="button" class="go" onclick="smTurnOn()">Turn on</button></div></div>`;
+    w.innerHTML=`<div class="ci-upd sm-offer"><div class="qr" onclick="this.parentNode.classList.toggle('open')"><span class="qic" style="background:rgba(22,163,74,.1);color:#16a34a">${IC('pin')}</span><span class="qt"><b>Check in automatically</b><span>When you open the app at the academy near class time</span></span><button type="button" class="qgo" style="background:#0b0d12;color:#fff" onclick="event.stopPropagation();smTurnOn()">Turn on</button><button type="button" class="qx-x" aria-label="Not now" onclick="event.stopPropagation();smSetConsent('off');smOnCheckinPage()">${IC('x','sm')}</button></div>
+      <div class="qx"><ul class="sm-how"><li>Only checked when you open the app</li><li>Never tracked in the background</li><li>Only "at the academy" or "not" is saved, not your exact location</li></ul></div></div>`;
     return;
   }
   if(consent!=='on'){w.innerHTML='';return;}
@@ -8577,6 +9054,7 @@ function yrRenderProfile(){
 }
 function yrOnMain(){
   const el=document.getElementById('yrBanner');if(!el)return;
+  try{ciRenderTop();return;}catch(e){}
   if(!currentUser||!yrWindow()||!yrEligible(currentUser.id)||yrSeen(currentUser.id)||!yrTotal(currentUser.id)){el.innerHTML='';return;}
   el.innerHTML=`<div class="yr-banner"><span style="font-size:18px">🥋</span><b>Your ${yrYear()} in review is here</b><button type="button" class="go" onclick="yrOpen()">Watch</button><button type="button" class="x" aria-label="Dismiss" onclick="yrMarkSeen(currentUser.id);yrOnMain()">×</button></div>`;
 }
