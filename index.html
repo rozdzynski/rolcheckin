@@ -1405,6 +1405,21 @@ tr:hover td{background:#fafbfc;}
 .ann-banner,.ann-instructor{border-radius:14px;}
 @media(prefers-reduced-motion:reduce){.ci-hero .h-btn::after,.ci-lbl .live i{animation:none;}}
 
+/* announcements keep their line breaks */
+.ann-body,.hm-ann span{white-space:pre-line;}
+/* Announcements → Settings: one card, folded rows */
+.set-list{background:#fff;border-radius:16px;box-shadow:var(--sh1);overflow:hidden;}
+.set-list .set-fold+.set-fold{border-top:1px solid var(--line);}
+.set-fold .hol-admin{box-shadow:none!important;border-radius:0;margin:0;padding:14px 16px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.set-fold .hol-admin .m b{display:flex;align-items:center;gap:6px;font-size:14px;}
+.set-fold .hol-admin .m b::after{content:'';width:7px;height:7px;border-right:1.8px solid #a3aab6;border-bottom:1.8px solid #a3aab6;transform:rotate(-45deg);margin-left:4px;transition:transform .25s;}
+.set-fold.open .hol-admin .m b::after{transform:rotate(45deg);margin-top:-4px;}
+.set-fold .hol-admin small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.set-fold .hol-admin small+small,.set-fold .hol-admin .lk,.set-fold .sm-set{display:none;}
+.set-fold.open .hol-admin small{display:block;-webkit-line-clamp:unset;}
+.set-fold.open .hol-admin .lk{display:inline-flex;}
+.set-fold.open .sm-set{display:flex;}
+
 </style>
 </head>
 <body>
@@ -1454,7 +1469,7 @@ tr:hover td{background:#fafbfc;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.16</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.17</div>
   </div>
 </div>
 
@@ -1479,7 +1494,7 @@ tr:hover td{background:#fafbfc;}
     <div id="hmAnn"></div>
     <button id="hmProfile" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</button>
     <button id="adminPwBtn" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageChangePass')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg>Change password</button>
-    <button id="hmAnnPage" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageAnnouncements')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Announcements &amp; documents</button>
+    <button id="hmAnnPage" class="hm-i" type="button" role="menuitem" onclick="hdrGo('pageAnnouncements')" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span id="hmAnnLbl">Announcements &amp; documents</span></button>
     <button id="auditLogBtn" class="hm-i" type="button" role="menuitem" onclick="hdrMenuClose();openAuditLog()" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></svg>Audit log</button>
     <button class="hm-i header-debug-btn" type="button" role="menuitem" onclick="hdrMenuClose();showDebug()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Debug</button>
     <button class="hm-i danger" type="button" role="menuitem" onclick="hdrMenuClose();doLogout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign Out</button>
@@ -1887,11 +1902,17 @@ tr:hover td{background:#fafbfc;}
       <div class="segmented" style="max-width:360px;margin-bottom:14px">
         <button class="segment active" id="annViewAnn" onclick="setAnnView('ann')">Announcements</button>
         <button class="segment" id="annViewDocs" onclick="setAnnView('docs')">Documents</button>
+        <button class="segment" id="annViewSet" onclick="setAnnView('set')">Settings</button>
+      </div>
+      <div id="annPaneSet" class="set-pane" style="display:none;max-width:640px">
+        <div class="set-list">
+          <div id="holAdminCard" class="set-fold"></div>
+          <div id="smartAdminCard" class="set-fold"></div>
+          <div id="pushAdminCard" class="set-fold"></div>
+        </div>
+        <div class="gl-foot">App-wide switches. Tap a setting to see what it does.</div>
       </div>
       <div id="annPaneAnn">
-        <div id="holAdminCard"></div>
-        <div id="smartAdminCard"></div>
-        <div id="pushAdminCard"></div>
         <div id="announcementsActive"></div>
         <div style="margin-top:20px" id="announcementsExpired"></div>
       </div>
@@ -4750,14 +4771,26 @@ function renderDocs(){
 }
 let annView='ann';
 function setAnnView(v){
+  if(currentUser&&currentUser.role!=='admin')v='ann';
   annView=v;
   document.getElementById('annViewAnn').classList.toggle('active',v==='ann');
   document.getElementById('annViewDocs').classList.toggle('active',v==='docs');
+  document.getElementById('annViewSet').classList.toggle('active',v==='set');
   document.getElementById('annPaneAnn').style.display=v==='ann'?'block':'none';
   document.getElementById('annPaneDocs').style.display=v==='docs'?'block':'none';
-  document.getElementById('annPageSub').textContent=v==='docs'?'Important links everyone can open from their Profile tab.':"Shown at the top of everyone's first tab.";
+  document.getElementById('annPaneSet').style.display=v==='set'?'block':'none';
+  document.getElementById('annNewBtn').style.display=v==='set'?'none':'';
+  document.getElementById('annPageSub').textContent=v==='docs'?'Important links everyone can open from their Profile tab.':v==='set'?'Switches that change the app for everyone.':"Shown at the top of everyone's first tab.";
   if(v==='docs')renderDocsAdmin();else renderAnnouncements();
 }
+function annRoleUI(){
+  const dh=!!currentUser&&currentUser.role!=='admin';
+  const seg=document.querySelector('#pageAnnouncements .segmented');if(seg)seg.style.display=dh?'none':'';
+  const t=document.querySelector('#pageAnnouncements .page-title');if(t)t.textContent=dh?'Announcements':'Announcements & Documents';
+  if(dh&&annView!=='ann'){annView='ann';['annPaneDocs','annPaneSet'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});document.getElementById('annPaneAnn').style.display='block';document.getElementById('annNewBtn').style.display='';}
+}
+// Settings tab: each setting folds up; tap it (not the switch) to open
+document.addEventListener('click',e=>{const c=e.target.closest('.set-fold');if(!c||e.target.closest('button,a,input,select'))return;c.classList.toggle('open');});
 function renderDocsAdmin(){
   const el=document.getElementById('docsAdminList');if(!el)return;
   const list=docsSorted();
@@ -5283,6 +5316,7 @@ function annIcon(priority){
 }
 
 function renderAnnouncements(){
+  try{annRoleUI();}catch(e){}
   holRenderAdmin();smRenderAdmin();try{pnRenderAdmin();}catch(e){}
   const today=todayStr();
   const scheduled=DB.announcements.filter(a=>a.active&&(!a.expiresAt||a.expiresAt>=today)&&annScheduled(a))
@@ -8137,7 +8171,8 @@ function hdrRender(){
   const n=document.getElementById('hmName');if(n)n.textContent=currentUser.name||'';
   const r=document.getElementById('hmRole');if(r)r.textContent=admin?'Admin':currentUser.role==='depthead'?'Department head':'Instructor';
   const pf=document.getElementById('hmProfile');if(pf)pf.style.display=admin?'none':'flex';
-  const ap=document.getElementById('hmAnnPage');if(ap)ap.style.display=admin?'flex':'none';
+  const ap=document.getElementById('hmAnnPage');if(ap)ap.style.display=admin||currentUser.role==='depthead'?'flex':'none';
+  const al=document.getElementById('hmAnnLbl');if(al)al.textContent=admin?'Announcements & documents':'Announcements';
   try{hdrAnnRender();}catch(e){}
 }
 function hdrMenu(e){if(e)e.stopPropagation();const m=document.getElementById('hdrMenu'),s=document.getElementById('hmScrim');const open=!m.classList.contains('open');if(open){try{hdrAnnRender();}catch(x){}setTimeout(hdrAnnMarkSeen,400);}m.classList.toggle('open',open);s.classList.toggle('open',open);document.getElementById('hdrAvatar').setAttribute('aria-expanded',String(open));}
@@ -8420,6 +8455,11 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.17',notes:[
+    {e:'📝',t:'Line breaks in announcements',d:'Press Enter to start a new line. It shows the same way for everyone.',who:'admin'},
+    {e:'⚙️',t:'App settings have their own tab',d:'Holiday touches, smart check-in and notifications moved to Announcements → Settings, folded up until you tap them.',who:'admin'},
+    {e:'📢',t:'You can post announcements',d:'Add, edit or delete announcements for everyone: tap your photo (top right) → Announcements. Press Enter for a new line.',who:'depthead'},
+  ]},
   {v:'2026.12.15',notes:[
     {e:'📢',t:'Announcements & documents',d:'Now in the menu under your photo (top right). Live announcements show at the top of the Dashboard.',who:'admin'},
   ]},
@@ -8455,7 +8495,7 @@ function wnCheck(){
   if(!versionNewer(cur,seen))return;
   const admin=currentUser.role==='admin';
   const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,6);
-  const items=rel.flatMap(r=>r.notes).filter(n=>n.who==='all'||(admin&&n.who==='admin'));
+  const items=rel.flatMap(r=>r.notes).filter(n=>n.who==='all'||(admin&&n.who==='admin')||(currentUser&&currentUser.role==='depthead'&&n.who==='depthead'));
   try{localStorage.setItem(wnKey(),cur);}catch(e){}
   if(items.length)wnShow(cur,items);
 }
