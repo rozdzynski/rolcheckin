@@ -1185,6 +1185,7 @@ tr:hover td{background:#fafbfc;}
 .hm-ann span{display:block;font-size:12px;color:var(--slate);line-height:1.45;margin-top:1px;}
 #hmAnn:not(:empty){border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px;}
 #pageDashboard #instrAnnouncementBannerWrap,#pageReviews #instrAnnouncementBannerWrap{margin-bottom:14px!important;}
+.ann-instructor{box-shadow:var(--sh1);}
 /* folding dashboard sections */
 .gl-fold .gl-att-i{font-size:13px;}
 .gl-fold .gl-att-i i{transition:transform .25s;}
@@ -1289,7 +1290,9 @@ tr:hover td{background:#fafbfc;}
 .ci-upd.open .qt.clip span{display:block;-webkit-line-clamp:unset;}
 .ci-upd .qgo{height:28px;padding:0 12px;border-radius:999px;background:var(--gold);color:#0b0d12;font:700 12px 'Inter',sans-serif;border:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;flex:none;}
 .ci-upd .qx-x{background:none;border:0;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;}
-#pageCheckin #instrAnnouncementBannerWrap{display:none!important;}
+#pageCheckin #instrAnnouncementBannerWrap{margin:0 0 12px!important;}
+#ciUpdWrap:not(:empty){margin-bottom:12px;}
+#ciUpdWrap .ci-upd{margin:0;}
 /* class list */
 .ci-bar{display:flex;align-items:center;gap:8px;margin:18px 0 10px;}
 .ci-bar .segmented{flex:1;}
@@ -1451,7 +1454,7 @@ tr:hover td{background:#fafbfc;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.15</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.16</div>
   </div>
 </div>
 
@@ -1496,6 +1499,7 @@ tr:hover td{background:#fafbfc;}
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Important announcements</div>
         <div id="instrAnnouncementBanner"></div>
       </div>
+      <div id="ciUpdWrap"></div>
       <div id="smartWrap"></div>
       <div id="ciHeroWrap"></div>
       <div id="checkinWarning" style="display:none" class="msg-box msg-error"></div>
@@ -5260,7 +5264,7 @@ function renderAnnouncementsBanner(){
   if(!banner||!currentUser)return;
   placeAnnouncements();
   // admins see everything that's live; everyone else only what's meant for them (max 3)
-  const anns=currentUser.role==='admin'?activeAnnouncements(null).slice(0,3):activeAnnouncements(getInstructor(currentUser.id)||currentUser).slice(0,3);
+  const anns=currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);
   if(wrap)wrap.style.display=anns.length?'block':'none';
   renderAnnBanner(banner,anns);
   try{hdrAnnRender();}catch(e){}
@@ -8186,9 +8190,10 @@ function ciRenderTop(){
     const fix=r=>r.replace('§','');
     upd=`<div class="ci-upd${_ciUpdOpen?' open':''}">${rows[0].replace('§',ctl)}${more?`<div class="qx">${rows.slice(1).map(fix).join('')}</div>`:''}</div>`;
   }
-  el.innerHTML=`<div class="ci-hello"><div><small>${ciGreet()},</small><h2>${ciEsc(first)}</h2></div><span class="ci-chip">${IC('cal','sm')} ${date}</span></div>${upd}`;
+  el.innerHTML=`<div class="ci-hello"><div><small>${ciGreet()},</small><h2>${ciEsc(first)}</h2></div><span class="ci-chip">${IC('cal','sm')} ${date}</span></div>`;
+  const uw=document.getElementById('ciUpdWrap');if(uw)uw.innerHTML=upd;
 }
-function ciUpdToggle(){_ciUpdOpen=!_ciUpdOpen;document.querySelector('#yrBanner .ci-upd')?.classList.toggle('open',_ciUpdOpen);}
+function ciUpdToggle(){_ciUpdOpen=!_ciUpdOpen;document.querySelector('#ciUpdWrap .ci-upd')?.classList.toggle('open',_ciUpdOpen);}
 
 // ── Check In: hero card for your next class ──
 let _ciJust=null; // {id,at} right after a check-in from the hero card
@@ -8257,7 +8262,8 @@ function glSpark(pts){
 }
 
 // ── Announcements live under the avatar: gold dot = something you haven't opened yet ──
-function hdrAnnList(){if(!currentUser||currentUser.role==='admin'||currentUser.role==='depthead')return [];try{return currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);}catch(e){return [];}}
+function hdrAnnList(){return []; // announcements show on everyone's first screen now
+  if(!currentUser)return [];try{return currentUser.role==='admin'?activeAnnouncements(null):activeAnnouncements(getInstructor(currentUser.id)||currentUser);}catch(e){return [];}}
 function hdrAnnKey(a){return a.id+'|'+(a.title||'').length+'|'+(a.body||'').length;}
 function hdrAnnSeen(){try{return JSON.parse(localStorage.getItem(STORE_KEY+'_annSeen_'+currentUser.id)||'[]');}catch(e){return [];}}
 function hdrAnnRender(){
@@ -8418,7 +8424,7 @@ const RELEASE_NOTES=[
     {e:'📢',t:'Announcements & documents',d:'Now in the menu under your photo (top right). Live announcements show at the top of the Dashboard.',who:'admin'},
   ]},
   {v:'2026.12.14',notes:[
-    {e:'🔔',t:'Announcements under your photo',d:'Tap your photo at the top right to read announcements. A gold dot shows when there\'s something new.',who:'all'},
+    {e:'📢',t:'Announcements up top',d:'Every announcement shows at the top of your first screen as soon as you open the app.',who:'all'},
   ]},
   {v:'2026.12.13',notes:[
     {e:'💎',t:'A fresh new look',d:'Cleaner screens, softer cards and new icons. Check In now puts your next class up top with one big button, and Profile shows your stats at a glance.',who:'all'},
