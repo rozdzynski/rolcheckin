@@ -949,6 +949,17 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #rolSplash .sp-word{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:center;width:280px}
 #rolSplash .sp-w{font-family:'Syne',Inter,sans-serif;font-weight:800;font-size:32px;letter-spacing:.08em;color:#fff;opacity:0;display:inline-block}
 #rolSplash .sp-word small{flex-basis:100%;text-align:center;font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.3em;color:#9aa3b2;margin-top:6px;opacity:0;text-transform:uppercase}
+/* ── Face ID sign-in ── */
+#pkLogin{display:none;margin-bottom:6px}
+.pk-who{display:flex;align-items:center;gap:12px;background:#f4f5f7;border-radius:12px;padding:10px 12px;margin-bottom:12px;text-align:left}
+.pk-who .av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.pk-who b{display:block;font-size:15px}.pk-who button{background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--slate);text-decoration:underline;cursor:pointer}
+.pk-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;cursor:pointer}
+.pk-btn:disabled{opacity:.6;cursor:default}.pk-btn svg{width:22px;height:22px;flex:none}
+.pk-alt{display:block;width:100%;margin-top:12px;background:none;border:0;font:inherit;font-size:13px;color:var(--slate);text-decoration:underline;cursor:pointer}
+.pk-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);z-index:9000;background:#0d0f12;color:#fff;font-size:13px;font-weight:600;border-radius:99px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.25);animation:pkToast 3.2s ease-in-out forwards;white-space:nowrap}
+@keyframes pkToast{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+@media(prefers-reduced-motion:reduce){.pk-toast{animation:none}}
 /* ── Check-in notifications (Profile card) ── */
 .pn-row{display:flex;align-items:center;gap:12px}
 .pn-row .t{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.45}
@@ -1100,17 +1111,20 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
       <div class="login-brand">RŌL ACADEMY</div>
       <span class="logo-accent" style="margin-top:8px">Instructor Check-In</span>
     </div>
+    <div id="pkLogin"></div>
+    <div id="pwLogin">
     <div class="field-group"><label class="field-label">Username</label><input class="field-input" type="text" id="loginUser" placeholder="Enter username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div class="field-group"><label class="field-label">Password</label><div class="pw-wrap">
         <input class="field-input" type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password">
         <button type="button" class="pw-toggle" tabindex="-1" onclick="togglePw('loginPass',this)">👁</button>
       </div></div>
     <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+    </div>
     <div id="loginWixStatus" style="text-align:center;font-size:12px;color:var(--slate);margin-top:12px;display:none">
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.11</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.12</div>
   </div>
 </div>
 
@@ -1291,6 +1305,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
           <div id="profileReviews" style="margin-top:10px"></div>
         </div>
       </div>
+      <div id="pkWrap"></div>
       <div id="pushWrap"></div>
       <div id="yrWrap"></div>
       <div id="badgesWrap"></div>
@@ -2376,6 +2391,7 @@ const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsI
 let _session=null;
 function setSession(s){
   _session=s&&s.access_token?{access_token:s.access_token,refresh_token:s.refresh_token,expires_at:Number(s.expires_at)||Math.floor(Date.now()/1000)+(Number(s.expires_in)||3600)}:null;
+  try{if(_session&&typeof kpTouch==='function')kpTouch();}catch(e){}
 }
 let _tokRefreshing=null;
 async function refreshSession(){
@@ -3622,6 +3638,7 @@ async function doLogin(){
     document.getElementById('loginError').style.display='none';
     if(btn){btn.disabled=false;btn.textContent='Sign In';}
     recordLogin(me);
+    try{kpSave();}catch(e){}
     if(me.role==='admin'){if(r.data.adminDefault)openAdminSetPw();}
     else if(me.mustChangePassword)openForcePasswordChange(p);
     return;
@@ -3711,6 +3728,7 @@ function resetSessionTimer(){
   // to click "Stay Logged In" shouldn't silently reset the timer first.
   if(document.getElementById('modalSessionWarning')?.classList.contains('open')) return;
   if(!currentUser) return;
+  if(typeof _keepLive!=='undefined'&&_keepLive) return; // Face ID + stay signed in: no idle sign-out
   // Warn at 25 min
   _sessionWarningTimer = setTimeout(()=>{
     if(!currentUser) return;
@@ -3739,7 +3757,7 @@ function sessionLogoutNow(){
   document.addEventListener(evt, resetSessionTimer, {passive:true});
 });
 
-function doLogout(){setSession(null);Object.keys(_earnHist).forEach(k=>delete _earnHist[k]);_docsOpen=false;_toWho='mine';DB.reviews=[];_annPopped.clear();{const b=document.getElementById('instrAnnouncementBanner');if(b){b.innerHTML='';delete b.dataset.annKey;}}closeModal('modalReviews');closeModal('modalReviewForm');clearTimeout(_sessionTimer);clearTimeout(_sessionWarningTimer);currentUser=null;selectedClasses.clear();checkinDay='today';document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';showScreen('loginScreen');}
+function doLogout(){try{kpClear();document.querySelector('.pk-toast')?.remove();}catch(e){}setSession(null);Object.keys(_earnHist).forEach(k=>delete _earnHist[k]);_docsOpen=false;_toWho='mine';DB.reviews=[];_annPopped.clear();{const b=document.getElementById('instrAnnouncementBanner');if(b){b.innerHTML='';delete b.dataset.annKey;}}closeModal('modalReviews');closeModal('modalReviewForm');clearTimeout(_sessionTimer);clearTimeout(_sessionWarningTimer);currentUser=null;selectedClasses.clear();checkinDay='today';document.getElementById('loginUser').value='';document.getElementById('loginPass').value='';showScreen('loginScreen');try{pkRenderLogin();}catch(e){}}
 function showScreen(id){setTimeout(()=>{try{id==='mainScreen'?holOnMain():id==='loginScreen'?holOnLogin():0;}catch(e){}},0);if(id==='mainScreen')setTimeout(()=>{try{bdOnMain();}catch(e){}try{yrOnMain();}catch(e){}try{showUpdateBanner();wnCheck();pubCheck();}catch(e){}try{pnApplyPending();}catch(e){}},300);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
 async function changePassword(){
@@ -4461,6 +4479,7 @@ function renderProfilePage(){
   renderProfileCard();
   bdRenderProfile();
   try{yrRenderProfile();}catch(e){}
+  try{pkRender();}catch(e){}
   try{pnRender();}catch(e){}
   renderDocs();
 }
@@ -7619,6 +7638,124 @@ function spPlay(){
   setTimeout(()=>spFinish(el,true),6000); // safety net
 }
 document.addEventListener('DOMContentLoaded',()=>{try{spPlay();}catch(e){const el=document.getElementById('rolSplash');if(el)el.remove();}});
+
+// ══ FACE ID / FINGERPRINT SIGN-IN (passkeys) ══
+// Turned on per phone from Profile. With it on, instructors and department heads stay signed in on that phone
+// for 7 days; after 7 days, signing out, or a new version, one Face ID tap signs them back in.
+// Admins can use Face ID too, but never stay signed in. The phone never shares the face or fingerprint.
+const PK_FN=SUPA_URL+'/functions/v1/passkey';
+const KEEP_MS=7*24*60*60*1000;
+let _keepLive=false,_pkBusy=false,_pkMsg='';
+const pkB64=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const pkBuf=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;};
+function pkGet(){try{return JSON.parse(localStorage.getItem(STORE_KEY+'_pk')||'null');}catch(e){return null;}}
+function pkSet(v){try{v?localStorage.setItem(STORE_KEY+'_pk',JSON.stringify(v)):localStorage.removeItem(STORE_KEY+'_pk');}catch(e){}}
+function pkSupported(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create&&navigator.credentials.get);}
+function pkLabel(){const ua=navigator.userAgent;if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'Face ID';if(/Android/i.test(ua))return 'fingerprint';if(/Macintosh/i.test(ua))return 'Touch ID';return 'Face ID or fingerprint';}
+const PK_ICON='<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 16V10a6 6 0 0 1 6-6h6M44 4h6a6 6 0 0 1 6 6v6M56 44v6a6 6 0 0 1-6 6h-6M16 56h-6a6 6 0 0 1-6-6v-6M20 22v4M40 22v4M30 22v12h-3M22 41c4 4 12 4 16 0"/></svg>';
+async function pkCall(body,signedIn){
+  const headers=signedIn?await adminFnHeaders():{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY};
+  const r=await fetch(PK_FN,{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||('Error '+r.status));e.status=r.status;throw e;}return j;
+}
+function pkCreateOpts(o){return {...o,challenge:pkBuf(o.challenge),user:{...o.user,id:pkBuf(o.user.id)},excludeCredentials:(o.excludeCredentials||[]).map(c=>({...c,id:pkBuf(c.id)}))};}
+function pkGetOpts(o){return {...o,challenge:pkBuf(o.challenge),allowCredentials:(o.allowCredentials||[]).map(c=>({...c,id:pkBuf(c.id)}))};}
+function pkCredJSON(c){const r=c.response;const o={id:c.id,rawId:pkB64(c.rawId),type:c.type,clientExtensionResults:c.getClientExtensionResults?c.getClientExtensionResults():{},response:{clientDataJSON:pkB64(r.clientDataJSON)}};
+  if(c.authenticatorAttachment)o.authenticatorAttachment=c.authenticatorAttachment;
+  if(r.attestationObject){o.response.attestationObject=pkB64(r.attestationObject);o.response.transports=r.getTransports?r.getTransports():[];}
+  else{o.response.authenticatorData=pkB64(r.authenticatorData);o.response.signature=pkB64(r.signature);if(r.userHandle)o.response.userHandle=pkB64(r.userHandle);}
+  return o;}
+function pkToast(t){document.querySelector('.pk-toast')?.remove();const el=document.createElement('div');el.className='pk-toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),3400);}
+const pkIni=n=>String(n||'').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+// ── stay signed in (7 days, Face ID users only, never admins) ──
+function kpRead(){try{return JSON.parse(localStorage.getItem(STORE_KEY+'_keep')||'null');}catch(e){return null;}}
+function kpClear(){_keepLive=false;try{localStorage.removeItem(STORE_KEY+'_keep');}catch(e){}}
+function kpEligible(){const pk=pkGet();return !!(currentUser&&currentUser.role!=='admin'&&pk&&String(pk.id)===String(currentUser.id));}
+function kpSave(){
+  if(!kpEligible()||!_session)return;
+  const old=kpRead();const at=old&&old.info&&String(old.info.id)===String(currentUser.id)&&old.ver===appVersion()?old.at:Date.now();
+  try{localStorage.setItem(STORE_KEY+'_keep',JSON.stringify({s:_session,info:{id:currentUser.id,username:currentUser.username,role:currentUser.role},at,ver:appVersion()}));_keepLive=true;}catch(e){}
+}
+function kpTouch(){if(!_keepLive||!_session)return;const k=kpRead();if(!k)return;k.s=_session;try{localStorage.setItem(STORE_KEY+'_keep',JSON.stringify(k));}catch(e){}}
+async function kpRestore(){
+  const k=kpRead();if(!k||!k.s||!k.info)return false;
+  if(Date.now()-k.at>KEEP_MS||k.ver!==appVersion()||k.info.role==='admin'){kpClear();return false;} // 7 days, or a new version → sign in again
+  setSession(k.s);_keepLive=true;
+  try{if(_session.expires_at*1000-Date.now()<90*1000)await refreshSession();}catch(e){}
+  if(!_session){kpClear();return false;}
+  const me=await finishSignIn(k.info);
+  if(!me){setSession(null);kpClear();return false;}
+  try{recordLogin(me);}catch(e){}
+  setTimeout(()=>pkToast('👋 Welcome back, '+String(me.name||'').split(' ')[0]),400);
+  return true;
+}
+// ── sign-in screen ──
+function pkRenderLogin(){
+  const box=document.getElementById('pkLogin'),pw=document.getElementById('pwLogin');if(!box||!pw)return;
+  const pk=pkGet();
+  if(!pk||!pkSupported()){box.style.display='none';box.innerHTML='';pw.style.display='';return;}
+  box.innerHTML=`<div class="pk-who"><span class="av">${ciEsc(pkIni(pk.name))}</span><span><b>${ciEsc(pk.name||pk.username)}</b><button type="button" onclick="pkSwitchUser()">Not you? Switch account</button></span></div>
+    <button type="button" class="pk-btn" id="pkLoginBtn" onclick="pkLogin()">${PK_ICON}Sign in with ${pkLabel()}</button>
+    <button type="button" class="pk-alt" onclick="pkUsePassword()">Use password instead</button>`;
+  box.style.display='block';pw.style.display='none';
+}
+function pkUsePassword(){const pk=pkGet();document.getElementById('pkLogin').style.display='none';document.getElementById('pwLogin').style.display='';if(pk)document.getElementById('loginUser').value=pk.username||'';setTimeout(()=>document.getElementById(pk?'loginPass':'loginUser').focus(),50);}
+function pkSwitchUser(){pkSet(null);kpClear();pkRenderLogin();document.getElementById('loginUser').value='';}
+async function pkLogin(){
+  if(_pkBusy)return;const pk=pkGet();const btn=document.getElementById('pkLoginBtn');const err=document.getElementById('loginError');
+  const showErr=m=>{err.innerHTML=m;err.style.display='block';};
+  _pkBusy=true;if(btn){btn.disabled=true;btn.lastChild.textContent='Signing in…';}err.style.display='none';
+  try{
+    const o=await pkCall({action:'login-options',username:pk&&pk.username});
+    const cred=await navigator.credentials.get({publicKey:pkGetOpts(o.options)});
+    if(!cred)throw Object.assign(new Error('cancelled'),{name:'NotAllowedError'});
+    const r=await pkCall({action:'login-verify',challengeId:o.challengeId,response:pkCredJSON(cred)});
+    setSession(r.session);
+    const me=await finishSignIn(r);
+    if(!me){setSession(null);showErr('Signed in, but your profile could not be loaded. Check your connection and try again.');return;}
+    if(pk&&String(pk.id)!==String(me.id))pkSet({...pk,id:me.id,username:me.username,name:me.name});
+    try{recordLogin(me);}catch(e){}
+    try{kpSave();}catch(e){}
+  }catch(e){
+    if(e&&e.name==='NotAllowedError')showErr(`${pkLabel()} was cancelled. Tap the button to try again, or use your password.`);
+    else if(e&&e.status===401&&/turned off/.test(e.message)){pkSet(null);pkRenderLogin();showErr(e.message);}
+    else showErr(ciEsc((e&&e.message)||'Face ID sign-in didn\'t work. Please use your password.'));
+  }finally{_pkBusy=false;const b=document.getElementById('pkLoginBtn');if(b){b.disabled=false;b.lastChild.textContent='Sign in with '+pkLabel();}}
+}
+// ── Profile card ──
+let _pkPlatform=null;
+function pkRender(){
+  const w=document.getElementById('pkWrap');if(!w)return;
+  if(!currentUser||!pkSupported()){w.innerHTML='';return;}
+  if(_pkPlatform===null&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){_pkPlatform='?';PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{_pkPlatform=!!v;pkRender();}).catch(()=>{_pkPlatform=false;pkRender();});}
+  const pk=pkGet(),on=!!(pk&&String(pk.id)===String(currentUser.id)),admin=currentUser.role==='admin',L=pkLabel();
+  const desc=admin?`Sign in with ${L} instead of typing your password. Admin accounts always sign in when the app opens.`:`Sign in with ${L}. You'll stay signed in on this phone for 7 days, until you sign out, or until a new version comes out.`;
+  let note='';
+  if(_pkPlatform===false&&!on)note=`<div class="pn-note warn">This device doesn't have ${L} set up. Turn it on in the phone's settings first.</div>`;
+  if(_pkMsg)note+=`<div class="pn-note">${_pkMsg}</div>`;
+  w.innerHTML=`<div class="bd-card"><div class="bd-h">Sign-in</div>
+    <div class="pn-row"><span class="t"><b>${L} sign-in · ${on?'On':'Off'}</b>${desc}</span>
+    <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="${L} sign-in" ${_pkBusy||(_pkPlatform===false&&!on)?'disabled':''} onclick="pkToggle()"></button></div>${note}</div>`;
+}
+async function pkToggle(){
+  if(_pkBusy)return;const pk=pkGet(),on=!!(pk&&String(pk.id)===String(currentUser.id));
+  _pkBusy=true;_pkMsg='';pkRender();
+  try{
+    if(on){
+      try{await pkCall({action:'remove',credId:pk.credId},true);}catch(e){}
+      pkSet(null);kpClear();_pkMsg=`${pkLabel()} sign-in is off on this phone. You'll sign in with your password.`;
+    }else{
+      const o=await pkCall({action:'register-options'},true);
+      const cred=await navigator.credentials.create({publicKey:pkCreateOpts(o.options)});
+      if(!cred)throw Object.assign(new Error('cancelled'),{name:'NotAllowedError'});
+      const r=await pkCall({action:'register-verify',challengeId:o.challengeId,response:pkCredJSON(cred),device:navigator.userAgent.slice(0,100)},true);
+      pkSet({credId:r.credId,id:currentUser.id,username:currentUser.username,name:currentUser.name});
+      kpSave();
+      _pkMsg=currentUser.role==='admin'?`All set. Next time, sign in with ${pkLabel()}.`:`All set. You'll stay signed in on this phone for 7 days, then sign in with one ${pkLabel()} tap.`;
+    }
+  }catch(e){_pkMsg=e&&e.name==='NotAllowedError'?`${pkLabel()} was cancelled, so nothing changed.`:e&&e.name==='InvalidStateError'?`${pkLabel()} is already set up for you on this phone. Turn it off and on again to reset it.`:'Couldn\'t change '+pkLabel()+' sign-in: '+ciEsc((e&&e.message)||String(e));}
+  finally{_pkBusy=false;pkRender();}
+}
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
 // 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
@@ -7759,6 +7896,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.12',notes:[
+    {e:'🙂',t:'Face ID sign-in',d:'Turn it on in Profile to sign in with Face ID or your fingerprint. You\'ll stay signed in on that phone for 7 days.',who:'all'},
+  ]},
   {v:'2026.12.10',notes:[
     {e:'✨',t:'New opening animation',d:'The app now opens with the RŌL logo building itself. On holidays it dresses up in the holiday\'s colors.',who:'all'},
   ]},
@@ -7778,10 +7918,10 @@ function wnKey(){return STORE_KEY+'_seenVer_'+(currentUser?currentUser.id:'');}
 function wnCheck(){
   if(!currentUser)return;const cur=appVersion();if(!cur)return;
   let seen='';try{seen=localStorage.getItem(wnKey())||'';}catch(e){return;}
-  if(!seen)seen=RELEASE_NOTES[2]?RELEASE_NOTES[2].v:'0.0.0'; // first time on this device: the last two releases
+  if(!seen)seen='2026.12.6'; // first time: everything since the last version before "What's new" existed
   if(!versionNewer(cur,seen))return;
   const admin=currentUser.role==='admin';
-  const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,2);
+  const rel=RELEASE_NOTES.filter(r=>versionNewer(r.v,seen)&&!versionNewer(r.v,cur)).slice(0,4);
   const items=rel.flatMap(r=>r.notes).filter(n=>n.who==='all'||(admin&&n.who==='admin'));
   try{localStorage.setItem(wnKey(),cur);}catch(e){}
   if(items.length)wnShow(cur,items);
@@ -7834,7 +7974,7 @@ async function resumeAfterUpdate(){
   return true;
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  resumeAfterUpdate();
+  (async()=>{try{if(await resumeAfterUpdate())return;}catch(e){}try{pkRenderLogin();await kpRestore();}catch(e){}})();
   setTimeout(checkForUpdate,8000);
   setInterval(checkForUpdate,10*60*1000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-_lastUpdateCheck>60*1000)checkForUpdate();});
