@@ -1549,7 +1549,7 @@ th{font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:600;}
 
 /* ── Profile ── */
 .pf-hero{text-align:left;max-width:560px;margin:0 auto;padding:16px 18px 18px;background:#fff;border:1px solid var(--hair);border-radius:12px;}
-.pf-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.pf-top{display:flex;align-items:center;gap:14px;margin-bottom:0;}
 .pf-av{width:52px;height:52px;margin:0;flex:none;font:400 20px 'Bebas Neue',sans-serif;letter-spacing:.04em;background:#24272D;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--belt,#5B6475);}
 .pf-hero h2{font:400 26px 'Bebas Neue',sans-serif;letter-spacing:.04em;line-height:1;}
 .pf-hero p{font-size:12.5px;color:var(--muted);margin-top:3px;}
@@ -1697,7 +1697,7 @@ span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.18</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.19</div>
   </div>
 </div>
 
@@ -1858,7 +1858,6 @@ span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit
       <div id="instrProfileCard" style="display:none;margin-bottom:6px">
         <div class="pf-hero">
           <div class="pf-top"><div class="pf-av" id="instrAvatarWrap"></div><div><h2 id="profileName"></h2><p id="profileSubLine"></p><div class="pf-rank" id="profileRank"></div></div></div>
-          <div class="pf-belt" id="pfBelt"></div>
         </div>
         <div class="pf-stats">
           <div class="pf-stat"><b id="profileYTD">0</b><span>This year</span></div>
@@ -8572,6 +8571,7 @@ function mtWeek(){
   return {sched,mine,streak};
 }
 function mtWeekHTML(fresh){
+  return ''; // removed in v2026.12.19: read too much like a rank
   if(!currentUser)return '';const W=mtWeek(),slots=Math.min(Math.max(W.sched,W.mine),10);if(!slots)return '';
   const [bc,rbc]=mtBelt(currentUser.rank);const on=W.sched>slots?Math.min(slots,Math.round(W.mine/W.sched*slots)):Math.min(W.mine,slots);
   const tapes=Array.from({length:slots},(_,k)=>`<i class="tape${k<on?' on':''}${fresh&&k===on-1?' new':''}" style="--k:${k}"></i>`).join('');
@@ -8619,7 +8619,8 @@ function pfMatRender(){
   if(!currentUser||currentUser.role==='admin')return;
   const [bc,rbc]=mtBelt(currentUser.rank);
   const b=document.getElementById('pfBelt');
-  if(b){const n=Math.max(0,Math.min(4,parseInt(currentUser.stripes,10)||0));b.style.display=currentUser.rank?'':'none';
+  if(b){b.remove();}
+  if(false){const n=Math.max(0,Math.min(4,parseInt(currentUser.stripes,10)||0));b.style.display=currentUser.rank?'':'none';
     b.style.setProperty('--bc',bc);b.style.setProperty('--rbc',rbc);b.innerHTML=`<i class="belt"></i><span class="rb">${'<i class="tape"></i>'.repeat(n)}</span>`;}
   const sub=document.getElementById('profileSubLine');
   if(sub){const tl={adults:'Adults',kids:'Kids',fitness:'Fitness',striking:'Striking',fis:'FIS',roltv:'RŌL TV'};const tm=(Array.isArray(currentUser.teams)?currentUser.teams:[]).map(t=>tl[t]||t);
@@ -8771,7 +8772,7 @@ function showUpdateBanner(){
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
   {v:'2026.12.18',notes:[
-    {e:'🥋',t:'On the mat',d:'A cleaner, quieter design built around belts. Your week shows as a rank bar that gets a stripe for every class you check in, and screens now glide in.',who:'all'},
+    {e:'🥋',t:'On the mat',d:'A cleaner, quieter design: your next class up top with one Check in button, a class board on the Dashboard, and screens that glide in.',who:'all'},
   ]},
   {v:'2026.12.17',notes:[
     {e:'📝',t:'Line breaks in announcements',d:'Press Enter to start a new line. It shows the same way for everyone.',who:'admin'},
