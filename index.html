@@ -1697,7 +1697,7 @@ span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.19</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.20</div>
   </div>
 </div>
 
@@ -8349,6 +8349,17 @@ function pkRender(){
     <div class="pn-row"><span class="pf-ic" style="background:rgba(26,92,245,.09);color:var(--primary)">${IC('face')}</span><span class="t"><b>${L} sign-in · ${on?'On':'Off'}</b>${desc}</span>
     <button type="button" class="pn-sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="${L} sign-in" ${_pkBusy||(_pkPlatform===false&&!on)?'disabled':''} onclick="pkToggle()"></button></div>${note}</div>`;
 }
+async function pkRelink(){
+  // The phone already holds a Face ID key for this account: confirm it with one Face ID check and remember it here
+  const o=await pkCall({action:'login-options',username:currentUser.username});
+  const a=await navigator.credentials.get({publicKey:pkGetOpts(o.options)});
+  if(!a)throw Object.assign(new Error('cancelled'),{name:'NotAllowedError'});
+  const r=await pkCall({action:'login-verify',challengeId:o.challengeId,response:pkCredJSON(a)});
+  if(String(r.id)!==String(currentUser.id)&&String(r.id)!==String(currentUser.dbId||'')&&r.username!==currentUser.username)throw new Error('That Face ID belongs to a different account.');
+  if(r.session)setSession(r.session);
+  pkSet({credId:a.id,id:currentUser.id,username:currentUser.username,name:currentUser.name});
+  try{kpSave();}catch(x){}
+}
 async function pkToggle(){
   if(_pkBusy)return;const pk=pkGet(),on=!!(pk&&String(pk.id)===String(currentUser.id));
   _pkBusy=true;_pkMsg='';pkRender();
@@ -8365,7 +8376,9 @@ async function pkToggle(){
       kpSave();
       _pkMsg=currentUser.role==='admin'?`All set. Next time, sign in with ${pkLabel()}.`:`All set. You'll stay signed in on this phone for 7 days, then sign in with one ${pkLabel()} tap.`;
     }
-  }catch(e){_pkMsg=e&&e.name==='NotAllowedError'?`${pkLabel()} was cancelled, so nothing changed.`:e&&e.name==='InvalidStateError'?`${pkLabel()} is already set up for you on this phone. Turn it off and on again to reset it.`:'Couldn\'t change '+pkLabel()+' sign-in: '+ciEsc((e&&e.message)||String(e));}
+  }catch(e){
+    if(e&&e.name==='InvalidStateError'){try{await pkRelink();_pkMsg=currentUser.role==='admin'?`All set. This phone's ${pkLabel()} is connected again. Next time, sign in with ${pkLabel()}.`:`All set. This phone's ${pkLabel()} is connected again. You'll stay signed in for 7 days.`;return;}catch(e2){e=e2;}}
+    _pkMsg=e&&e.name==='NotAllowedError'?`${pkLabel()} was cancelled, so nothing changed.`:e&&e.name==='InvalidStateError'?`This phone already has ${pkLabel()} for you but it couldn't be reconnected. Try again, or contact your admin.`:'Couldn\'t change '+pkLabel()+' sign-in: '+ciEsc((e&&e.message)||String(e));}
   finally{_pkBusy=false;pkRender();}
 }
 
