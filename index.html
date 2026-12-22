@@ -1648,6 +1648,30 @@ button.gl-pill{cursor:pointer;}
 
 .odo>i.s::before{content:attr(data-s);transform:none;}
 span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit!important;margin:0!important;padding:0!important;line-height:1!important;}
+/* review score chart */
+.rvc{background:#fff;border:1px solid #DDE1E7;border-radius:12px;padding:12px 14px 10px;margin:10px 0 12px}
+.rvc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:#2B2F36;margin-bottom:6px}
+.rvc-h span{font-weight:400;color:#8A909B;font-size:11.5px}
+.rvc-leg{display:flex;gap:14px;font-size:11.5px;color:#2B2F36;margin-bottom:4px}
+.rvc-leg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.rvc-box{position:relative;height:180px;touch-action:pan-y}
+.rvc-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rvc-grid{stroke:#EEF0F3;stroke-width:1;vector-effect:non-scaling-stroke}
+.rvc-grid.mid{stroke:#C9CED6;stroke-dasharray:3 3}
+.rvc-tick{stroke:#DDE1E7;vector-effect:non-scaling-stroke}
+.rvc-line,.rvc-x{vector-effect:non-scaling-stroke}
+.rvc-x{stroke:#111317;stroke-opacity:.25;stroke-width:1}
+.rvc-yl{position:absolute;left:0;transform:translateY(-50%);font-size:10.5px;color:#8A909B;font-variant-numeric:tabular-nums}
+.rvc-xl{position:absolute;top:calc(86% + 6px);transform:translateX(-50%);font-size:10.5px;color:#8A909B}
+.rvc-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.rvc-end{position:absolute;transform:translate(7px,-50%);background:#fff;padding:0 3px;border-radius:3px;font-size:11.5px;font-weight:700;color:#111317;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.rvc-end em{font-style:normal;font-weight:500;color:#5E6571}
+.rvc-tip{position:absolute;pointer-events:none;background:#111317;color:#fff;border-radius:8px;padding:7px 10px;font-size:11.5px;line-height:1.45;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);z-index:2}
+.rvc-tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.rvc-tip span{color:rgba(255,255,255,.65)}
+.rvc-tip small{display:block;color:rgba(255,255,255,.55);font-size:10.5px;margin-top:2px}
+.rvc-empty{font-size:12px;color:#8A909B;background:#fff;border:1px solid #DDE1E7;border-radius:10px;padding:10px 12px;margin:10px 0}
+
 </style>
 </head>
 <body>
@@ -1697,7 +1721,7 @@ span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.20</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.21</div>
   </div>
 </div>
 
@@ -7051,6 +7075,7 @@ function reviewsListHTML(id){
   let h=`<div class="rv-head"><span>${teams.length>1?'Scores are kept separately for each team.':'Reviews happen 3 times a year.'}</span><button type="button" class="rv-info-btn sm" onclick="openScoreInfo()" aria-label="What the scores mean">i</button></div>`;
   h+=rvReviewedForHTML(instr);
   h+=rvAvgStrip(id,teams);
+  if(currentUser&&(currentUser.role==='admin'||currentUser.role==='depthead')&&teams.length){try{h+=rvChartHTML(teams.map(t=>({label:rvTeamName(t),points:reviewsFor(id,t).map(r=>({year:r.year,period:r.period,score:r.score,by:r.completedByName||''}))})));}catch(e){}}
   if(!teams.length){
     const only=rvInstrTeams(instr).length&&!rvReviewedTeamsOf(instr).length;
     return h+`<div class="rv-empty">${only?'Not reviewed for any of their teams.':canManageReviewsFor(instr)?'Add this person to a team first (Edit Profile → Profile), then add reviews.':'No reviews yet.'}</div>`;
@@ -7082,10 +7107,12 @@ function renderReviewsModal(){
   const cur=rvPeriodOf();
   document.getElementById('rvModalSub').textContent=(sd?'Staff since '+sd+' · ':'')+'Current period '+rvPeriodLabel(cur.year,cur.period);
   document.getElementById('rvModalBody').innerHTML=reviewsListHTML(id);
+  try{rvcBind(document.getElementById('rvModalBody'));}catch(e){}
 }
 function renderInstrReviewsPane(){
   const el=document.getElementById('instrReviewsPane');if(!el)return;
   el.innerHTML=editInstructorId?'<div style="font-size:11.5px;color:var(--slate);margin-bottom:8px">Reviews save as soon as you tap <b>Save review</b>. No need to tap Save below.</div>'+reviewsListHTML(editInstructorId):'<div class="rv-empty">Save the new instructor first, then add reviews here.</div>';
+  try{rvcBind(el);}catch(e){}
 }
 function renderProfileReviews(){
   const el=document.getElementById('profileReviews');if(!el||!currentUser)return;
@@ -8644,6 +8671,58 @@ function pfMatRender(){
 renderProfileCard=(f=>function(){const r=f.apply(this,arguments);try{pfMatRender();}catch(e){}return r;})(renderProfileCard);
 hdrRender=(f=>function(){const r=f.apply(this,arguments);try{mtRing();}catch(e){}return r;})(hdrRender);
 
+
+// ── Review score history: one line per team, every review period, scores 1–5 ──
+const RVC_SLOTS=['#257de0','#f47230','#00b894']; // validated all-pairs (first three categorical slots)
+const RVC_PNAME=['','Jan–Apr','May–Aug','Sep–Dec'];
+function rvcLevel(s){return Math.max(1,Math.min(5,Math.floor(Number(s)+1e-9)));}
+function rvChartHTML(series){
+  // series: [{label,points:[{year,period,score,by}]}]; lines/grid are SVG, text and dots are HTML so nothing stretches
+  series=series.filter(s=>s.points.length);
+  const all=series.flatMap(s=>s.points);
+  if(all.length<2)return all.length?'<div class="rvc-empty">The score chart appears after the second review.</div>':'';
+  const key=p=>p.year*3+(p.period-1);
+  const k0=Math.min(...all.map(key)),k1=Math.max(...all.map(key)),N=k1-k0+1;
+  const multi=series.length>1;
+  // plot area in % of the box (left gutter for 1–5, right gutter for end labels)
+  const PL=7,PR=multi?84:88,PT=6,PB=86;
+  const X=k=>PL+(N===1?(PR-PL)/2:(k-k0)/(N-1)*(PR-PL)), Y=v=>PT+(5-v)/4*(PB-PT);
+  let grid='',lab='';
+  for(let v=1;v<=5;v++){grid+=`<line x1="${PL}" x2="${PR}" y1="${Y(v)}" y2="${Y(v)}" class="rvc-grid${v===3?' mid':''}"/>`;lab+=`<span class="rvc-yl" style="top:${Y(v)}%">${v}</span>`;}
+  for(let k=k0;k<=k1;k++){const yr=Math.floor(k/3),p=k%3+1;
+    grid+=`<line x1="${X(k)}" x2="${X(k)}" y1="${PB}" y2="${PB+2}" class="rvc-tick"/>`;
+    if(p===1||k===k0)lab+=`<span class="rvc-xl" style="left:${X(k)}%">${yr}</span>`;}
+  let lines='',dots='',ends='';const pts=[];
+  series.forEach((s,si)=>{
+    const col=RVC_SLOTS[si]||'#8A909B';const ps=[...s.points].sort((a,b)=>key(a)-key(b));
+    let d='';ps.forEach((p,i)=>{d+=(i&&key(p)-key(ps[i-1])===1?'L':'M')+X(key(p)).toFixed(2)+' '+Y(p.score).toFixed(2)+' ';});
+    lines+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" class="rvc-line"/>`;
+    ps.forEach(p=>{dots+=`<i class="rvc-dot" style="left:${X(key(p))}%;top:${Y(p.score)}%;background:${col}"></i>`;pts.push({k:key(p),y:p.year,p:p.period,s:Number(p.score),t:s.label,c:col,by:p.by||'',cx:X(key(p)),cy:Y(p.score)});});
+    const last=ps[ps.length-1];
+    ends+=`<span class="rvc-end" style="left:${X(key(last))}%;top:${Y(last.score)}%">${Number(last.score).toFixed(2)}${multi?` <em>${s.label}</em>`:''}</span>`;
+  });
+  const legend=multi?`<div class="rvc-leg">${series.map((s,i)=>`<span><i style="background:${RVC_SLOTS[i]||'#8A909B'}"></i>${s.label}</span>`).join('')}</div>`:'';
+  const yrs=[...new Set(all.map(p=>p.year))].sort();
+  return `<div class="rvc" data-pts="${encodeURIComponent(JSON.stringify(pts))}" data-k0="${k0}" data-k1="${k1}" data-pl="${PL}" data-pr="${PR}">
+    <div class="rvc-h">Score history <span>${yrs[0]===yrs[yrs.length-1]?yrs[0]:yrs[0]+' to '+yrs[yrs.length-1]}, ${all.length} review${all.length===1?'':'s'}</span></div>${legend}
+    <div class="rvc-box" role="img" aria-label="Review scores over time"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${grid}<line class="rvc-x" x1="0" x2="0" y1="${PT}" y2="${PB}" style="display:none"/>${lines}</svg>${lab}${dots}${ends}<div class="rvc-tip" style="display:none"></div></div></div>`;
+}
+function rvcBind(root){
+  (root||document).querySelectorAll('.rvc:not([data-b])').forEach(el=>{el.dataset.b=1;
+    const pts=JSON.parse(decodeURIComponent(el.dataset.pts)),box=el.querySelector('.rvc-box'),tip=el.querySelector('.rvc-tip'),xl=el.querySelector('.rvc-x');
+    const k0=+el.dataset.k0,k1=+el.dataset.k1,PL=+el.dataset.pl,PR=+el.dataset.pr;
+    const hide=()=>{tip.style.display='none';xl.style.display='none';};
+    const show=e=>{const r=box.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*100;
+      const k=k1===k0?k0:Math.round(k0+(fx-PL)/(PR-PL)*(k1-k0));const here=pts.filter(p=>p.k===k);if(!here.length){hide();return;}
+      xl.setAttribute('x1',here[0].cx);xl.setAttribute('x2',here[0].cx);xl.style.display='';
+      const many=new Set(pts.map(p=>p.t)).size>1;
+      tip.innerHTML=`<b>${here[0].y}, ${RVC_PNAME[here[0].p]}</b>`+here.map(p=>`<div><i style="background:${p.c}"></i>${many?p.t+' ':''}<b>${p.s.toFixed(2)}</b> <span>${RV_LEVELS[rvcLevel(p.s)][0]}</span></div>`).join('')+(here[0].by?`<small>by ${typeof rvEsc==='function'?rvEsc(here[0].by):here[0].by}</small>`:'');
+      tip.style.display='block';const tw=tip.offsetWidth,tx=here[0].cx/100*r.width,ty=Math.min(...here.map(p=>p.cy))/100*r.height;
+      tip.style.left=Math.max(0,Math.min(r.width-tw,tx-tw/2))+'px';tip.style.top=(ty-tip.offsetHeight-12<0?ty+14:ty-tip.offsetHeight-12)+'px';};
+    box.addEventListener('pointermove',show);box.addEventListener('pointerdown',show);box.addEventListener('pointerleave',hide);
+  });
+}
+
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
 // 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
@@ -8784,6 +8863,10 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.21',notes:[
+    {e:'📈',t:'Review score chart',d:'Open anyone\'s reviews to see every score since their first review on one line chart, one line per team. Tap a point for the details.',who:'admin'},
+    {e:'📈',t:'Review score chart',d:'Open an instructor\'s reviews to see every score since their first review on one line chart. Tap a point for the details.',who:'depthead'},
+  ]},
   {v:'2026.12.18',notes:[
     {e:'🥋',t:'On the mat',d:'A cleaner, quieter design: your next class up top with one Check in button, a class board on the Dashboard, and screens that glide in.',who:'all'},
   ]},
