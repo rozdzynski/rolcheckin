@@ -1721,7 +1721,7 @@ span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.21</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.22</div>
   </div>
 </div>
 
@@ -7075,7 +7075,7 @@ function reviewsListHTML(id){
   let h=`<div class="rv-head"><span>${teams.length>1?'Scores are kept separately for each team.':'Reviews happen 3 times a year.'}</span><button type="button" class="rv-info-btn sm" onclick="openScoreInfo()" aria-label="What the scores mean">i</button></div>`;
   h+=rvReviewedForHTML(instr);
   h+=rvAvgStrip(id,teams);
-  if(currentUser&&(currentUser.role==='admin'||currentUser.role==='depthead')&&teams.length){try{h+=rvChartHTML(teams.map(t=>({label:rvTeamName(t),points:reviewsFor(id,t).map(r=>({year:r.year,period:r.period,score:r.score,by:r.completedByName||''}))})));}catch(e){}}
+  if(currentUser&&(currentUser.role==='admin'||currentUser.role==='depthead'||String(id)===String(currentUser.id))&&teams.length){try{h+=rvChartHTML(teams.map(t=>({label:rvTeamName(t),points:reviewsFor(id,t).map(r=>({year:r.year,period:r.period,score:r.score,by:r.completedByName||''}))})));}catch(e){}}
   if(!teams.length){
     const only=rvInstrTeams(instr).length&&!rvReviewedTeamsOf(instr).length;
     return h+`<div class="rv-empty">${only?'Not reviewed for any of their teams.':canManageReviewsFor(instr)?'Add this person to a team first (Edit Profile → Profile), then add reviews.':'No reviews yet.'}</div>`;
@@ -8863,6 +8863,9 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.22',notes:[
+    {e:'📈',t:'Your review chart',d:'Profile → Reviews now shows every score since your first review on one line chart. Tap a point for the details.',who:'all'},
+  ]},
   {v:'2026.12.21',notes:[
     {e:'📈',t:'Review score chart',d:'Open anyone\'s reviews to see every score since their first review on one line chart, one line per team. Tap a point for the details.',who:'admin'},
     {e:'📈',t:'Review score chart',d:'Open an instructor\'s reviews to see every score since their first review on one line chart. Tap a point for the details.',who:'depthead'},
