@@ -1669,7 +1669,7 @@ body:not(.first-tab) #holStrip{display:none!important;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.24</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.25</div>
   </div>
 </div>
 
@@ -8794,6 +8794,10 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.25',notes:[
+    {e:'🎄',t:'Holiday reminders ask about every day',d:'If you mark only part of a holiday closed (say Christmas Day), the Dashboard still asks about the other day (Christmas Eve) until you answer.',who:'admin'},
+    {e:'🔕',t:'No missed alerts on closed days',d:'When a day is marked as a holiday or studio closure, the morning Slack message stays quiet for the whole academy.',who:'admin'},
+  ]},
   {v:'2026.12.24',notes:[
     {e:'🔑',t:'Sign in your way',d:'Use your username or your email, in any capitals.',who:'all'},
     {e:'🎬',t:'Animations switch',d:'If your phone has Reduce Motion on, you can still turn the app\'s animations on in Profile.',who:'all'},
@@ -9072,12 +9076,12 @@ const CL_LEAD_DAYS=14;
 function clAsksOf(y){
   const thx=holNth(y,11,4,4),mem=holLast(y,5,1),lab=holNth(y,9,1,1);
   return [
-    {id:'ny-'+y,e:'🎉',n:"New Year's Eve & Day",note:"New Year's",days:[_hd(y,12,31),_hd(y+1,1,1)]},
+    {id:'ny-'+y,e:'🎉',n:"New Year's Eve & Day",names:["New Year's Eve","New Year's Day"],note:"New Year's",days:[_hd(y,12,31),_hd(y+1,1,1)]},
     {id:'mem-'+y,e:'🇺🇸',n:'Memorial Day',note:'Memorial Day',days:[mem]},
     {id:'jul-'+y,e:'🎆',n:'Fourth of July',note:'Fourth of July',days:[_hd(y,7,4)]},
     {id:'lab-'+y,e:'☀️',n:'Labor Day',note:'Labor Day',days:[lab]},
     {id:'thx-'+y,e:'🦃',n:'Thanksgiving',note:'Thanksgiving',days:[thx]},
-    {id:'xmas-'+y,e:'🎄',n:'Christmas Eve & Day',note:'Christmas',days:[_hd(y,12,24),_hd(y,12,25)]},
+    {id:'xmas-'+y,e:'🎄',n:'Christmas Eve & Day',names:['Christmas Eve','Christmas Day'],note:'Christmas',days:[_hd(y,12,24),_hd(y,12,25)]},
   ];
 }
 function clCfg(){return DB.appConfig||(DB.appConfig={});}
@@ -9085,11 +9089,20 @@ function clAnsweredOpen(a){
   if(clCfg()['app.closure.'+a.id]==='open')return true;
   try{return localStorage.getItem(STORE_KEY+'_cl_'+a.id)==='open';}catch(e){return false;}
 }
-function clHasClosure(a){return a.days.some(ds=>DB.timeOff.some(t=>NO_ALLOWANCE_REASONS.includes(t.reason)&&t.startDate<=ds&&t.endDate>=ds));}
+function clDayClosed(ds){return DB.timeOff.some(t=>NO_ALLOWANCE_REASONS.includes(t.reason)&&t.startDate<=ds&&t.endDate>=ds);}
+function clHasClosure(a){return a.days.every(clDayClosed);}
+// the days of a holiday nobody has marked closed yet (the card asks only about these)
+function clLeft(a){
+  if(!a)return a;const left=a.days.filter(ds=>!clDayClosed(ds));
+  if(!left.length||left.length===a.days.length)return a;
+  const b=Object.assign({},a,{days:left});
+  if(a.names&&left.length===1)b.n=a.names[a.days.indexOf(left[0])];
+  return b;
+}
 function clActive(){
   const today=holToday(),y=+today.slice(0,4);
   return [...clAsksOf(y-1),...clAsksOf(y)].filter(a=>today>=holAdd(a.days[0],-CL_LEAD_DAYS)&&today<=a.days[a.days.length-1]&&!clAnsweredOpen(a)&&!clHasClosure(a))
-    .sort((a,b)=>a.days[0].localeCompare(b.days[0]));
+    .map(clLeft).sort((a,b)=>a.days[0].localeCompare(b.days[0]));
 }
 function clDayLbl(ds,opt){return new Date(ds+'T12:00:00').toLocaleDateString('en-US',opt);}
 function clRangeLbl(a){
@@ -9112,7 +9125,7 @@ function clCardHTML(){
       <div class="cl-b"><button type="button" class="pri" onclick="clClose('${a.id}',this)">${btn}</button><button type="button" onclick="clDifferent('${a.id}')">Different dates…</button><button type="button" class="gh" onclick="clOpen('${a.id}',this)">We're open</button></div></div>`;
   }).join('');
 }
-function clFind(id){const y=+id.split('-')[1];return clAsksOf(y).find(a=>a.id===id);}
+function clFind(id){const y=+id.split('-')[1];return clLeft(clAsksOf(y).find(a=>a.id===id));}
 let _clUndo=null;
 function clToast(msg,undo){
   let el=document.getElementById('clToast');
