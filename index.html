@@ -569,7 +569,7 @@ details.rv-yr[open] .rv-chev{transform:rotate(90deg)}
 @keyframes annPop{0%{opacity:0;transform:translateY(-10px) scale(.92);}100%{opacity:1;transform:none;}}
 @keyframes annPulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--ann-glow),.0);}50%{box-shadow:0 0 0 5px rgba(var(--ann-glow),.22);}}
 @keyframes annWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
-@media (prefers-reduced-motion:reduce){.ann-instructor,.ann-instructor.ann-pop,.ann-instructor.ann-pop .ann-icon{animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html:not(.motion-on) .ann-instructor,html:not(.motion-on) .ann-instructor.ann-pop,html:not(.motion-on) .ann-instructor.ann-pop .ann-icon{animation:none!important;}}
 .ann-instructor .ann-title{font-size:12px;}
 /* ── New version: bar on every page, header pill, What's new, admin "waiting to publish" ── */
 .upd-bar{display:flex;align-items:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.35;animation:updIn .35s ease-out}
@@ -598,7 +598,7 @@ details.rv-yr[open] .rv-chev{transform:rotate(90deg)}
 #wnView li .e{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center}
 #wnView li b{display:block;color:var(--ink)}
 #wnView .ok{width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:14px;background:var(--primary);color:#fff;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.upd-bar,.upd-pill i{animation:none}#wnView,#wnView .sh{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .upd-bar,html:not(.motion-on) .upd-pill i{animation:none}html:not(.motion-on) #wnView,html:not(.motion-on) #wnView .sh{transition:none}}
 .ann-instructor .ann-body{font-size:12px;}
 /* MOBILE */
 @media(max-width:768px){
@@ -815,7 +815,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 #bdCel h3{font-size:22px;font-weight:800;margin:8px 0 0}#bdCel p{font-size:13px;color:var(--slate);margin:4px 0 0;line-height:1.45}
 #bdCel .nx{background:#f7f8fa;border-radius:10px;padding:9px 10px;margin-top:12px;font-size:12px;color:var(--ink2);text-align:left}
 #bdCel button.ok{margin-top:12px;width:100%;background:var(--primary);color:#fff;border:0;border-radius:10px;padding:12px 0;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){#bdCel svg.big{animation:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) #bdCel svg.big{animation:none}}
 #bdCel.info .glow{background:radial-gradient(circle,rgba(26,92,245,.16),transparent 65%)}
 #bdCel svg.big.lockd{filter:grayscale(1) opacity(.35);animation:none}
 #bdCel .st{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#e8f7ee;color:#1d7a46}
@@ -847,7 +847,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .pk-alt{display:block;width:100%;margin-top:12px;background:none;border:0;font:inherit;font-size:13px;color:var(--slate);text-decoration:underline;cursor:pointer}
 .pk-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);z-index:9000;background:#0d0f12;color:#fff;font-size:13px;font-weight:600;border-radius:99px;padding:9px 16px;box-shadow:0 8px 22px rgba(0,0,0,.25);animation:pkToast 3.2s ease-in-out forwards;white-space:nowrap}
 @keyframes pkToast{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
-@media(prefers-reduced-motion:reduce){.pk-toast{animation:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .pk-toast{animation:none}}
 /* ── Check-in notifications (Profile card) ── */
 .pn-row{display:flex;align-items:center;gap:12px}
 .pn-row .t{flex:1;min-width:0;font-size:13px;color:var(--ink2);line-height:1.45}
@@ -859,7 +859,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .pn-note{margin-top:10px;font-size:12.5px;line-height:1.45;border-radius:10px;padding:9px 11px;background:#f7f8fa;color:var(--ink2)}
 .pn-note.warn{background:#fff7e6;color:#7a4b00}
 .pn-test{margin-top:10px;border:1px solid var(--border);background:#fff;border-radius:99px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.pn-sw,.pn-sw::after{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .pn-sw,html:not(.motion-on) .pn-sw::after{transition:none}}
 /* ── Year in Review (story viewer) ── */
 #yrView{position:fixed;inset:0;z-index:9600;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
 #yrView.show{opacity:1}
@@ -931,7 +931,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .yr-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#0d0f12,#1a2a5e 75%,#1a5cf5);color:#fff;font-size:13px}
 .yr-banner b{flex:1}.yr-banner .go{background:#f5b81a;color:#0d0f12;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
 .yr-banner .x{background:none;border:0;color:#fff;opacity:.7;font-size:18px;cursor:pointer;padding:0 4px}
-@media(prefers-reduced-motion:reduce){#yrView .on .rise,#yrView .on .patches .p{animation:none}#yrView .mbars span,#yrView .ring .fg,#yrView .slide{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) #yrView .on .rise,html:not(.motion-on) #yrView .on .patches .p{animation:none}html:not(.motion-on) #yrView .mbars span,html:not(.motion-on) #yrView .ring .fg,html:not(.motion-on) #yrView .slide{transition:none}}
 /* Badge animations: iron-on (celebration), shine (shelf), tilt + progress ring (popup), sparkle (new patches) */
 #bdCel .bd-ir{position:relative;display:inline-block}
 #bdCel .bd-ir svg.big{animation:bdStamp .55s .12s cubic-bezier(.3,0,.4,1) both}
@@ -957,7 +957,7 @@ canvas.hol-flag{width:30px;height:20px;flex:none;border-radius:2px}
 .bd-tap.bd-new::after{content:'';position:absolute;right:-4px;top:-6px;width:9px;height:9px;background:#f5b81a;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:bdTw 2.6s ease-in-out infinite}
 @keyframes bdHop{0%,70%,100%{transform:none}78%{transform:scale(1.3) rotate(-8deg)}86%{transform:none}}
 @keyframes bdTw{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){#bdCel .bd-ir svg.big,#bdCel .bd-ir .puff,#bdCel .bd-ir .thr,#bdCel.show .cc.ir,.bd-sh::after,.bd-tap.bd-new,.bd-tap.bd-new::after{animation:none}#bdCel .bd-ir .puff,#bdCel .bd-ir .thr,.bd-sh::after{display:none}#bdCel .bd-pr .ring .fg{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) #bdCel .bd-ir svg.big,html:not(.motion-on) #bdCel .bd-ir .puff,html:not(.motion-on) #bdCel .bd-ir .thr,html:not(.motion-on) #bdCel.show .cc.ir,html:not(.motion-on) .bd-sh::after,html:not(.motion-on) .bd-tap.bd-new,html:not(.motion-on) .bd-tap.bd-new::after{animation:none}html:not(.motion-on) #bdCel .bd-ir .puff,html:not(.motion-on) #bdCel .bd-ir .thr,html:not(.motion-on) .bd-sh::after{display:none}html:not(.motion-on) #bdCel .bd-pr .ring .fg{transition:none}}
 .gl-ms{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .gl-ms .r{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f2f4;font-size:12.5px}.gl-ms .r:last-child{border:none}
 .gl-ms .r svg{width:34px;flex:none}.gl-ms .r b{display:block;font-size:13px}.gl-ms .r small{color:var(--slate);font-size:11px}
@@ -1269,7 +1269,7 @@ tr:hover td{background:#fafbfc;}
 }
 /* announcement cards (admin + dashboard) */
 .ann-banner,.ann-instructor{border-radius:14px;}
-@media(prefers-reduced-motion:reduce){.ci-hero .h-btn::after,.ci-lbl .live i{animation:none;}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) .ci-hero .h-btn::after,html:not(.motion-on) .ci-lbl .live i{animation:none;}}
 /* announcements keep their line breaks */
 .ann-body,.hm-ann span{white-space:pre-line;}
 /* Announcements → Settings: one card, folded rows */
@@ -1493,8 +1493,8 @@ button.gl-pill{cursor:pointer;}
 .ci-hero.just .d-check svg path{stroke-dasharray:30;animation:m-draw 420ms var(--ease-smooth) 160ms both;}
 .ci-hero.just>*{animation:m-rise var(--t-smooth) var(--ease-smooth) both;animation-delay:calc(var(--i,0) * var(--stagger));}
 @media (prefers-reduced-motion:reduce){
-  .m-enter>*,.m-enter :is(.ci-list>.class-card,.gl-brow,.gl-tr,.gl-att-i,.lrow,.instr-row,.grp .li,.set-fold,.bd-patch,.bd-badge,.pf-av,.ci-hero .h-btn),.ci-hero.just>*{animation:m-fade var(--d-fast) ease-out both!important;animation-delay:0s!important;}
-  .m-enter :is(.mt-bar .belt,.pf-belt .belt,.gl-bar i),.m-enter :is(.mt-bar,.pf-belt) .tape,.mt-bar .tape.new,.m-enter .odo>i::before,.odo.roll>i::before,.ci-hero .h-btn::after,.alert-dot::before,.ci-hero.just .d-check,.ci-hero.just .d-check svg path{animation:none!important;}
+  html:not(.motion-on) .m-enter>*,html:not(.motion-on) .m-enter :is(.ci-list>.class-card,.gl-brow,.gl-tr,.gl-att-i,.lrow,.instr-row,.grp .li,.set-fold,.bd-patch,.bd-badge,.pf-av,.ci-hero .h-btn),html:not(.motion-on) .ci-hero.just>*{animation:m-fade var(--d-fast) ease-out both!important;animation-delay:0s!important;}
+  html:not(.motion-on) .m-enter :is(.mt-bar .belt,.pf-belt .belt,.gl-bar i),html:not(.motion-on) .m-enter :is(.mt-bar,.pf-belt) .tape,html:not(.motion-on) .mt-bar .tape.new,html:not(.motion-on) .m-enter .odo>i::before,html:not(.motion-on) .odo.roll>i::before,html:not(.motion-on) .ci-hero .h-btn::after,html:not(.motion-on) .alert-dot::before,html:not(.motion-on) .ci-hero.just .d-check,html:not(.motion-on) .ci-hero.just .d-check svg path{animation:none!important;}
 }
 .odo>i.s::before{content:attr(data-s);transform:none;}
 span.odo{display:inline-flex!important;font-size:inherit!important;color:inherit!important;margin:0!important;padding:0!important;line-height:1!important;}
@@ -1616,9 +1616,10 @@ body:not(.first-tab) #holStrip{display:none!important;}
 /* loading placeholders */
 .skeleton span{background:linear-gradient(90deg,#EEF0F3 25%,#F6F7F9 50%,#EEF0F3 75%)!important;background-size:200% 100%!important;animation:m-shm 1.2s linear infinite!important;border-radius:6px;}
 @keyframes m-shm{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.modal-overlay.open .modal,.nav-tab.active .tab-icon-svg,.page.m-swap,.skeleton span{animation:none!important;}}
+@media (prefers-reduced-motion:reduce){html:not(.motion-on) .modal-overlay.open .modal,html:not(.motion-on) .nav-tab.active .tab-icon-svg,html:not(.motion-on) .page.m-swap,html:not(.motion-on) .skeleton span{animation:none!important;}}
 .bd-nx .bd-next b{margin-right:6px;}
 #pageCheckin #classGridTitle{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important;color:var(--ink2)!important;}
+@supports not (animation-timing-function:linear(0,1)){:root{--ease-bouncy:cubic-bezier(.34,1.56,.64,1)}}
 </style>
 </head>
 <body>
@@ -1657,7 +1658,7 @@ body:not(.first-tab) #holStrip{display:none!important;}
     </div>
     <div id="pkLogin"></div>
     <div id="pwLogin">
-    <div class="field-group"><label class="field-label">Username</label><input class="field-input" type="text" id="loginUser" placeholder="Enter username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+    <div class="field-group"><label class="field-label">Username or email</label><input class="field-input" type="text" id="loginUser" placeholder="Username or email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
     <div class="field-group"><label class="field-label">Password</label><div class="pw-wrap">
         <input class="field-input" type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password">
         <button type="button" class="pw-toggle" tabindex="-1" onclick="togglePw('loginPass',this)">👁</button>
@@ -1668,7 +1669,7 @@ body:not(.first-tab) #holStrip{display:none!important;}
       ⏳ Loading accounts from server…
     </div>
     <div id="loginError" class="msg-box msg-error">Invalid username or password.</div>
-    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.23</div>
+    <div class="login-foot" onclick="versionTap()">Orland Park, IL · v2026.12.24</div>
   </div>
 </div>
 
@@ -1854,6 +1855,7 @@ body:not(.first-tab) #holStrip{display:none!important;}
       <div class="pf-sect">Settings</div>
       <div id="pkWrap"></div>
       <div id="pushWrap"></div>
+      <div id="motionWrap"></div>
       <div id="docsWrap" class="docs-card" style="display:none">
         <div class="docs-head" role="button" aria-expanded="false" onclick="toggleDocs()">
           <span class="docs-hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
@@ -4028,7 +4030,7 @@ function printInstrReview(){
   const content=document.getElementById('instrReviewPrint');
   if(!content)return;
   const win=window.open('','_blank');
-  win.document.write('<html><head><title>Year Summary</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#111;max-width:600px;margin:0 auto;}*{box-sizing:border-box;}</style></head><body>'+content.innerHTML+'</body></html>');
+  win.document.write('<html><head><title>Year Summary</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#111;max-width:600px;margin:0 auto;}*{box-sizing:border-box;}@supports not (animation-timing-function:linear(0,1)){:root{--ease-bouncy:cubic-bezier(.34,1.56,.64,1)}}</style></head><body>'+content.innerHTML+'</body></html>');
   win.document.close();
   win.print();
 }
@@ -4157,7 +4159,7 @@ async function doLogin(){
   const u=document.getElementById('loginUser').value.trim();
   const p=document.getElementById('loginPass').value;
   if(!u||!p){
-    document.getElementById('loginError').innerHTML='Please enter your username and password.';
+    document.getElementById('loginError').innerHTML='Please enter your username or email and your password.';
     document.getElementById('loginError').style.display='block';
     return;
   }
@@ -5040,7 +5042,7 @@ function renderProfilePage(){
   bdRenderProfile();
   try{yrRenderProfile();}catch(e){}
   try{pkRender();}catch(e){}
-  try{pnRender();}catch(e){}
+  try{pnRender();}catch(e){}try{mvRender();}catch(e){}
   renderDocs();
 }
 function renderCheckinPage(){
@@ -8636,6 +8638,22 @@ function mtSwap(pageId){
   });
 })();
 
+
+// ══ ANIMATIONS SWITCH (v2026.12.24): play the app's motion even when the phone has Reduce Motion on ══
+function mvOn(){try{return localStorage.getItem('rol_motion_on')==='1';}catch(e){return false;}}
+function mvApply(){document.documentElement.classList.toggle('motion-on',mvOn());}
+mvApply();
+function mvToggle(){try{localStorage.setItem('rol_motion_on',mvOn()?'0':'1');}catch(e){}mvApply();mvRender();
+  if(mvOn()){_mtSeen.clear();const a=document.querySelector('.page.active');if(a)matEnter(a.id);}}
+function mvRender(){
+  const w=document.getElementById('motionWrap');if(!w)return;
+  let sys=false;try{sys=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  const on=!sys||mvOn();
+  w.innerHTML=`<div class="bd-card"><div class="bd-h">Animations</div>
+    <div class="pn-row"><span class="pf-ic" style="background:#EEF2FF;color:var(--primary)">${IC('play')}</span><span class="t"><b>Animations · ${on?'On':'Off'}</b>${sys?'Your phone has Reduce Motion on, so the app keeps still. Turn this on to see the app\'s animations anyway.':'Animations are on. If you turn on Reduce Motion on your phone, the app keeps still unless you switch this on.'}</span>
+    <button type="button" class="pn-sw${mvOn()?' on':''}" role="switch" aria-checked="${mvOn()}" aria-label="Animations always on" onclick="mvToggle()"></button></div></div>`;
+}
+
 // ══ CHECK-IN NOTIFICATIONS (Web Push) ══
 // Each person turns them on per phone from Profile. The checkin-push function sends "Time to check in"
 // 15 min before and 15 min after each of their own classes starts, only if they haven't checked in (skips time off and closures).
@@ -8776,6 +8794,11 @@ function showUpdateBanner(){
 // ── What's new: shown once per person after they move to a newer version ──
 // Add an entry at the top for each release. who: 'all' (everyone) or 'admin'.
 const RELEASE_NOTES=[
+  {v:'2026.12.24',notes:[
+    {e:'🔑',t:'Sign in your way',d:'Use your username or your email, in any capitals.',who:'all'},
+    {e:'🎬',t:'Animations switch',d:'If your phone has Reduce Motion on, you can still turn the app\'s animations on in Profile.',who:'all'},
+    {e:'🔒',t:'Own classes only',d:'Instructors can only check in as "own class" for classes they\'re assigned to. Covering? Pick Substitute.',who:'admin'},
+  ]},
   {v:'2026.12.23',notes:[
     {e:'✨',t:'Smoother everywhere',d:'Pop-ups slide up from the bottom (swipe down to close), pull down on any screen to refresh, and choices are one tap.',who:'all'},
     {e:'🏅',t:'Cleaner Profile',d:'Your badges show what you\'ve earned and the next one to aim for. Tap See all for the rest.',who:'all'},
@@ -8927,7 +8950,7 @@ function holNext(date){const y=+date.slice(0,4);return [...holidaysOf(y),...holi
 function holToday(){return (window._holTestDate)||todayStr();}
 function holEnabled(){try{return localStorage.getItem(STORE_KEY+'_hol_on')!=='0';}catch(e){return true;}}
 function holSetLocal(on){try{localStorage.setItem(STORE_KEY+'_hol_on',on?'1':'0');}catch(e){}}
-function holReduce(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function holReduce(){try{return !mvOn()&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
 function holSeen(scope){try{return localStorage.getItem(STORE_KEY+'_hol_seen_'+scope)===holToday();}catch(e){return false;}}
 function holMarkSeen(scope){try{localStorage.setItem(STORE_KEY+'_hol_seen_'+scope,holToday());}catch(e){}}
 function holLead(h){return h.fx==='flag'?'<canvas class="hol-flag"></canvas>':`<span aria-hidden="true">${h.e}</span>`;}
